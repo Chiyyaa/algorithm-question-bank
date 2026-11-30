@@ -19,7 +19,7 @@ function similarity(a,b){if(a===b)return 1;if(!a.size||!b.size)return 0;let shar
 function threadModels(text){return [...String(text).matchAll(/\b(many|one)\s*-?\s*to\s*-?\s*(many|one)\b/gi)].map(m=>m[1].toLowerCase()+'-to-'+m[2].toLowerCase()).sort();}
 function compatibleModels(a,b){const first=threadModels(a),second=threadModels(b);return !first.length||!second.length||JSON.stringify([...new Set(first)])===JSON.stringify([...new Set(second)]);}
 export function createBatchIndex(entries){
-    return entries.filter(e=>e&&['algorithm','os'].includes(e.subject)&&(/^u\d+$/.test(e.unit)||e.subject==='os'&&e.unit==='treasure')&&Number.isSafeInteger(e.id)&&e.id>0&&typeof e.question==='string').flatMap(entry=>{
+    return entries.filter(e=>e&&['algorithm','os'].includes(e.subject)&&/^u\d+$/.test(e.unit)&&Number.isSafeInteger(e.id)&&e.id>0&&typeof e.question==='string').flatMap(entry=>{
         const variants = Array.isArray(entry.batch_variants) ? entry.batch_variants.filter(variant =>
             variant && typeof variant.question === 'string' && Array.isArray(variant.options) &&
             variant.options.length === entry.options?.length && variant.options.every(option => typeof option === 'string') &&

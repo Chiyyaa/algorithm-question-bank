@@ -776,3 +776,8 @@ body[data-subject="os"] .unit-card[data-unit="u6"]:focus-visible {
     outline: 3px solid #d4a600;
     outline-offset: 5px;
 }
+
+/* Home stays beside the menu toggle only while the drawer is expanded. */
+.sidebar-home-link { position: fixed; top: 12px; left: 70px; z-index: 150; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 10px; box-sizing: border-box; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.sidebar-home-link[hidden] { display: none !important; }
+.sidebar-home-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }

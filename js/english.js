@@ -35,6 +35,7 @@ function updateMenu() {
     $('englishSidebar').classList.toggle('open', mobile.matches && open);
     $('englishSidebar').classList.toggle('collapsed', !mobile.matches && !open);
     $('englishSidebar').inert = !open;
+    $('englishHomeLink').hidden = !open;
     $('englishMenuBtn').setAttribute('aria-expanded', String(open));
     $('englishMenuBtn').setAttribute('aria-label', open ? '收合選單' : '展開選單');
     $('englishBackdrop').hidden = !mobile.matches || !open;

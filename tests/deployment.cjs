@@ -4,6 +4,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'dist'),manifest=requ
 const metadata=JSON.parse(fs.readFileSync(path.join(out,'deployment.json'),'utf8'));const routeFiles=['BeMYaeweareaespa','algorithm-Karina','os-Ningning','english-Giselle'].map(r=>r+'/index.html');const publicOutput=[...manifest,...routeFiles];assert.equal(metadata.files,publicOutput.length);for(const file of routeFiles){const bytes=fs.readFileSync(path.join(out,file));assert.match(bytes.toString(),/<base href="\.\.\/">/);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),metadata.sha256[file]);}assert.ok(publicOutput.length+2<=20000);
 for(const file of manifest){const bytes=fs.readFileSync(path.join(out,file));assert.ok(bytes.length<=25*1024*1024,file);assert.deepEqual(bytes,fs.readFileSync(path.join(root,file)));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),metadata.sha256[file]);if(file.endsWith('.json'))JSON.parse(bytes);}
 assert.ok(!manifest.some(f=>/^(backend|tests|music|work|node_modules)\//.test(f)||/\.env|reference-bank-audit|(?:^|\/)(?:essentials|notice|music)\.(?:js|css)$|exam-essentials/.test(f)));
+assert.ok(!manifest.some(file=>file.includes('os-treasure')));
+for(const file of publicOutput.filter(f=>f.endsWith('.html')))assert.match(fs.readFileSync(path.join(out,file),'utf8'),/rel="icon"[^>]+site-icon\.jpg/);
 let refs=0;
 for(const file of manifest.filter(f=>/\.(?:js|css|html)$/.test(f))){const text=fs.readFileSync(path.join(out,file),'utf8');const patterns=file.endsWith('.html')?[/\b(?:src|href)=["']([^"']+)["']/g]:file.endsWith('.css')?[/url\(["']?([^\s)'";]+)["']?\)/g]:[/\bfrom\s*["']([^"']+)["']/g,/new URL\(\s*["']([^"']+)["']\s*,\s*import\.meta\.url/g];
 for(const re of patterns)for(const match of text.matchAll(re)){const spec=match[1];if(/^(?:https?:|#|data:|mailto:)/.test(spec))continue;assert.ok(!spec.startsWith('/'),file+' uses root absolute reference');for(const base of ['https://unit.test/','https://unit.test/algorithm-question-bank/']){const url=new URL(spec,new URL(file,base));assert.ok(url.href.startsWith(base),file+' escapes deployment base');let target=decodeURIComponent(url.pathname.slice(new URL(base).pathname.length));if(target.endsWith('/')&&file.endsWith('.js'))assert.ok(manifest.some(f=>f.startsWith(target)),file+' -> '+target);else{if(!target||target.endsWith('/'))target+='index.html';assert.ok(publicOutput.includes(target),file+' -> '+target);}refs++;}}
@@ -18,6 +20,7 @@ const imageSource=fs.readFileSync(path.join(root,'js/asset-paths.js'),'utf8');fo
 const config=JSON.parse(fs.readFileSync(path.join(root,'wrangler.jsonc'),'utf8'));assert.equal(config.assets.directory,'./dist');assert.equal(config.assets.run_worker_first,false);assert.equal(config.main,undefined);for(const key of ['d1_databases','kv_namespaces','r2_buckets','durable_objects'])assert.equal(config[key],undefined);assert.match(fs.readFileSync(path.join(root,'js/practice-core.js'),'utf8'),/OS_PRACTICE_UNITS = Object\.freeze\(\['u6', 'u7', 'u8', 'u9'\]\)/);
 // Shared batch rules: aliases, reordered choices and fill fields must preserve conditions in both subjects.
 const batchCore=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path.join(root,'js/batch-core.js'),'utf8')).toString('base64'));
+assert.deepEqual(batchCore.createBatchIndex([{id:1,subject:'os',unit:'treasure',type:'choice',question:'retired',options:[],correct_answer:'x'}]),[]);
 for(const subject of ['algorithm','os']){
  const entry={id:1,subject,unit:'u9',type:'choice',source_type:'單選',question:'主題 記憶體大小是 16 GB？',question_aliases:['記憶體大小是 16 GB？'],options:['A. 16','B. 32'],correct_answer:'16'};
  const input={number:1,kind:'single',stem:'記憶體大小是 16 GB？',options:[{label:'A',text:'32'},{label:'B',text:'16'}],blankCount:0,issues:[]};
@@ -40,6 +43,10 @@ for(const unit of ['u8','u9']){
  const rows=JSON.parse(fs.readFileSync(path.join(root,'data/os-'+unit+'.json'),'utf8'));
  for(const q of rows.filter(q=>q.source_id?.includes('-20261130-'))){assert.ok(q.question_aliases?.length);assert.ok(q.question_aliases.some(alias=>alias!==q.question));}
 }
+const apiSource=fs.readFileSync(path.join(root,'js/collaboration-api.js'),'utf8');
+const retiredAPI=await import('data:text/javascript;base64,'+Buffer.from(apiSource.replace(/^import[^\n]+/, 'const config={enabled:true,url:"https://fixture.supabase.co",publishableKey:"sb_publishable_fixture"};')).toString('base64'));
+assert.deepEqual(await retiredAPI.loadPublishedQuestions('os','treasure'),[]);assert.deepEqual(await retiredAPI.loadQuestionReplacements('os','treasure'),[]);
+assert.match(apiSource,/unit_id:'neq\.treasure'/);assert.match(apiSource,/collaboration_units\?[^']*unit_id=neq\.treasure/);
 console.log('PASS shared batch aliases, option remapping, math/index/number distinctions, fill groups, conflicting answers, image caution and subject isolation');
 console.log('PASS '+manifest.length+' public assets; '+refs+' root/subpath references; JSON/hash/limits; credential isolation; backup conflicts and quota; image compatibility; maintenance and gift download');
 })().catch(e=>{console.error(e);process.exitCode=1});

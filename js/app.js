@@ -561,7 +561,7 @@ function revealQuestionTarget(sharedComplete = false) {
 
 const linkParams = initialParams;
 const initialQuestionLink = {subject:initialSubject,unit:linkParams.get('unit'),id:Number(linkParams.get('question'))};
-if (['algorithm','os'].includes(initialQuestionLink.subject) && (/^u(?:[2-9]|[1-9][0-9]{1,2})$/.test(initialQuestionLink.unit||'')||initialQuestionLink.subject==='os'&&initialQuestionLink.unit==='treasure') && Number.isSafeInteger(initialQuestionLink.id) && initialQuestionLink.id > 0) {
+if (['algorithm','os'].includes(initialQuestionLink.subject) && /^u(?:[2-9]|[1-9][0-9]{1,2})$/.test(initialQuestionLink.unit||'') && Number.isSafeInteger(initialQuestionLink.id) && initialQuestionLink.id > 0) {
     const openLinkedQuestion=()=>{if(getUnit(initialQuestionLink.subject,initialQuestionLink.unit))enterSubject(initialQuestionLink.subject,initialQuestionLink.unit,false,initialQuestionLink.id);};
     if(getUnit(initialQuestionLink.subject,initialQuestionLink.unit))openLinkedQuestion();
     else publishedUnitsReady.then(openLinkedQuestion);

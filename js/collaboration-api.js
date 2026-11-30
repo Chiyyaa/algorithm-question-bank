@@ -84,25 +84,25 @@ export const rpc = async (name,body) => {
     const data=await api('/rest/v1/rpc/'+name,{method:'POST',body});
     return Array.isArray(data)?data[0]:data;
 };
-export async function publishedCounts(){return collaborationEnabled()?api('/rest/v1/rpc/published_question_counts',{method:'POST',body:{},authenticated:false}):[];}
+export async function publishedCounts(){return collaborationEnabled()?(await api('/rest/v1/rpc/published_question_counts',{method:'POST',body:{},authenticated:false})).filter(row=>row.unit_id!=='treasure'):[];}
 export async function listSubmissions({status,author,offset=0}={}){
-    const params=new URLSearchParams({select:'*,published_questions(visible),question_replacements(visible,target_id,revision),question_replacement_publications(is_current,target_id,unit_id)',order:'updated_at.desc,id.desc',limit:'100',offset:String(offset)});
+    const params=new URLSearchParams({select:'*,published_questions(visible),question_replacements(visible,target_id,revision),question_replacement_publications(is_current,target_id,unit_id)',order:'updated_at.desc,id.desc',limit:'100',offset:String(offset),unit_id:'neq.treasure'});
     if(status)params.set('status','eq.'+status);if(author)params.set('author_id','eq.'+author);
     return api('/rest/v1/question_submissions?'+params);
 }
 export async function listMembers(){return api('/rest/v1/collaboration_members?select=*&order=created_at.asc');}
-export async function listCollaborationUnits(){return api('/rest/v1/collaboration_units?select=subject_id,unit_id&order=subject_id,unit_id');}
+export async function listCollaborationUnits(){return api('/rest/v1/collaboration_units?select=subject_id,unit_id&unit_id=neq.treasure&order=subject_id,unit_id');}
 export async function listAudit(){return api('/rest/v1/collaboration_audit?select=*&order=id.desc&limit=100');}
 export async function changePassword(password){return api('/auth/v1/user',{method:'PUT',body:{password}});}
 export async function manageAccount(body){return api('/functions/v1/manage-collaborators',{method:'POST',body});}
 export async function loadQuestionReplacements(subject,unit) {
-    if(!collaborationEnabled())return [];
+    if(unit==='treasure'||!collaborationEnabled())return [];
     const params=new URLSearchParams({select:'target_id,target_kind,content,base_content,revision',subject_id:'eq.'+subject,unit_id:'eq.'+unit,visible:'eq.true',order:'target_id.asc',limit:'500'}),all=[];
     for(let offset=0;offset<50000;offset+=500){params.set('offset',String(offset));const rows=await api('/rest/v1/question_replacements?'+params,{authenticated:false});if(!Array.isArray(rows))throw new Error('取代版本載入失敗。');all.push(...rows.map(r=>({...r.content,id:Number(r.target_id),replacement_question:true,replacement_base:r.base_content,replacement_revision:r.revision,shared_question:r.target_kind==='shared'})));if(rows.length<500)return all;}
     throw new Error('取代版本超過載入上限。');
 }
 export async function loadPublishedQuestions(subject,unit) {
-    if(!collaborationEnabled())return [];
+    if(unit==='treasure'||!collaborationEnabled())return [];
     const params=new URLSearchParams({select:'id,content,subject_id,unit_id',subject_id:'eq.'+subject,unit_id:'eq.'+unit,visible:'eq.true',order:'id.asc'});
     const result=[];
     for(let offset=0;offset<50000;offset+=500){

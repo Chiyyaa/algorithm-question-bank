@@ -40,6 +40,7 @@ function updateSidebar() {
     sidebar.classList.toggle("open", mobileViewport.matches && open);
     sidebar.classList.toggle("collapsed", !mobileViewport.matches && !open);
     sidebar.inert = !open;
+    document.getElementById("sidebarHomeLink").hidden = !open;
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? "收合選單" : "展開選單");
     sidebarBackdrop.hidden = !mobileViewport.matches || !open;
