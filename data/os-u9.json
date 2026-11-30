@@ -1,0 +1,3212 @@
+[
+  {
+    "id": 1,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-001",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 哪個暫存器用於在連續記憶體分配中標記程序的起始物理地址？",
+    "options": [
+      "A. 基底暫存器 (Base Register)",
+      "B. 索引暫存器 (Index Register)",
+      "C. 限制暫存器 (Limit Register)",
+      "D. 程式計數器 (Program Counter)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "基底暫存器 (Base Register)",
+    "source_question_number": 1,
+    "source_question_text": "記憶體保護 哪個暫存器用於在連續記憶體分配中標記程序的起始物理地址？",
+    "source_answer": "A",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 2,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-002",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 The two registers used to define the range of legal addresses a program may access are:",
+    "options": [
+      "A. Base and Limit Register",
+      "B. PC and Instruction Register",
+      "C. Index and Stack Pointer",
+      "D. Page and Segment Register"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Base and Limit Register",
+    "source_question_number": 2,
+    "source_question_text": "記憶體保護 The two registers used to define the range of legal addresses a program may access are:",
+    "source_answer": "A",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 3,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-003",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 用於定義程序合法存取地址範圍的兩個暫存器是？",
+    "options": [
+      "A. 索引暫存器與堆疊指標 (Index & Stack Pointer)",
+      "B. 基底暫存器與限制暫存器 (Base & Limit Register)",
+      "C. 頁暫存器與段暫存器 (Page & Segment Register)",
+      "D. 程式計數器與指令暫存器 (PC & IR)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "基底暫存器與限制暫存器 (Base & Limit Register)",
+    "source_question_number": 3,
+    "source_question_text": "記憶體保護 用於定義程序合法存取地址範圍的兩個暫存器是？",
+    "source_answer": "B",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 4,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-004",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 在分頁中，頁表中的 有效/無效位元 主要用來實現什麼？",
+    "options": [
+      "A. I/O 控制",
+      "B. 記憶體保護",
+      "C. 快取機制",
+      "D. 共享機制"
+    ],
+    "options_status": "complete",
+    "correct_answer": "記憶體保護",
+    "source_question_number": 4,
+    "source_question_text": "記憶體保護 在分頁中，頁表中的 有效/無效位元 主要用來實現什麼？",
+    "source_answer": "B",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 5,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-017",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 Load Time address binding typically requires the compiler to generate which type of code?",
+    "options": [
+      "A. Static Code",
+      "B. Absolute Code",
+      "C. Virtual Code",
+      "D. Relocatable Code"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Relocatable Code",
+    "source_question_number": 17,
+    "source_question_text": "位址繫結 Load Time address binding typically requires the compiler to generate which type of code?",
+    "source_answer": "D",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 6,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-018",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 載入時間 (Load Time) 地址綁定通常需要編譯器產生哪種程式碼？",
+    "options": [
+      "A. 可重定位程式碼 (Relocatable Code)",
+      "B. 絕對程式碼 (Absolute Code)",
+      "C. 靜態程式碼 (Static Code)",
+      "D. 虛擬程式碼 (Virtual Code)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "可重定位程式碼 (Relocatable Code)",
+    "source_question_number": 18,
+    "source_question_text": "位址繫結 載入時間 (Load Time) 地址綁定通常需要編譯器產生哪種程式碼？",
+    "source_answer": "A",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 7,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-019",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 如果地址綁定在編譯時發生，則程式碼將生成為什麼類型？",
+    "options": [
+      "A. 虛擬程式碼 (Virtual Code)",
+      "B. 絕對程式碼 (Absolute Code)",
+      "C. 可重定位程式碼 (Relocatable Code)",
+      "D. 動態程式碼 (Dynamic Code)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "絕對程式碼 (Absolute Code)",
+    "source_question_number": 19,
+    "source_question_text": "位址繫結 如果地址綁定在編譯時發生，則程式碼將生成為什麼類型？",
+    "source_answer": "B",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 8,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-020",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 Which hardware unit is used for mapping logical addresses to physical addresses?",
+    "options": [
+      "A. CPU",
+      "B. ALU",
+      "C. MMU",
+      "D. FPU"
+    ],
+    "options_status": "complete",
+    "correct_answer": "MMU",
+    "source_question_number": 20,
+    "source_question_text": "位址繫結 Which hardware unit is used for mapping logical addresses to physical addresses?",
+    "source_answer": "C",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 9,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-021",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 哪個硬體單元用於將邏輯地址轉換為物理地址？",
+    "options": [
+      "A. FPU (Floating Point Unit)",
+      "B. ALU (Arithmetic Logic Unit)",
+      "C. CPU (Central Processing Unit)",
+      "D. MMU (Memory Management Unit)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "MMU (Memory Management Unit)",
+    "source_question_number": 21,
+    "source_question_text": "位址繫結 哪個硬體單元用於將邏輯地址轉換為物理地址？",
+    "source_answer": "D",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 10,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-022",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 If address binding occurs at compile time, what type of code is generated?",
+    "options": [
+      "A. Dynamic Code",
+      "B. Virtual Code",
+      "C. Relocatable Code",
+      "D. Absolute Code"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Absolute Code",
+    "source_question_number": 22,
+    "source_question_text": "位址繫結 If address binding occurs at compile time, what type of code is generated?",
+    "source_answer": "D",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 11,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-023",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 如果程序在執行時可以被移動，那麼地址綁定必須在哪個時間發生？",
+    "options": [
+      "A. 執行時間 (Execution Time)",
+      "B. 編譯時間 (Compile Time)",
+      "C. 載入時間 (Load Time)",
+      "D. 連結時間 (Linking Time)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "執行時間 (Execution Time)",
+    "source_question_number": 23,
+    "source_question_text": "位址繫結 如果程序在執行時可以被移動，那麼地址綁定必須在哪個時間發生？",
+    "source_answer": "A",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 12,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-024",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 If a process can be moved during its execution, at what time must address binding occur?",
+    "options": [
+      "A. Linking Time",
+      "B. Execution Time",
+      "C. Compile Time",
+      "D. Load Time"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Execution Time",
+    "source_question_number": 24,
+    "source_question_text": "位址繫結 If a process can be moved during its execution, at what time must address binding occur?",
+    "source_answer": "B",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 13,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-035",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 外部碎片 是哪種記憶體分配技術的主要缺點？",
+    "options": [
+      "A. 連續記憶體分配 (Contiguous Allocation)",
+      "B. 倒置頁表 (Inverted Page Table)",
+      "C. 分頁 (Paging)",
+      "D. 雜湊頁表 (Hashed Page Table)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "連續記憶體分配 (Contiguous Allocation)",
+    "source_question_number": 35,
+    "source_question_text": "連續配置與碎片 外部碎片 是哪種記憶體分配技術的主要缺點？",
+    "source_answer": "A",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 14,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-036",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 在分頁中，當分配給程序的一塊記憶體大於所需時，造成的浪費稱為？",
+    "options": [
+      "A. 內部碎片 (Internal Fragmentation)",
+      "B. 外部碎片 (External Fragmentation)",
+      "C. 堆疊溢位 (Stack Overflow)",
+      "D. 記憶體流失 (Memory Leakage)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "內部碎片 (Internal Fragmentation)",
+    "source_question_number": 36,
+    "source_question_text": "連續配置與碎片 在分頁中，當分配給程序的一塊記憶體大於所需時，造成的浪費稱為？",
+    "source_answer": "A",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 15,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-037",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 External fragmentation is a primary disadvantage of which memory allocation technique?",
+    "options": [
+      "A. Hashed Page Table",
+      "B. Contiguous Allocation",
+      "C. Paging",
+      "D. Inverted Page Table"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Contiguous Allocation",
+    "source_question_number": 37,
+    "source_question_text": "連續配置與碎片 External fragmentation is a primary disadvantage of which memory allocation technique?",
+    "source_answer": "B",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 16,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-038",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 In paging, the waste of space when an allocated memory block is larger than the required size is called:",
+    "options": [
+      "A. Stack Overflow",
+      "B. External Fragmentation",
+      "C. Internal Fragmentation",
+      "D. Memory Leakage"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Internal Fragmentation",
+    "source_question_number": 38,
+    "source_question_text": "連續配置與碎片 In paging, the waste of space when an allocated memory block is larger than the required size is called:",
+    "source_answer": "C",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 17,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-039",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 哪種記憶體分配策略會導致 內部碎片？",
+    "options": [
+      "A. 分頁 (Paging)",
+      "B. 交換 (Swapping)",
+      "C. 動態連結 (Dynamic Linking)",
+      "D. 分段 (Segmentation)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "分頁 (Paging)",
+    "source_question_number": 39,
+    "source_question_text": "連續配置與碎片 哪種記憶體分配策略會導致 內部碎片？",
+    "source_answer": "A",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 18,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-040",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 Which memory allocation strategy leads to Internal Fragmentation?",
+    "options": [
+      "A. Dynamic Linking",
+      "B. Segmentation",
+      "C. Swapping",
+      "D. Paging"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Paging",
+    "source_question_number": 40,
+    "source_question_text": "連續配置與碎片 Which memory allocation strategy leads to Internal Fragmentation?",
+    "source_answer": "D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 19,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-041",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 Which register is used in contiguous memory allocation to mark the starting physical address of a program?",
+    "options": [
+      "A. Index Register",
+      "B. Program Counter",
+      "C. Base Register",
+      "D. Limit Register"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Base Register",
+    "source_question_number": 41,
+    "source_question_text": "連續配置與碎片 Which register is used in contiguous memory allocation to mark the starting physical address of a program?",
+    "source_answer": "C",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 20,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-059",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB In paging, physical memory is divided into fixed-size blocks called:",
+    "options": [
+      "A. Frames",
+      "B. Pages",
+      "C. Segments",
+      "D. Sectors"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Frames",
+    "source_question_number": 59,
+    "source_question_text": "分頁與 TLB In paging, physical memory is divided into fixed-size blocks called:",
+    "source_answer": "A",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 21,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-060",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB What is the main purpose of the Translation Lookaside Buffer (TLB)?",
+    "options": [
+      "A. Perform swapping operations",
+      "B. Store the entire page table",
+      "C. Cache recently used page table entries",
+      "D. Determine page size"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Cache recently used page table entries",
+    "source_question_number": 60,
+    "source_question_text": "分頁與 TLB What is the main purpose of the Translation Lookaside Buffer (TLB)?",
+    "source_answer": "C",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 22,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-061",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB 轉譯後備緩衝區 (TLB) 的主要用途是？",
+    "options": [
+      "A. 進行交換操作",
+      "B. 快取最近使用的頁表條目",
+      "C. 儲存完整頁表",
+      "D. 決定分頁大小"
+    ],
+    "options_status": "complete",
+    "correct_answer": "快取最近使用的頁表條目",
+    "source_question_number": 61,
+    "source_question_text": "分頁與 TLB 轉譯後備緩衝區 (TLB) 的主要用途是？",
+    "source_answer": "B",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 23,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-062",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB In paging, which part of the logical address is used as an index into the page table?",
+    "options": [
+      "A. Page Number",
+      "B. Frame Number",
+      "C. Page Offset",
+      "D. Base Address"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page Number",
+    "source_question_number": 62,
+    "source_question_text": "分頁與 TLB In paging, which part of the logical address is used as an index into the page table?",
+    "source_answer": "A",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 24,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-063",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB 在分頁中，邏輯地址的哪個部分用於作為頁表的索引？",
+    "options": [
+      "A. 分頁號 (Frame Number)",
+      "B. 頁號 (Page Number)",
+      "C. 頁偏移量 (Page Offset)",
+      "D. 基底地址 (Base Address)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "頁號 (Page Number)",
+    "source_question_number": 63,
+    "source_question_text": "分頁與 TLB 在分頁中，邏輯地址的哪個部分用於作為頁表的索引？",
+    "source_answer": "B",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 25,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-064",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB 在分頁中，物理記憶體被劃分為固定大小的塊，這些塊被稱為？",
+    "options": [
+      "A. Pages",
+      "B. Segments",
+      "C. Sectors",
+      "D. Frames"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Frames",
+    "source_question_number": 64,
+    "source_question_text": "分頁與 TLB 在分頁中，物理記憶體被劃分為固定大小的塊，這些塊被稱為？",
+    "source_answer": "D",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 26,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-080",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 哪個頁表結構在整個系統中只有一個頁表，且每個條目對應一個物理幀？",
+    "options": [
+      "A. 分層分頁 (Hierarchical Paging)",
+      "B. 倒置頁表 (Inverted Page Table)",
+      "C. 二級頁表 (Two-level Page Table)",
+      "D. 雜湊頁表 (Hashed Page Table)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "倒置頁表 (Inverted Page Table)",
+    "source_question_number": 80,
+    "source_question_text": "頁表結構 哪個頁表結構在整個系統中只有一個頁表，且每個條目對應一個物理幀？",
+    "source_answer": "B",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 27,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-081",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 Which page table structure has only one page table for the entire system, where each entry corresponds to a physical frame?",
+    "options": [
+      "A. Inverted Page Table",
+      "B. Hashed Page Table",
+      "C. Two-level Page Table",
+      "D. Hierarchical Paging"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Inverted Page Table",
+    "source_question_number": 81,
+    "source_question_text": "頁表結構 Which page table structure has only one page table for the entire system, where each entry corresponds to a physical frame?",
+    "source_answer": "A",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 28,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-082",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 In Hierarchical Paging, how is the page table itself treated?",
+    "options": [
+      "A. Stored in the backing store",
+      "B. Segmented",
+      "C. Stored in the TLB",
+      "D. Paged"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Paged",
+    "source_question_number": 82,
+    "source_question_text": "頁表結構 In Hierarchical Paging, how is the page table itself treated?",
+    "source_answer": "D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 29,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-083",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 在分層分頁 (Hierarchical Paging) 中，頁表本身被如何處理？",
+    "options": [
+      "A. 進行分段",
+      "B. 進行分頁",
+      "C. 存儲在後備儲存中",
+      "D. 存儲在 TLB 中"
+    ],
+    "options_status": "complete",
+    "correct_answer": "進行分頁",
+    "source_question_number": 83,
+    "source_question_text": "頁表結構 在分層分頁 (Hierarchical Paging) 中，頁表本身被如何處理？",
+    "source_answer": "B",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 30,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-099",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分段 分段 (Segmentation) 記憶體管理中，程式的邏輯地址由哪兩部分組成？",
+    "options": [
+      "A. Page & Offset",
+      "B. Frame & Offset",
+      "C. Segment & Offset",
+      "D. Base & Limit"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Segment & Offset",
+    "source_question_number": 99,
+    "source_question_text": "分段 分段 (Segmentation) 記憶體管理中，程式的邏輯地址由哪兩部分組成？",
+    "source_answer": "C",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 31,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-100",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分段 Which memory management technique views a program as a collection of logical units?",
+    "options": [
+      "A. Paging",
+      "B. Contiguous Allocation",
+      "C. Swapping",
+      "D. Segmentation"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Segmentation",
+    "source_question_number": 100,
+    "source_question_text": "分段 Which memory management technique views a program as a collection of logical units?",
+    "source_answer": "D",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 32,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-101",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分段 In Segmentation memory management, which two parts compose the program's logical address?",
+    "options": [
+      "A. Page & Offset",
+      "B. Frame & Offset",
+      "C. Base & Limit",
+      "D. Segment & Offset"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Segment & Offset",
+    "source_question_number": 101,
+    "source_question_text": "分段 In Segmentation memory management, which two parts compose the program's logical address?",
+    "source_answer": "D",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 33,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-102",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分段 哪個記憶體管理技術將程式視為一組邏輯單元？",
+    "options": [
+      "A. 分頁 (Paging)",
+      "B. 交換 (Swapping)",
+      "C. 連續分配 (Contiguous Allocation)",
+      "D. 分段 (Segmentation)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "分段 (Segmentation)",
+    "source_question_number": 102,
+    "source_question_text": "分段 哪個記憶體管理技術將程式視為一組邏輯單元？",
+    "source_answer": "D",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 34,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-109",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 The small piece of code used to replace a dynamically linked routine is called a:",
+    "options": [
+      "A. Buffer",
+      "B. Stub",
+      "C. Frame",
+      "D. Block"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Stub",
+    "source_question_number": 109,
+    "source_question_text": "載入、交換與連結 The small piece of code used to replace a dynamically linked routine is called a:",
+    "source_answer": "B",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 35,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-110",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 What is a main advantage of dynamic loading?",
+    "options": [
+      "A. Eliminate external fragmentation",
+      "B. Increase I/O speed",
+      "C. Better memory utilization",
+      "D. Reduce overall program size"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Better memory utilization",
+    "source_question_number": 110,
+    "source_question_text": "載入、交換與連結 What is a main advantage of dynamic loading?",
+    "source_answer": "C",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 36,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-111",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 交換 (Swapping) 機制中，主記憶體中的程序會被移到哪個儲存設備？",
+    "options": [
+      "A. 暫存器 (Registers)",
+      "B. 後備儲存 (Backing Store)",
+      "C. 快取 (Cache)",
+      "D. 輔助記憶體 (Auxiliary Memory)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "後備儲存 (Backing Store)",
+    "source_question_number": 111,
+    "source_question_text": "載入、交換與連結 交換 (Swapping) 機制中，主記憶體中的程序會被移到哪個儲存設備？",
+    "source_answer": "B",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 37,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-112",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 動態連結 中，將連結推遲到何時進行？",
+    "options": [
+      "A. 編譯時間 (Compile Time)",
+      "B. 執行時間 (Execution Time)",
+      "C. 載入時間 (Load Time)",
+      "D. 啟動時間 (Startup Time)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "執行時間 (Execution Time)",
+    "source_question_number": 112,
+    "source_question_text": "載入、交換與連結 動態連結 中，將連結推遲到何時進行？",
+    "source_answer": "B",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 38,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-113",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 用於替換動態連結常式的代碼片段被稱為？",
+    "options": [
+      "A. Buffer",
+      "B. Frame",
+      "C. Block",
+      "D. Stub"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Stub",
+    "source_question_number": 113,
+    "source_question_text": "載入、交換與連結 用於替換動態連結常式的代碼片段被稱為？",
+    "source_answer": "D",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 39,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-114",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 程式必須從磁碟載入到何處才能執行？",
+    "options": [
+      "A. 暫存器 (Registers)",
+      "B. 快取 (Cache)",
+      "C. 輔助記憶體 (Auxiliary Memory)",
+      "D. 主記憶體 (Main Memory)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "主記憶體 (Main Memory)",
+    "source_question_number": 114,
+    "source_question_text": "載入、交換與連結 程式必須從磁碟載入到何處才能執行？",
+    "source_answer": "D",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 40,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-115",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 哪個是動態載入的主要優點？",
+    "options": [
+      "A. 提高 I/O 速度",
+      "B. 消除外部碎片",
+      "C. 更好的記憶體利用率",
+      "D. 減少程式總體大小"
+    ],
+    "options_status": "complete",
+    "correct_answer": "更好的記憶體利用率",
+    "source_question_number": 115,
+    "source_question_text": "載入、交換與連結 哪個是動態載入的主要優點？",
+    "source_answer": "C",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 41,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-116",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 When is linking postponed until in Dynamic Linking?",
+    "options": [
+      "A. Execution Time",
+      "B. Load Time",
+      "C. Compile Time",
+      "D. Startup Time"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Execution Time",
+    "source_question_number": 116,
+    "source_question_text": "載入、交換與連結 When is linking postponed until in Dynamic Linking?",
+    "source_answer": "A",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 42,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-117",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 哪個機制允許常式在被呼叫時才載入，以提高記憶體利用率？",
+    "options": [
+      "A. 動態載入 (Dynamic Loading)",
+      "B. 靜態載入 (Static Loading)",
+      "C. 絕對載入 (Absolute Loading)",
+      "D. 靜態連結 (Static Linking)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "動態載入 (Dynamic Loading)",
+    "source_question_number": 117,
+    "source_question_text": "載入、交換與連結 哪個機制允許常式在被呼叫時才載入，以提高記憶體利用率？",
+    "source_answer": "A",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 43,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-118",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 Where must a program be brought from disk to be run?",
+    "options": [
+      "A. Auxiliary Memory",
+      "B. Main Memory",
+      "C. Cache",
+      "D. Registers"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Main Memory",
+    "source_question_number": 118,
+    "source_question_text": "載入、交換與連結 Where must a program be brought from disk to be run?",
+    "source_answer": "B",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 44,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-119",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 Which mechanism allows routines to be loaded only when they are called, improving memory utilization?",
+    "options": [
+      "A. Static Loading",
+      "B. Dynamic Loading",
+      "C. Absolute Loading",
+      "D. Static Linking"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Dynamic Loading",
+    "source_question_number": 119,
+    "source_question_text": "載入、交換與連結 Which mechanism allows routines to be loaded only when they are called, improving memory utilization?",
+    "source_answer": "B",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 45,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-120",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 In the Swapping mechanism, where is a process in main memory moved to?",
+    "options": [
+      "A. Backing Store",
+      "B. Registers",
+      "C. Auxiliary Memory",
+      "D. Cache"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Backing Store",
+    "source_question_number": 120,
+    "source_question_text": "載入、交換與連結 In the Swapping mechanism, where is a process in main memory moved to?",
+    "source_answer": "A",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 46,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-133",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel What technology did Intel develop to extend the physical address space for 32-bit applications beyond 4GB?",
+    "options": [
+      "A. Dynamic Loading",
+      "B. Inverted Page Table",
+      "C. Address Binding",
+      "D. Page Address Extension (PAE)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page Address Extension (PAE)",
+    "source_question_number": 133,
+    "source_question_text": "架構案例：ARM／Intel What technology did Intel develop to extend the physical address space for 32-bit applications beyond 4GB?",
+    "source_answer": "D",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 47,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-134",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel What typical page sizes are used in the ARM architecture?",
+    "options": [
+      "A. 1MB and 2MB",
+      "B. 1KB and 2KB",
+      "C. 4KB and 16KB",
+      "D. 32KB and 64KB"
+    ],
+    "options_status": "complete",
+    "correct_answer": "4KB and 16KB",
+    "source_question_number": 134,
+    "source_question_text": "架構案例：ARM／Intel What typical page sizes are used in the ARM architecture?",
+    "source_answer": "C",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 48,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U9-20261130-135",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel ARM 架構中，通常使用哪些大小的頁面 (Pages)？",
+    "options": [
+      "A. 4KB 和 16KB",
+      "B. 32KB 和 64KB",
+      "C. 1MB 和 2MB",
+      "D. 1KB 和 2KB"
+    ],
+    "options_status": "complete",
+    "correct_answer": "4KB 和 16KB",
+    "source_question_number": 135,
+    "source_question_text": "架構案例：ARM／Intel ARM 架構中，通常使用哪些大小的頁面 (Pages)？",
+    "source_answer": "A",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 49,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-005",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 哪些是記憶體保護 (Protection of Memory) 的目標？",
+    "options": [
+      "A. 提高 CPU 的時脈速度",
+      "B. 確保程式執行的正確性",
+      "C. 確保使用者程序之間互不影響",
+      "D. 確保作業系統不受使用者程序影響"
+    ],
+    "options_status": "complete",
+    "correct_answer": "確保程式執行的正確性\n確保使用者程序之間互不影響\n確保作業系統不受使用者程序影響",
+    "source_question_number": 5,
+    "source_question_text": "記憶體保護 哪些是記憶體保護 (Protection of Memory) 的目標？",
+    "source_answer": "B、C、D",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 50,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-006",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 In memory protection, which conditions are jointly checked using the Base Register and Limit Register?",
+    "options": [
+      "A. Logical address < Base Register",
+      "B. Logical address < Limit Register",
+      "C. Logical address ≤ Limit Register",
+      "D. Logical address ≥ 0"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Logical address < Limit Register\nLogical address ≥ 0",
+    "source_question_number": 6,
+    "source_question_text": "記憶體保護 In memory protection, which conditions are jointly checked using the Base Register and Limit Register?",
+    "source_answer": "B、D",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 51,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-007",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 記憶體保護機制中，基底暫存器 (Base Register) 和限制暫存器 (Limit Register) 共同用來檢查哪些條件？",
+    "options": [
+      "A. 邏輯地址 < 限制暫存器",
+      "B. 邏輯地址 < 基底暫存器",
+      "C. 邏輯地址 ≤ 限制暫存器",
+      "D. 邏輯地址 ≥ 0"
+    ],
+    "options_status": "complete",
+    "correct_answer": "邏輯地址 < 限制暫存器\n邏輯地址 ≥ 0",
+    "source_question_number": 7,
+    "source_question_text": "記憶體保護 記憶體保護機制中，基底暫存器 (Base Register) 和限制暫存器 (Limit Register) 共同用來檢查哪些條件？",
+    "source_answer": "A、D",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 52,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-008",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體保護 What are the goals of Memory Protection?",
+    "options": [
+      "A. To increase the CPU clock speed",
+      "B. To ensure the OS is not affected by user processes",
+      "C. To ensure the correct operation of programs",
+      "D. To ensure user processes do not affect each other"
+    ],
+    "options_status": "complete",
+    "correct_answer": "To ensure the OS is not affected by user processes\nTo ensure the correct operation of programs\nTo ensure user processes do not affect each other",
+    "source_question_number": 8,
+    "source_question_text": "記憶體保護 What are the goals of Memory Protection?",
+    "source_answer": "B、C、D",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 53,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-025",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 載入時間 (Load Time) 地址綁定具有哪些特性？",
+    "options": [
+      "A. 不需要 MMU 的硬體支持",
+      "B. 程式在執行時可以被移動",
+      "C. 程式的最終物理地址在載入時確定",
+      "D. 編譯器產生可重定位程式碼"
+    ],
+    "options_status": "complete",
+    "correct_answer": "不需要 MMU 的硬體支持\n程式的最終物理地址在載入時確定\n編譯器產生可重定位程式碼",
+    "source_question_number": 25,
+    "source_question_text": "位址繫結 載入時間 (Load Time) 地址綁定具有哪些特性？",
+    "source_answer": "A、C、D",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 54,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-026",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 執行時地址綁定 (Execution Time Address Binding) 具有哪些特性？",
+    "options": [
+      "A. 程式碼必須是可重定位的",
+      "B. 地址轉換由 MMU 處理",
+      "C. 允許程序在執行期間移動",
+      "D. 生成絕對程式碼"
+    ],
+    "options_status": "complete",
+    "correct_answer": "程式碼必須是可重定位的\n地址轉換由 MMU 處理\n允許程序在執行期間移動",
+    "source_question_number": 26,
+    "source_question_text": "位址繫結 執行時地址綁定 (Execution Time Address Binding) 具有哪些特性？",
+    "source_answer": "A、B、C",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 55,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-027",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 What are the characteristics of Load Time Address Binding?",
+    "options": [
+      "A. The program can be moved during execution",
+      "B. Does not require MMU hardware support",
+      "C. Compiler generates relocatable code",
+      "D. The program's final physical address is determined at load time"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Does not require MMU hardware support\nCompiler generates relocatable code\nThe program's final physical address is determined at load time",
+    "source_question_number": 27,
+    "source_question_text": "位址繫結 What are the characteristics of Load Time Address Binding?",
+    "source_answer": "B、C、D",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 56,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-028",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "位址繫結 What are the characteristics of Execution Time Address Binding?",
+    "options": [
+      "A. Allows the process to be moved during execution",
+      "B. Address translation is handled by the MMU",
+      "C. Code must be relocatable",
+      "D. Generates absolute code"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Allows the process to be moved during execution\nAddress translation is handled by the MMU\nCode must be relocatable",
+    "source_question_number": 28,
+    "source_question_text": "位址繫結 What are the characteristics of Execution Time Address Binding?",
+    "source_answer": "A、B、C",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 57,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-042",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 How does the Paging mechanism solve the problems associated with contiguous memory allocation?",
+    "options": [
+      "A. Allows a program to be non-contiguous in memory",
+      "B. Eliminates internal fragmentation",
+      "C. Simplifies memory protection",
+      "D. Eliminates external fragmentation"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Allows a program to be non-contiguous in memory\nEliminates external fragmentation",
+    "source_question_number": 42,
+    "source_question_text": "連續配置與碎片 How does the Paging mechanism solve the problems associated with contiguous memory allocation?",
+    "source_answer": "A、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 58,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-043",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 Regarding Internal Fragmentation, which statements are correct?",
+    "options": [
+      "A. Occurs in the Segmentation mechanism",
+      "B. Total available space is sufficient but not contiguous",
+      "C. Is caused by the allocated block being larger than the process requires",
+      "D. Occurs in the Paging mechanism"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Is caused by the allocated block being larger than the process requires\nOccurs in the Paging mechanism",
+    "source_question_number": 43,
+    "source_question_text": "連續配置與碎片 Regarding Internal Fragmentation, which statements are correct?",
+    "source_answer": "C、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 59,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-044",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 哪些策略可用於處理連續記憶體分配中的外部碎片？",
+    "options": [
+      "A. 分頁 (Paging)",
+      "B. 分段 (Segmentation)",
+      "C. 首次適配 (First-fit)",
+      "D. 壓縮 (Compaction)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "分頁 (Paging)\n壓縮 (Compaction)",
+    "source_question_number": 44,
+    "source_question_text": "連續配置與碎片 哪些策略可用於處理連續記憶體分配中的外部碎片？",
+    "source_answer": "A、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 60,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-045",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 分頁 (Paging) 機制如何解決連續記憶體分配帶來的問題？",
+    "options": [
+      "A. 消除內部碎片",
+      "B. 消除外部碎片",
+      "C. 簡化記憶體保護",
+      "D. 允許程序在記憶體中不連續"
+    ],
+    "options_status": "complete",
+    "correct_answer": "消除外部碎片\n允許程序在記憶體中不連續",
+    "source_question_number": 45,
+    "source_question_text": "連續配置與碎片 分頁 (Paging) 機制如何解決連續記憶體分配帶來的問題？",
+    "source_answer": "B、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 61,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-046",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 In contiguous memory allocation, which of the following are types of memory fragmentation?",
+    "options": [
+      "A. Logical Fragmentation",
+      "B. Internal Fragmentation",
+      "C. Virtual Fragmentation",
+      "D. External Fragmentation"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Internal Fragmentation\nExternal Fragmentation",
+    "source_question_number": 46,
+    "source_question_text": "連續配置與碎片 In contiguous memory allocation, which of the following are types of memory fragmentation?",
+    "source_answer": "B、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 62,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-047",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 關於 內部碎片 (Internal Fragmentation)，哪些敘述是正確的？",
+    "options": [
+      "A. 總可用空間足夠但不是連續的",
+      "B. 發生在分頁 (Paging) 機制中",
+      "C. 發生在分段 (Segmentation) 機制中",
+      "D. 是因為分配的塊大於程序所需"
+    ],
+    "options_status": "complete",
+    "correct_answer": "發生在分頁 (Paging) 機制中\n是因為分配的塊大於程序所需",
+    "source_question_number": 47,
+    "source_question_text": "連續配置與碎片 關於 內部碎片 (Internal Fragmentation)，哪些敘述是正確的？",
+    "source_answer": "B、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 63,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-048",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 Which strategies can be used to deal with external fragmentation in contiguous memory allocation?",
+    "options": [
+      "A. Compaction",
+      "B. First-fit",
+      "C. Segmentation",
+      "D. Paging"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Compaction\nPaging",
+    "source_question_number": 48,
+    "source_question_text": "連續配置與碎片 Which strategies can be used to deal with external fragmentation in contiguous memory allocation?",
+    "source_answer": "A、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 64,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-049",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "連續配置與碎片 連續記憶體分配中，下列哪些是記憶體碎片 (Fragmentation) 的類型？",
+    "options": [
+      "A. 外部碎片 (External Fragmentation)",
+      "B. 邏輯碎片 (Logical Fragmentation)",
+      "C. 虛擬碎片 (Virtual Fragmentation)",
+      "D. 內部碎片 (Internal Fragmentation)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "外部碎片 (External Fragmentation)\n內部碎片 (Internal Fragmentation)",
+    "source_question_number": 49,
+    "source_question_text": "連續配置與碎片 連續記憶體分配中，下列哪些是記憶體碎片 (Fragmentation) 的類型？",
+    "source_answer": "A、D",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 65,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-056",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "非連續配置方式 Which are techniques for Non-contiguous Memory Allocation?",
+    "options": [
+      "A. Hierarchical Paging",
+      "B. Contiguous Allocation",
+      "C. Paging",
+      "D. Segmentation"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Hierarchical Paging\nPaging\nSegmentation",
+    "source_question_number": 56,
+    "source_question_text": "非連續配置方式 Which are techniques for Non-contiguous Memory Allocation?",
+    "source_answer": "A、C、D",
+    "topic": "非連續配置方式",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 66,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-057",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "非連續配置方式 哪些是非連續記憶體分配 (Non-contiguous Memory Allocation) 的技術？",
+    "options": [
+      "A. 分段 (Segmentation)",
+      "B. 分層分頁 (Hierarchical Paging)",
+      "C. 分頁 (Paging)",
+      "D. 連續分配 (Contiguous Allocation)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "分段 (Segmentation)\n分層分頁 (Hierarchical Paging)\n分頁 (Paging)",
+    "source_question_number": 57,
+    "source_question_text": "非連續配置方式 哪些是非連續記憶體分配 (Non-contiguous Memory Allocation) 的技術？",
+    "source_answer": "A、B、C",
+    "topic": "非連續配置方式",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 67,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-065",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB 當處理器從 TLB 遺失 (TLB Miss) 時，系統必須執行哪些步驟？",
+    "options": [
+      "A. 存取主記憶體中的頁表",
+      "B. 將新的頁表條目寫入 TLB",
+      "C. 從 TLB 中刪除一個舊條目",
+      "D. 執行 I/O 操作從磁碟載入頁面"
+    ],
+    "options_status": "complete",
+    "correct_answer": "存取主記憶體中的頁表\n將新的頁表條目寫入 TLB",
+    "source_question_number": 65,
+    "source_question_text": "分頁與 TLB 當處理器從 TLB 遺失 (TLB Miss) 時，系統必須執行哪些步驟？",
+    "source_answer": "A、B",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 68,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-066",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB 在分頁系統中，轉譯後備緩衝區 (TLB) 條目通常包含哪些資訊？",
+    "options": [
+      "A. 幀號 (Frame Number)",
+      "B. 頁偏移量 (Page Offset)",
+      "C. 程序 ID (Process ID)",
+      "D. 頁號 (Page Number)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "幀號 (Frame Number)\n程序 ID (Process ID)\n頁號 (Page Number)",
+    "source_question_number": 66,
+    "source_question_text": "分頁與 TLB 在分頁系統中，轉譯後備緩衝區 (TLB) 條目通常包含哪些資訊？",
+    "source_answer": "A、C、D",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 69,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-067",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB In a paging system, which information is typically included in a TLB entry?",
+    "options": [
+      "A. Page Number",
+      "B. Page Offset",
+      "C. Frame Number",
+      "D. Process ID"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page Number\nFrame Number\nProcess ID",
+    "source_question_number": 67,
+    "source_question_text": "分頁與 TLB In a paging system, which information is typically included in a TLB entry?",
+    "source_answer": "A、C、D",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 70,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-068",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁與 TLB When a processor suffers a TLB Miss, which steps must the system perform?",
+    "options": [
+      "A. Perform I/O operations to load the page from disk",
+      "B. Access the page table in main memory",
+      "C. Delete an old entry from the TLB",
+      "D. Write the new page table entry into the TLB"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Access the page table in main memory\nWrite the new page table entry into the TLB",
+    "source_question_number": 68,
+    "source_question_text": "分頁與 TLB When a processor suffers a TLB Miss, which steps must the system perform?",
+    "source_answer": "B、D",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 71,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-084",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 哪些是分層分頁 (Hierarchical Paging) 的特點？",
+    "options": [
+      "A. 用來處理大的虛擬地址空間",
+      "B. 允許頁表本身被分頁",
+      "C. 邏輯地址被分為多個部分 (例如：兩個頁號和一個偏移量)",
+      "D. 只需要一個單一的頁表"
+    ],
+    "options_status": "complete",
+    "correct_answer": "用來處理大的虛擬地址空間\n允許頁表本身被分頁\n邏輯地址被分為多個部分 (例如：兩個頁號和一個偏移量)",
+    "source_question_number": 84,
+    "source_question_text": "頁表結構 哪些是分層分頁 (Hierarchical Paging) 的特點？",
+    "source_answer": "A、B、C",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 72,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-085",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 What are the characteristics of Hierarchical Paging?",
+    "options": [
+      "A. Used to handle large virtual address spaces",
+      "B. Requires only a single page table",
+      "C. Allows the page table itself to be paged",
+      "D. The logical address is divided into multiple parts (e.g., two page numbers and an offset)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Used to handle large virtual address spaces\nAllows the page table itself to be paged\nThe logical address is divided into multiple parts (e.g., two page numbers and an offset)",
+    "source_question_number": 85,
+    "source_question_text": "頁表結構 What are the characteristics of Hierarchical Paging?",
+    "source_answer": "A、C、D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 73,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-086",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 In paging address translation, which information is typically included in a Page Table Entry?",
+    "options": [
+      "A. Process ID",
+      "B. Frame Number",
+      "C. Protection Bits",
+      "D. Valid/Invalid Bit"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Frame Number\nProtection Bits\nValid/Invalid Bit",
+    "source_question_number": 86,
+    "source_question_text": "頁表結構 In paging address translation, which information is typically included in a Page Table Entry?",
+    "source_answer": "B、C、D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 74,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-087",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 Compared to traditional page tables, what are the main advantages of an Inverted Page Table?",
+    "options": [
+      "A. Solves the external fragmentation problem",
+      "B. Address translation is faster",
+      "C. Each entry corresponds to a physical frame",
+      "D. Reduces the memory space required for the page table per process"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Each entry corresponds to a physical frame\nReduces the memory space required for the page table per process",
+    "source_question_number": 87,
+    "source_question_text": "頁表結構 Compared to traditional page tables, what are the main advantages of an Inverted Page Table?",
+    "source_answer": "C、D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 75,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-088",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 為什麼簡單的線性頁表 (Linear Page Table) 在 64 位元系統中不再實用？",
+    "options": [
+      "A. 頁表必須儲存在磁碟上",
+      "B. 邏輯地址空間過於龐大",
+      "C. 頁表佔用的記憶體空間太大",
+      "D. 記憶體存取速度太慢"
+    ],
+    "options_status": "complete",
+    "correct_answer": "邏輯地址空間過於龐大\n頁表佔用的記憶體空間太大",
+    "source_question_number": 88,
+    "source_question_text": "頁表結構 為什麼簡單的線性頁表 (Linear Page Table) 在 64 位元系統中不再實用？",
+    "source_answer": "B、C",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 76,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-089",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 In an Inverted Page Table, which pieces of information are needed to search for the required entry?",
+    "options": [
+      "A. Page Offset",
+      "B. Process ID",
+      "C. Page Number of Virtual Address",
+      "D. Base Address of Page Table in Main Memory"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Process ID\nPage Number of Virtual Address",
+    "source_question_number": 89,
+    "source_question_text": "頁表結構 In an Inverted Page Table, which pieces of information are needed to search for the required entry?",
+    "source_answer": "B、C",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 77,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-090",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 倒置頁表 (Inverted Page Table) 與傳統頁表相比，其主要優點有哪些？",
+    "options": [
+      "A. 地址轉換速度更快",
+      "B. 每個條目對應一個物理幀",
+      "C. 解決了外部碎片問題",
+      "D. 減少了每個程序所需頁表的記憶體空間"
+    ],
+    "options_status": "complete",
+    "correct_answer": "每個條目對應一個物理幀\n減少了每個程序所需頁表的記憶體空間",
+    "source_question_number": 90,
+    "source_question_text": "頁表結構 倒置頁表 (Inverted Page Table) 與傳統頁表相比，其主要優點有哪些？",
+    "source_answer": "B、D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 78,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-091",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 在 倒置頁表 (Inverted Page Table) 中，尋找所需條目需要哪些資訊？",
+    "options": [
+      "A. 頁偏移量 (Page Offset)",
+      "B. 頁表在主記憶體的基底地址 (Base Address of Page Table in Main Memory)",
+      "C. 程序 ID (Process ID)",
+      "D. 虛擬地址的頁號 (Page Number of Virtual Address)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "程序 ID (Process ID)\n虛擬地址的頁號 (Page Number of Virtual Address)",
+    "source_question_number": 91,
+    "source_question_text": "頁表結構 在 倒置頁表 (Inverted Page Table) 中，尋找所需條目需要哪些資訊？",
+    "source_answer": "C、D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 79,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-092",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁表結構 Why are simple linear page tables no longer practical in 64-bit systems?",
+    "options": [
+      "A. The page table must be stored on disk",
+      "B. The logical address space is too enormous",
+      "C. Memory access speed is too slow",
+      "D. The memory space occupied by the page table is too large"
+    ],
+    "options_status": "complete",
+    "correct_answer": "The logical address space is too enormous\nThe memory space occupied by the page table is too large",
+    "source_question_number": 92,
+    "source_question_text": "頁表結構 Why are simple linear page tables no longer practical in 64-bit systems?",
+    "source_answer": "B、D",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 80,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-103",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分段 In Segmentation memory management, which information is contained in each entry of the Segment Table?",
+    "options": [
+      "A. Frame Number",
+      "B. Base Address",
+      "C. Protection Bits",
+      "D. Limit"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Base Address\nProtection Bits\nLimit",
+    "source_question_number": 103,
+    "source_question_text": "分段 In Segmentation memory management, which information is contained in each entry of the Segment Table?",
+    "source_answer": "B、C、D",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 81,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-104",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分段 分段 (Segmentation) 記憶體管理中，段表 (Segment Table) 的每個條目包含哪些資訊？",
+    "options": [
+      "A. 限制 (Limit)",
+      "B. 幀號 (Frame Number)",
+      "C. 基底地址 (Base Address)",
+      "D. 保護位元 (Protection Bits)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "限制 (Limit)\n基底地址 (Base Address)\n保護位元 (Protection Bits)",
+    "source_question_number": 104,
+    "source_question_text": "分段 分段 (Segmentation) 記憶體管理中，段表 (Segment Table) 的每個條目包含哪些資訊？",
+    "source_answer": "A、C、D",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 82,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-121",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 動態連結 (Dynamic Linking) 相較於靜態連結有哪些優勢？",
+    "options": [
+      "A. 常式僅在需要時才載入",
+      "B. 程式執行檔較小",
+      "C. 允許多個程序共享同一個庫",
+      "D. 消除內部碎片"
+    ],
+    "options_status": "complete",
+    "correct_answer": "常式僅在需要時才載入\n程式執行檔較小\n允許多個程序共享同一個庫",
+    "source_question_number": 121,
+    "source_question_text": "載入、交換與連結 動態連結 (Dynamic Linking) 相較於靜態連結有哪些優勢？",
+    "source_answer": "A、B、C",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 83,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-122",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 哪些是 動態載入 (Dynamic Loading) 的優點？",
+    "options": [
+      "A. 解決了外部碎片",
+      "B. 只有在需要時才載入常式",
+      "C. 提高了記憶體利用率",
+      "D. 允許建置大型程式"
+    ],
+    "options_status": "complete",
+    "correct_answer": "只有在需要時才載入常式\n提高了記憶體利用率\n允許建置大型程式",
+    "source_question_number": 122,
+    "source_question_text": "載入、交換與連結 哪些是 動態載入 (Dynamic Loading) 的優點？",
+    "source_answer": "B、C、D",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 84,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-123",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 What are the main costs associated with the Swapping mechanism?",
+    "options": [
+      "A. Time to transfer the process from memory to backing store",
+      "B. Time overhead of context switching",
+      "C. Time to transfer the process from backing store to memory",
+      "D. Time cost of TLB miss"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Time to transfer the process from memory to backing store\nTime overhead of context switching\nTime to transfer the process from backing store to memory",
+    "source_question_number": 123,
+    "source_question_text": "載入、交換與連結 What are the main costs associated with the Swapping mechanism?",
+    "source_answer": "A、B、C",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 85,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-124",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 What are the advantages of Dynamic Loading?",
+    "options": [
+      "A. Routines are loaded only when needed",
+      "B. Solves external fragmentation",
+      "C. Allows the construction of large programs",
+      "D. Improves memory utilization"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Routines are loaded only when needed\nAllows the construction of large programs\nImproves memory utilization",
+    "source_question_number": 124,
+    "source_question_text": "載入、交換與連結 What are the advantages of Dynamic Loading?",
+    "source_answer": "A、C、D",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 86,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-125",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 What are the advantages of Dynamic Linking compared to static linking?",
+    "options": [
+      "A. Eliminates internal fragmentation",
+      "B. Allows multiple programs to share the same library",
+      "C. Smaller executable program size",
+      "D. Routines are loaded only when needed"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Allows multiple programs to share the same library\nSmaller executable program size\nRoutines are loaded only when needed",
+    "source_question_number": 125,
+    "source_question_text": "載入、交換與連結 What are the advantages of Dynamic Linking compared to static linking?",
+    "source_answer": "B、C、D",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 87,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-126",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "載入、交換與連結 交換 (Swapping) 機制的主要成本包括哪些？",
+    "options": [
+      "A. TLB 遺失的時間成本",
+      "B. 將程序從記憶體傳輸到後備儲存的時間",
+      "C. 將程序從後備儲存傳輸到記憶體的時間",
+      "D. 上下文切換的時間開銷"
+    ],
+    "options_status": "complete",
+    "correct_answer": "將程序從記憶體傳輸到後備儲存的時間\n將程序從後備儲存傳輸到記憶體的時間\n上下文切換的時間開銷",
+    "source_question_number": 126,
+    "source_question_text": "載入、交換與連結 交換 (Swapping) 機制的主要成本包括哪些？",
+    "source_answer": "B、C、D",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 88,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-136",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel In the ARM Architecture paging, which statements are correct?",
+    "options": [
+      "A. Uses only a single level of TLB",
+      "B. Supports 4 KB and 16 KB pages",
+      "C. Uses two-level paging for smaller pages",
+      "D. 1 MB and 16 MB pages are termed sections"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Supports 4 KB and 16 KB pages\nUses two-level paging for smaller pages\n1 MB and 16 MB pages are termed sections",
+    "source_question_number": 136,
+    "source_question_text": "架構案例：ARM／Intel In the ARM Architecture paging, which statements are correct?",
+    "source_answer": "B、C、D",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 89,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-137",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel 關於 Intel x86-64 架構的分頁，哪些敘述是正確的？",
+    "options": [
+      "A. 使用四級分頁層次結構",
+      "B. 實際僅實作 48 位元地址空間",
+      "C. 頁面大小包括 4 KB, 2 MB, 和 1 GB",
+      "D. 不支持頁地址擴展 (PAE)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "使用四級分頁層次結構\n實際僅實作 48 位元地址空間\n頁面大小包括 4 KB, 2 MB, 和 1 GB",
+    "source_question_number": 137,
+    "source_question_text": "架構案例：ARM／Intel 關於 Intel x86-64 架構的分頁，哪些敘述是正確的？",
+    "source_answer": "A、B、C",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 90,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-138",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel 在 ARM 架構 的分頁中，哪些是正確的？",
+    "options": [
+      "A. 1 MB 和 16 MB 的頁面被稱為區段 (sections)",
+      "B. 僅使用單一級別的 TLB",
+      "C. 支援 4 KB 和 16 KB 的頁面",
+      "D. 對於較小的頁面使用兩級分頁"
+    ],
+    "options_status": "complete",
+    "correct_answer": "1 MB 和 16 MB 的頁面被稱為區段 (sections)\n支援 4 KB 和 16 KB 的頁面\n對於較小的頁面使用兩級分頁",
+    "source_question_number": 138,
+    "source_question_text": "架構案例：ARM／Intel 在 ARM 架構 的分頁中，哪些是正確的？",
+    "source_answer": "A、C、D",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 91,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U9-20261130-139",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "choice",
+    "question": "架構案例：ARM／Intel Regarding paging in the Intel x86-64 architecture, which statements are correct?",
+    "options": [
+      "A. Only 48 bits of addressing are practically implemented",
+      "B. Uses a four-level paging hierarchy",
+      "C. Page sizes include 4 KB, 2 MB, and 1 GB",
+      "D. Does not support Page Address Extension (PAE)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Only 48 bits of addressing are practically implemented\nUses a four-level paging hierarchy\nPage sizes include 4 KB, 2 MB, and 1 GB",
+    "source_question_number": 139,
+    "source_question_text": "架構案例：ARM／Intel Regarding paging in the Intel x86-64 architecture, which statements are correct?",
+    "source_answer": "A、B、C",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 92,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-009",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 Memory protection is implemented by a pair of registers: the [__1__] register holds the smallest legal physical address, and the [__2__] register specifies the size of the program's address range. (Please answer in English lowercase, one space between letters)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）base\n（2）limit",
+    "source_question_number": 9,
+    "source_question_text": "記憶體保護 Memory protection is implemented by a pair of registers: the ____________ register holds the smallest legal physical address, and the ____________ register specifies the size of the program's address range. (Please answer in English lowercase, one space between letters)",
+    "source_answer": "base/limit",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 93,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-010",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 在分頁中，頁表中的 [__1__] 位元用於指示對應的頁面是合法還是非法的，從而提供記憶體保護。 (請用小寫英文回答 字母間用-)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "valid-invalid",
+    "source_question_number": 10,
+    "source_question_text": "記憶體保護 在分頁中，頁表中的 ____________ 位元用於指示對應的頁面是合法還是非法的，從而提供記憶體保護。 (請用小寫英文回答 字母間用-)",
+    "source_answer": "valid-invalid",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 94,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-011",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 記憶體保護是透過一對暫存器實現的： [__1__] 暫存器定義了程序最小的合法物理地址，而 [__2__] 暫存器定義了程序的地址範圍大小。 (請用小寫英文回答，字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）base\n（2）limit",
+    "source_question_number": 11,
+    "source_question_text": "記憶體保護 記憶體保護是透過一對暫存器實現的： ____________ 暫存器定義了程序最小的合法物理地址，而 ____________ 暫存器定義了程序的地址範圍大小。 (請用小寫英文回答，字母間留一個空白)",
+    "source_answer": "base/limit",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 95,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-012",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 The Memory Management Unit (MMU) uses the [__1__] and [__2__] registers to determine if a program's address access is legal. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）base\n（2）limit",
+    "source_question_number": 12,
+    "source_question_text": "記憶體保護 The Memory Management Unit (MMU) uses the ____________ and ____________ registers to determine if a program's address access is legal. (Please answer in English lowercase)",
+    "source_answer": "base/limit",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 96,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-013",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 記憶體管理單元 (MMU) 使用 [__1__] 和 [__2__] 暫存器來判斷程序的地址存取是否合法。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）base\n（2）limit",
+    "source_question_number": 13,
+    "source_question_text": "記憶體保護 記憶體管理單元 (MMU) 使用 ____________ 和 ____________ 暫存器來判斷程序的地址存取是否合法。 (請用小寫英文回答)",
+    "source_answer": "base/limit",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 97,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-014",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 To protect a process's page table when a TLB miss occurs, the page table itself is usually stored in a [__1__] memory area of main memory. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "protected",
+    "source_question_number": 14,
+    "source_question_text": "記憶體保護 To protect a process's page table when a TLB miss occurs, the page table itself is usually stored in a ____________ memory area of main memory. (Please answer in English lowercase)",
+    "source_answer": "protected",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 98,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-015",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 In paging, the [__1__] bit in the page table is used to indicate whether the associated page is legal or illegal, thus providing memory protection. (Please answer in English lowercase with a - between words)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "valid-invalid",
+    "source_question_number": 15,
+    "source_question_text": "記憶體保護 In paging, the ____________ bit in the page table is used to indicate whether the associated page is legal or illegal, thus providing memory protection. (Please answer in English lowercase with a - between words)",
+    "source_answer": "valid-invalid",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 99,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-016",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體保護 為了在 TLB 遺失時保護程序的頁表，頁表本身通常存儲在主記憶體的 [__1__] 記憶體區域中。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "protected",
+    "source_question_number": 16,
+    "source_question_text": "記憶體保護 為了在 TLB 遺失時保護程序的頁表，頁表本身通常存儲在主記憶體的 ____________ 記憶體區域中。 (請用小寫英文回答)",
+    "source_answer": "protected",
+    "topic": "記憶體保護",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 100,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-029",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "位址繫結 如果程序在執行期間可以從記憶體的一個位置移動到另一個位置，則地址綁定必須推遲到[__1__]時間。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "execution",
+    "source_question_number": 29,
+    "source_question_text": "位址繫結 如果程序在執行期間可以從記憶體的一個位置移動到另一個位置，則地址綁定必須推遲到[1]時間。 (請用小寫英文回答)",
+    "source_answer": "execution",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 101,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-030",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "位址繫結 If a process can be moved from one memory location to another during execution, address binding must be delayed until [__1__] time. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "execution",
+    "source_question_number": 30,
+    "source_question_text": "位址繫結 If a process can be moved from one memory location to another during execution, address binding must be delayed until ____________ time. (Please answer in English lowercase)",
+    "source_answer": "execution",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 102,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-031",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "位址繫結 Load Time address binding requires the compiler to generate [__1__] code. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "relocatable",
+    "source_question_number": 31,
+    "source_question_text": "位址繫結 Load Time address binding requires the compiler to generate ____________ code. (Please answer in English lowercase)",
+    "source_answer": "relocatable",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 103,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-032",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "位址繫結 [__1__] is the mechanism for mapping logical addresses to physical addresses in a program. (Please answer in English lowercase, one space between letters)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "address binding",
+    "source_question_number": 32,
+    "source_question_text": "位址繫結 ____________ is the mechanism for mapping logical addresses to physical addresses in a program. (Please answer in English lowercase, one space between letters)",
+    "source_answer": "address binding",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 104,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-033",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "位址繫結 [__1__] 是將程式中的邏輯地址轉換為物理地址的機制。 (請用小寫英文回答，字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "address binding",
+    "source_question_number": 33,
+    "source_question_text": "位址繫結 ____________ 是將程式中的邏輯地址轉換為物理地址的機制。 (請用小寫英文回答，字母間留一個空白)",
+    "source_answer": "address binding",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 105,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-034",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "位址繫結 載入時間 (Load Time) 地址綁定要求編譯器生成 [__1__] 程式碼。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "relocatable",
+    "source_question_number": 34,
+    "source_question_text": "位址繫結 載入時間 (Load Time) 地址綁定要求編譯器生成 ____________ 程式碼。 (請用小寫英文回答)",
+    "source_answer": "relocatable",
+    "topic": "位址繫結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 106,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-050",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "連續配置與碎片 The main problem with contiguous memory allocation is [__1__] fragmentation, where total available space is sufficient but not contiguous. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "external",
+    "source_question_number": 50,
+    "source_question_text": "連續配置與碎片 The main problem with contiguous memory allocation is ____________ fragmentation, where total available space is sufficient but not contiguous. (Please answer in English lowercase)",
+    "source_answer": "external",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 107,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-051",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "連續配置與碎片 In Contiguous Memory Allocation, if a sufficiently large contiguous space cannot be found, [__1__] must be performed to eliminate external fragmentation. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "compaction",
+    "source_question_number": 51,
+    "source_question_text": "連續配置與碎片 In Contiguous Memory Allocation, if a sufficiently large contiguous space cannot be found, [1] must be performed to eliminate external fragmentation. (Please answer in English lowercase)",
+    "source_answer": "compaction",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 108,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-052",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "連續配置與碎片 在連續記憶體分配中，若無法找到足夠大的連續空間，則需要執行 [__1__] 來消除外部碎片。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "compaction",
+    "source_question_number": 52,
+    "source_question_text": "連續配置與碎片 在連續記憶體分配中，若無法找到足夠大的連續空間，則需要執行 ____________ 來消除外部碎片。 (請用小寫英文回答)",
+    "source_answer": "compaction",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 109,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-053",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "連續配置與碎片 連續記憶體分配的主要問題是 [__1__] 碎片，即總可用空間足夠，但不是連續的。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "external",
+    "source_question_number": 53,
+    "source_question_text": "連續配置與碎片 連續記憶體分配的主要問題是 ____________ 碎片，即總可用空間足夠，但不是連續的。 (請用小寫英文回答)",
+    "source_answer": "external",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 110,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-054",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "連續配置與碎片 The unused space resulting from an allocated block being larger than the process requires in paging is called [__1__] fragmentation. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "internal",
+    "source_question_number": 54,
+    "source_question_text": "連續配置與碎片 The unused space resulting from an allocated block being larger than the process requires in paging is called ____________ fragmentation. (Please answer in English lowercase)",
+    "source_answer": "internal",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 111,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-055",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "連續配置與碎片 在分頁中，由於分配給程序的塊大於其需求而導致的未使用空間，稱為 [__1__] 碎片。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "internal",
+    "source_question_number": 55,
+    "source_question_text": "連續配置與碎片 在分頁中，由於分配給程序的塊大於其需求而導致的未使用空間，稱為 ____________ 碎片。 (請用小寫英文回答)",
+    "source_answer": "internal",
+    "topic": "連續配置與碎片",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 112,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-058",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "非連續配置方式 地址轉換時，CPU 產生的邏輯地址被分為兩部分： [__1__] 和 [__2__] 。 (請用小寫英文回答，字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）page number\n（2）page offset",
+    "source_question_number": 58,
+    "source_question_text": "非連續配置方式 地址轉換時，CPU 產生的邏輯地址被分為兩部分： ____________ 和 ____________ 。 (請用小寫英文回答，字母間留一個空白)",
+    "source_answer": "page number/page offset",
+    "topic": "非連續配置方式",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 113,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-069",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB The [__1__] is a special, fast lookup hardware cache used to speed up page table entry lookups. Please answer using English abbreviations in uppercase.",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "TLB",
+    "source_question_number": 69,
+    "source_question_text": "分頁與 TLB The ____________ is a special, fast lookup hardware cache used to speed up page table entry lookups. Please answer using English abbreviations in uppercase.",
+    "source_answer": "TLB",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 114,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-070",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB In paging, the [__1__] address generated by the CPU is translated into a [__2__] address. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）logical\n（2）physical",
+    "source_question_number": 70,
+    "source_question_text": "分頁與 TLB In paging, the ____________ address generated by the CPU is translated into a ____________ address. (Please answer in English lowercase)",
+    "source_answer": "logical/physical",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 115,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-071",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB To distinguish between page table entries of different processes in the TLB, a [__1__] field is often included. (Please answer using English abbreviations in uppercase.)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "PID",
+    "source_question_number": 71,
+    "source_question_text": "分頁與 TLB To distinguish between page table entries of different processes in the TLB, a ____________ field is often included. (Please answer using English abbreviations in uppercase.)",
+    "source_answer": "PID",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 116,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-072",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB 在分頁 (Paging) 中，邏輯記憶體被分成大小固定的塊稱為 [__1__] ，物理記憶體被分成相同大小的塊稱為 [__2__] 。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）pages\n（2）frames",
+    "source_question_number": 72,
+    "source_question_text": "分頁與 TLB 在分頁 (Paging) 中，邏輯記憶體被分成大小固定的塊稱為 ____________ ，物理記憶體被分成相同大小的塊稱為 ____________ 。 (請用小寫英文回答)",
+    "source_answer": "pages/frames",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 117,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-073",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB 在 TLB 中，為了區分不同程序的頁表條目，通常會包含一個 [__1__] 欄位。 (請用英文簡寫並用大寫回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "PID",
+    "source_question_number": 73,
+    "source_question_text": "分頁與 TLB 在 TLB 中，為了區分不同程序的頁表條目，通常會包含一個 ____________ 欄位。 (請用英文簡寫並用大寫回答)",
+    "source_answer": "PID",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 118,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-074",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB [__1__] 是一種特殊的硬體快取，用於提高頁表條目的查詢速度。 (請用英文簡寫並用大寫回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "TLB",
+    "source_question_number": 74,
+    "source_question_text": "分頁與 TLB ____________ 是一種特殊的硬體快取，用於提高頁表條目的查詢速度。 (請用英文簡寫並用大寫回答)",
+    "source_answer": "TLB",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 119,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-075",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB In Paging, logical memory is broken into fixed-size blocks called [__1__] , and physical memory is broken into blocks of the same size called [__2__] . (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）pages\n（2）frames",
+    "source_question_number": 75,
+    "source_question_text": "分頁與 TLB In Paging, logical memory is broken into fixed-size blocks called ____________ , and physical memory is broken into blocks of the same size called ____________ . (Please answer in English lowercase)",
+    "source_answer": "pages/frames",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 120,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-076",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB 分頁的目標是允許程序的 [__1__] 地址空間在物理記憶體中是非連續的。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "logical",
+    "source_question_number": 76,
+    "source_question_text": "分頁與 TLB 分頁的目標是允許程序的 ____________ 地址空間在物理記憶體中是非連續的。 (請用小寫英文回答)",
+    "source_answer": "logical",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 121,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-077",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB The logical address generated by the CPU is divided into two parts during address translation: the [__1__] and the [__2__] . (Please answer in English lowercase, one space between letters)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）page number\n（2）page offset",
+    "source_question_number": 77,
+    "source_question_text": "分頁與 TLB The logical address generated by the CPU is divided into two parts during address translation: the ____________ and the ____________ . (Please answer in English lowercase, one space between letters)",
+    "source_answer": "page number/page offset",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 122,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-078",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB The goal of Paging is to allow a program's [__1__] address space to be non-contiguous in physical memory. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "logical",
+    "source_question_number": 78,
+    "source_question_text": "分頁與 TLB The goal of Paging is to allow a program's ____________ address space to be non-contiguous in physical memory. (Please answer in English lowercase)",
+    "source_answer": "logical",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 123,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-079",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分頁與 TLB 在分頁中，CPU 產生的 [__1__] 地址被轉換為 [__2__] 地址。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）logical\n（2）physical",
+    "source_question_number": 79,
+    "source_question_text": "分頁與 TLB 在分頁中，CPU 產生的 ____________ 地址被轉換為 ____________ 地址。 (請用小寫英文回答)",
+    "source_answer": "logical/physical",
+    "topic": "分頁與",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 124,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-093",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁表結構 To handle excessively large page tables, Hashed Page Tables use the virtual address to perform a [__1__] into a hash table, with each entry containing a linked list. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "lookup",
+    "source_question_number": 93,
+    "source_question_text": "頁表結構 To handle excessively large page tables, Hashed Page Tables use the virtual address to perform a [1] into a hash table, with each entry containing a linked list. (Please answer in English lowercase)",
+    "source_answer": "lookup",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 125,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-094",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁表結構 在 [__1__] 頁表中，每個條目對應一個物理 [__2__] ，且包含虛擬地址的頁號和擁有該頁的程序 ID。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）inverted\n（2）frame",
+    "source_question_number": 94,
+    "source_question_text": "頁表結構 在 ____________ 頁表中，每個條目對應一個物理 ____________ ，且包含虛擬地址的頁號和擁有該頁的程序 ID。 (請用小寫英文回答)",
+    "source_answer": "inverted/frame",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 126,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-095",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁表結構 分層分頁解決了單一頁表過大的問題，它將頁表本身進行了 [__1__] 。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "paging",
+    "source_question_number": 95,
+    "source_question_text": "頁表結構 分層分頁解決了單一頁表過大的問題，它將頁表本身進行了 ____________ 。 (請用小寫英文回答)",
+    "source_answer": "paging",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 127,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-096",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁表結構 Hierarchical paging solves the problem of an excessively large single page table by [__1__] the page table itself. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "paging",
+    "source_question_number": 96,
+    "source_question_text": "頁表結構 Hierarchical paging solves the problem of an excessively large single page table by ____________ the page table itself. (Please answer in English lowercase)",
+    "source_answer": "paging",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 128,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-097",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁表結構 In the [__1__] page table, each entry corresponds to a physical [__2__] and contains the page number of the virtual address and the process ID that owns the page. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）inverted\n（2）frame",
+    "source_question_number": 97,
+    "source_question_text": "頁表結構 In the ____________ page table, each entry corresponds to a physical ____________ and contains the page number of the virtual address and the process ID that owns the page. (Please answer in English lowercase)",
+    "source_answer": "inverted/frame",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 129,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-098",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁表結構 為了處理過大的頁表，雜湊頁表使用虛擬地址對雜湊表進行 [__1__] ，其中每個條目包含一個鏈結串列。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "lookup",
+    "source_question_number": 98,
+    "source_question_text": "頁表結構 為了處理過大的頁表，雜湊頁表使用虛擬地址對雜湊表進行 ____________ ，其中每個條目包含一個鏈結串列。 (請用小寫英文回答)",
+    "source_answer": "lookup",
+    "topic": "頁表結構",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 130,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-105",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分段 在分段中，邏輯地址由[__1__]號和[__2__]組成。 (請用小寫英文回答，字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）segment number\n（2）offset",
+    "source_question_number": 105,
+    "source_question_text": "分段 在分段中，邏輯地址由[1]號和[2]組成。 (請用小寫英文回答，字母間留一個空白)",
+    "source_answer": "segment number/offset",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 131,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-106",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分段 分段 (Segmentation) 是一種記憶體管理方案，它將記憶體視為一組邏輯單元，稱為 [__1__] 。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "segments",
+    "source_question_number": 106,
+    "source_question_text": "分段 分段 (Segmentation) 是一種記憶體管理方案，它將記憶體視為一組邏輯單元，稱為 ____________ 。 (請用小寫英文回答)",
+    "source_answer": "segments",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 132,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-107",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分段 In segmentation, the logical address consists of the [__1__] and the [__2__] . (Please answer in English lowercase, one space between letters)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）segment number\n（2）offset",
+    "source_question_number": 107,
+    "source_question_text": "分段 In segmentation, the logical address consists of the ____________ and the ____________ . (Please answer in English lowercase, one space between letters)",
+    "source_answer": "segment number/offset",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 133,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-108",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "分段 Segmentation is a memory management scheme that views memory as a collection of logical units called [__1__] . (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "segments",
+    "source_question_number": 108,
+    "source_question_text": "分段 Segmentation is a memory management scheme that views memory as a collection of logical units called ____________ . (Please answer in English lowercase)",
+    "source_answer": "segments",
+    "topic": "分段",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 134,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-127",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "載入、交換與連結 動態連結中，連結過程被延遲到 [__1__] 時間。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "execution",
+    "source_question_number": 127,
+    "source_question_text": "載入、交換與連結 動態連結中，連結過程被延遲到 ____________ 時間。 (請用小寫英文回答)",
+    "source_answer": "execution",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 135,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-128",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "載入、交換與連結 動態載入使用一個稱為 [__1__] 的代碼片段來定位和載入所需的庫常式，並在載入後用常式的地址替換它。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "stub",
+    "source_question_number": 128,
+    "source_question_text": "載入、交換與連結 動態載入使用一個稱為 ____________ 的代碼片段來定位和載入所需的庫常式，並在載入後用常式的地址替換它。 (請用小寫英文回答)",
+    "source_answer": "stub",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 136,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-129",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "載入、交換與連結 Dynamic linking uses a small piece of code called a [__1__] to locate and load the required library routine, and replaces itself with the routine's address after loading. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "stub",
+    "source_question_number": 129,
+    "source_question_text": "載入、交換與連結 Dynamic linking uses a small piece of code called a ____________ to locate and load the required library routine, and replaces itself with the routine's address after loading. (Please answer in English lowercase)",
+    "source_answer": "stub",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 137,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-130",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "載入、交換與連結 Swapping moves a process from main memory to the [__1__] , which is typically a fast [__2__] device. (Please answer in English lowercase, one space between letters)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）backing store\n（2）disk",
+    "source_question_number": 130,
+    "source_question_text": "載入、交換與連結 Swapping moves a process from main memory to the ____________ , which is typically a fast ____________ device. (Please answer in English lowercase, one space between letters)",
+    "source_answer": "backing store/disk",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 138,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-131",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "載入、交換與連結 In Dynamic Linking, the linking process is delayed until [__1__] time. (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "execution",
+    "source_question_number": 131,
+    "source_question_text": "載入、交換與連結 In Dynamic Linking, the linking process is delayed until ____________ time. (Please answer in English lowercase)",
+    "source_answer": "execution",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 139,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-132",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "載入、交換與連結 交換 (Swapping) 將程序從主記憶體移到 [__1__] ，這通常是一種快速 [__2__] 設備。 (請用小寫英文回答，字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）backing store\n（2）disk",
+    "source_question_number": 132,
+    "source_question_text": "載入、交換與連結 交換 (Swapping) 將程序從主記憶體移到 ____________ ，這通常是一種快速 ____________ 設備。 (請用小寫英文回答，字母間留一個空白)",
+    "source_answer": "backing store/disk",
+    "topic": "載入、交換與連結",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 140,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-140",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "架構案例：ARM／Intel Intel x86-64 架構在實務上僅實作了[__1__]位元的虛擬地址空間。 (請用數字回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "48",
+    "source_question_number": 140,
+    "source_question_text": "架構案例：ARM／Intel Intel x86-64 架構在實務上僅實作了[1]位元的虛擬地址空間。 (請用數字回答)",
+    "source_answer": "48",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 141,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-141",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "架構案例：ARM／Intel ARM 架構將 1 MB 和 16 MB 頁面稱為 [__1__] 。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "sections",
+    "source_question_number": 141,
+    "source_question_text": "架構案例：ARM／Intel ARM 架構將 1 MB 和 16 MB 頁面稱為 ____________ 。 (請用小寫英文回答)",
+    "source_answer": "sections",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 142,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-142",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "架構案例：ARM／Intel 允許 32 位元應用程式存取超過 4GB 物理記憶體空間的 Intel 技術是 [__1__] 。 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "pae",
+    "source_question_number": 142,
+    "source_question_text": "架構案例：ARM／Intel 允許 32 位元應用程式存取超過 4GB 物理記憶體空間的 Intel 技術是 ____________ 。 (請用小寫英文回答)",
+    "source_answer": "pae",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 143,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-143",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "架構案例：ARM／Intel The ARM architecture refers to 1 MB and 16 MB pages as [__1__] . (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "sections",
+    "source_question_number": 143,
+    "source_question_text": "架構案例：ARM／Intel The ARM architecture refers to 1 MB and 16 MB pages as ____________ . (Please answer in English lowercase)",
+    "source_answer": "sections",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 144,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-144",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "架構案例：ARM／Intel The Intel x86-64 architecture practically implements only [__1__] bits of virtual addressing. (Please answer in number )",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "48",
+    "source_question_number": 144,
+    "source_question_text": "架構案例：ARM／Intel The Intel x86-64 architecture practically implements only ____________ bits of virtual addressing. (Please answer in number )",
+    "source_answer": "48",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  },
+  {
+    "id": 145,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U9-20261130-145",
+    "sources": [
+      "OS_U8-U9_完整題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "架構案例：ARM／Intel The Intel technology that allows 32-bit applications to access more than 4GB of physical memory space is [__1__] . (Please answer in English lowercase)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "pae",
+    "source_question_number": 145,
+    "source_question_text": "架構案例：ARM／Intel The Intel technology that allows 32-bit applications to access more than 4GB of physical memory space is ____________ . (Please answer in English lowercase)",
+    "source_answer": "pae",
+    "topic": "架構案例：ARM／Intel",
+    "answer_basis": "user_supplied_complete_bank_20261130"
+  }
+]

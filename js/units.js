@@ -19,7 +19,8 @@ export const SUBJECTS = [
         { id: "u5", name: "U5", questionCount: 127, dataUrl: "../data/os-u5.json" },
         { id: "u6", name: "U6", questionCount: 234, dataUrl: "../data/os-u6.json" },
         { id: "u7", name: "U7", questionCount: 165, dataUrl: "../data/os-u7.json" },
-        { id: "u8", name: "U8", questionCount: 167, dataUrl: "../data/os-u8.json" },
+        { id: "u8", name: "U8", questionCount: 180, dataUrl: "../data/os-u8.json" },
+        { id: "u9", name: "U9", questionCount: 145, dataUrl: "../data/os-u9.json" },
         { id: "treasure", name: "挖寶單元", questionCount: 70, dataUrl: "../data/os-treasure.json" }
     ] }
 ];

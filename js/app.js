@@ -36,7 +36,7 @@ const practice = initPractice({
         leaveSubject(true);
     },
     async loadQuestions(subjectId, unitId) {
-        if (!practiceUnits(subjectId).includes(unitId)) throw new Error('目前開放演算法 U7、U8、作業系統 U6～U8。');
+        if (!practiceUnits(subjectId).includes(unitId)) throw new Error('目前開放演算法 U7、U8、作業系統 U6～U9。');
         // U5 uses the published shared bank and has no built-in JSON file.
         const unit = getUnit(subjectId, unitId) || (unitId === 'u5' ? {dataUrl:null,sharedOnly:true} : null);
         if (!unit) throw new Error('此單元尚無可用題庫，請稍後重試。');

@@ -55,7 +55,7 @@ export function initPractice({getContext,loadQuestions,onVerificationFailed}) {
         pool=null;poolUnit=null;verificationPool=null;loading=true;$('practiceRetry').hidden=true;
         message('正在載入 '+unitLabel(unit)+'……');sync();
         try {
-            if(!practiceUnits(subject).length||!practiceUnits(subject).includes(unit))throw new Error((subject==='os'?'目前開放作業系統 U6～U8。':'目前開放演算法 U7、U8。'));
+            if(!practiceUnits(subject).length||!practiceUnits(subject).includes(unit))throw new Error((subject==='os'?'目前開放作業系統 U6～U9。':'目前開放演算法 U7、U8。'));
             const [questions,checks]=await Promise.all([
                 loadQuestions(requestedSubject,unit),
                 (async()=>{
@@ -187,8 +187,8 @@ export function initPractice({getContext,loadQuestions,onVerificationFailed}) {
         subject=next;version++;pool=null;poolUnit=null;verificationPool=null;verification=null;loading=false;session=null;opened=false;
         $('practiceUnit').innerHTML=practiceUnits(next).map(unit=>'<option value="'+unit+'">'+subjectLabel()+' '+(unit==='treasure'?'挖寶單元':unit.toUpperCase())+'</option>').join('');
         $('practiceUnit').value=next==='os'?'u6':'u8';
-        $('practiceDescription').textContent=next==='os'?'作業系統 U6～U8，每題作答後立即核對答案。全部題包含本單元所有可出題的題目。':'演算法 U7、U8，每題作答後立即核對答案。全部題包含本單元所有可出題的題目。';document.querySelector('[name="practiceCount"][value="30"]').checked=true;
-        $('practiceRetry').hidden=true;message((subject==='os'?'目前開放作業系統 U6～U8。':'目前開放演算法 U7、U8。'));render();
+        $('practiceDescription').textContent=next==='os'?'作業系統 U6～U9，每題作答後立即核對答案。全部題包含本單元所有可出題的題目。':'演算法 U7、U8，每題作答後立即核對答案。全部題包含本單元所有可出題的題目。';document.querySelector('[name="practiceCount"][value="30"]').checked=true;
+        $('practiceRetry').hidden=true;message((subject==='os'?'目前開放作業系統 U6～U9。':'目前開放演算法 U7、U8。'));render();
     }
     setSubject(null);
     return {setSubject};
