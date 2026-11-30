@@ -1,4 +1,4 @@
-name: Static website
+name: Static website checks
 on:
   push:
     branches: [main]
@@ -21,21 +21,3 @@ jobs:
           node-version: '24'
       - run: npm run build
       - run: npm run check:deploy
-      - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: dist
-  pages:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

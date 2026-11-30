@@ -2,7 +2,7 @@
 
 演算法、作業系統與英文共用同一套靜態原始碼。正式來源只有 [Chiyyaa/algorithm-question-bank](https://github.com/Chiyyaa/algorithm-question-bank)。
 
-正式入口為 [Cloudflare 學習題庫](https://algorithm-question-bank.winter0101.workers.dev/)，[GitHub Pages](https://chiyyaa.github.io/algorithm-question-bank/) 保留備用。使用者已於 2026-11-26 明確確認切換；兩站共用既有 Supabase。
+唯一對外入口為 [Cloudflare 學習題庫](https://algorithm-question-bank.winter0101.workers.dev/)。使用者已於 2026-11-30 確認停用 GitHub Pages；GitHub 保留唯一原始碼，帳號與協作資料仍使用原 Supabase。
 
 ## 功能現況
 
@@ -15,14 +15,14 @@ OS U2～U5 與挖寶僅退出測驗選單，題庫全部保留。搜尋、篩選
 
 依使用者指示，考前必會、背景音樂與首頁提醒從公開輸出移除。原始碼中待人工刪除的殘留檔案見 [手動刪檔清單](docs/manual-cleanup.txt)。不批量刪檔，不清空使用者瀏覽器儲存資料。
 
-[英文題庫](https://chiyyaa.github.io/algorithm-question-bank/english.html) 與原有語音發音保留。[大禮包](https://github.com/Chiyyaa/algorithm-question-bank/releases/tag/v2026.11.24-coursereader) 仍使用 11/24 發行的 CourseReader_Windows.zip，不複製進 Cloudflare。
+[英文題庫](https://algorithm-question-bank.winter0101.workers.dev/english.html) 與原有語音發音保留。[大禮包](https://github.com/Chiyyaa/algorithm-question-bank/releases/tag/v2026.11.24-coursereader) 仍使用 11/24 發行的 CourseReader_Windows.zip，不複製進 Cloudflare。
 
 ## 架構
 
-- GitHub 管理唯一原始碼；兩平台使用同一份 static-assets.json 允許清單和 dist 建置結果。
+- GitHub 管理唯一原始碼；Cloudflare 使用 static-assets.json 允許清單及 dist 建置結果。
 - Cloudflare Workers Static Assets 直接服務靜態檔，wrangler.jsonc 沒有 main、不啟用 run_worker_first，不建立 Worker API、D1、R2、KV 或 Durable Objects。
-- GitHub Pages 保留原專案子路徑。Cloudflare 使用根網域；頁面、模組、題庫及圖片皆以相對路徑載入。
-- 兩站共用原 Supabase 專案、帳號、資料庫、RLS 與 RPC。部署不執行任何 SQL 遷移，不重建帳號、不重跑 schema。
+- GitHub Pages 已停用。Cloudflare 使用根網域；頁面、模組、題庫及圖片皆以相對路徑載入，保留原子路徑相容性測試。
+- Cloudflare 沿用原 Supabase 專案、帳號、資料庫、RLS 與 RPC。部署不執行任何 SQL 遷移，不重建帳號、不重跑 schema。
 - 前端 collaboration-config.js 僅含可公開的 Supabase URL / publishable key；service_role、secret、環境檔、資料庫設定、測試截圖與原始測驗檔不得進入 dist。
 
 ## 建置與本地驗證
@@ -52,13 +52,11 @@ deployment.json 含來源 commit 與各公開檔案 SHA-256，供核對兩平台
 5. 把確切正式來源加入下節的 Supabase CORS；保留 Pages 來源。
 6. 核對部署網址的首頁、英文、協作、migration.html、deployment.json 和題庫資源。跨站帳號與協作需人工驗收；對決仍維護，標示未驗證。
 
-### 後續由 GitHub 更新兩平台
+### 後續由 GitHub 更新 Cloudflare
 
-Pages Settings → Build and deployment → Source 已設為 GitHub Actions，由 .github/workflows/static-site.yml 發布 dist，保留原網址。請勿改回直接公開整個儲存庫。
+GitHub main 的網站變更由 Cloudflare Workers Builds 建置並發布。GitHub Actions 的 .github/workflows/static-site.yml 只執行建置與部署檔案檢查，沒有 Pages artifact、Pages 發布工作或 Pages 寫入權限；不會重新啟用舊站。
 
-Cloudflare Workers & Pages → algorithm-question-bank → Settings → Build，連接同一 GitHub 儲存庫，正式監聽 main；Build command 設 npm run build && npm run check:deploy，Deploy command 設 npm run deploy:cloudflare，Root directory 留空。連接與新增 GitHub App 權限由使用者確認。此設定會自動更新 Cloudflare 正式站，Pages 也由同一 main 的網站變更觸發更新。
-
-只選一種 Cloudflare 部署途徑（Workers Builds 或人工 Wrangler），不要再疊加另一個自動部署工作。Pages 與 Cloudflare 各自建置同一 commit，README-only 變更不應觸發不必要發布；Cloudflare 可在 Build watch paths 設定與 Pages workflow 相同的前端及建置檔案範圍。
+Cloudflare Workers & Pages → algorithm-question-bank → Settings → Build，維持連接 Chiyyaa/algorithm-question-bank 的 main；Build command 為 npm run build && npm run check:deploy，Deploy command 為 npm run deploy:cloudflare，Root directory 為 /。預覽建置關閉。若自動建置未完成，可在確認既有授權有效後使用相同原始碼人工部署；不要建立第二個自動部署流程。
 
 ## Supabase 控制台設定與驗收
 
@@ -73,7 +71,7 @@ Cloudflare Workers & Pages → algorithm-question-bank → Settings → Build，
 
 不同來源的 localStorage、sessionStorage、IndexedDB 不共享，Supabase 共用帳號也不會讓瀏覽器登入狀態自動搬移。現版未使用 IndexedDB；測驗進度在記憶體中，換頁或重新整理會重設，需先完成本輪測驗。
 
-先把含備份工具的版本發布到舊 Pages，再開啟舊站 migration.html 匯出 JSON；在新站同頁選檔檢查，再按「匯入缺少的資料」。工具只允許既有偏好與歷史私人題目鍵，排除 session/token/房間憑證；不讀取 sessionStorage、不傳送伺服器、不覆寫同名資料、不刪舊站資料。舊版私人題目保留為歷史原始資料，不重新啟用私人題庫功能。備份可能含私人內容，勿提交 Git 或分享公開連結。
+Pages 停用前已使用舊站 migration.html 匯出本機資料。已有備份可在 Cloudflare 的 migration.html 選檔檢查，再按「匯入缺少的資料」；舊 Pages 網址停用後無法再透過舊頁面匯出。工具只允許既有偏好與歷史私人題目鍵，排除 session/token/房間憑證；不讀取 sessionStorage、不傳送伺服器、不覆寫同名資料、不刪舊站資料。舊版私人題目保留為歷史原始資料，不重新啟用私人題庫功能。備份可能含私人內容，勿提交 Git 或分享公開連結。
 
 公開／已送審協作資料保留於原 Supabase；未儲存的表單內容不在備份內，需先處理完畢。日夜偏好仍依台北 06:00／18:00 到期切換，過期偏好不會強制延長。
 
@@ -87,9 +85,9 @@ Workers Builds Free 目前為每月 3,000 分鐘、同時 1 個建置。此案�
 
 ## 回復方案
 
-- 正式站失敗時，改用 Pages 備用入口，無須變更資料庫或搬回資料。
+- 正式站失敗時，回復 Cloudflare 的先前成功版本，無須變更資料庫或搬回資料；Pages 已停用，不再是可直接使用的備用入口。
 - Cloudflare 控制台選擇先前成功版本 Rollback，或在原始碼建立 revert commit 再部署；避免改寫 Git 歷史或強推。
-- Pages 已切成 Actions 後，先前成功的靜態版本可由對應 commit 重新建置發布；不要直接恢復整個儲存庫作公開目錄。
+- 若未來要恢復 Pages，必須另行確認後重建只發布 dist 的流程並重新啟用 Pages；不要直接公開整個儲存庫。
 - 暫停 Cloudflare 自動建置即可停止新版本推送，保留 GitHub 單一來源。此案不刪 Worker、不刪帳號、不刪資料庫。
 - 換回舊站時，原站瀏覽器資料仍在；若在新站新增了本機資料，先匯出保留。兩邊均不自動清除。
 
@@ -103,4 +101,8 @@ Workers Builds Free 目前為每月 3,000 分鐘、同時 1 個建置。此案�
 
 2026-11-26 經使用者確認，帳號子網域由 morris-yu0215 改為 winter0101，Worker 由 algorithm-question-bank-test 改為 algorithm-question-bank。舊 workers.dev 網址已停止服務，不假設有自動轉址；GitHub Pages 原網址不變。更名後須各站重新登入；舊站備份工具當時回報 0 項可匯出資料，其他裝置或瀏覽器的資料不在本次檢查範圍內。更名前已保留原資料庫，沒有資料庫遷移。
 
-Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 Supabase COLLAB_ALLOWED_ORIGINS，避免下一次發布使用舊名稱。若要恢復主要入口，先使用 Pages；不要假設原帳號子網域永遠能重新取得。
+Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 Supabase COLLAB_ALLOWED_ORIGINS，避免下一次發布使用舊名稱。若要回復正式站，使用 Cloudflare 先前成功版本；不要假設原帳號子網域永遠能重新取得。
+
+## GitHub Pages 停用紀錄
+
+2026-11-30 經使用者確認，停用 chiyyaa.github.io/algorithm-question-bank/，僅保留 Cloudflare 對外服務。停站前目前瀏覽器的備份工具回報已匯出 3 項資料，不含登入憑證；其他裝置與瀏覽器未檢查。GitHub 儲存庫、既有題庫、歷史版本與 Supabase 不刪除。Supabase 既有允許來源設定未在這次停站中更動；上文提到 Pages 的後端設定及更名紀錄屬歷史相容性資訊，不代表 Pages 仍提供網站。
