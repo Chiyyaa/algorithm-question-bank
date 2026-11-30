@@ -9,6 +9,7 @@ export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
     function status(text,error=false){$('batchStatus').textContent=text;$('batchStatus').classList.toggle('is-error',error);$('batchStatus').setAttribute('role',error?'alert':'status');}
     function sync(){$('batchCompare').disabled=busy||!questions.length||!subject;$('batchScope').disabled=busy;}
     function clearResults(){$('batchResults').hidden=true;$('batchResultList').replaceChildren();$('batchResultSummary').textContent='';}
+    function imageBadge(q,references=[]){return q.hasImage||references.some(ref=>ref.image)?'<span class="batch-state batch-state-review">含圖片／圖表</span>':'';}
     function details(q){
         return '<details class="batch-original"><summary>查看完整題目與選項</summary><div class="batch-stem">'+esc(q.stem)+'</div>'+
             (q.options.length?'<ul class="batch-options">'+q.options.map(o=>'<li>'+esc(o.label+'．'+o.text)+'</li>').join('')+'</ul>':'<p class="batch-muted">填空 '+q.blankCount+' 格</p>')+'</details>';
@@ -29,7 +30,7 @@ export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
             const decoded=decodeBatchFile(await file.arrayBuffer());if(token!==version)return;
             const parsed=parseBatchHTML(decoded.text);if(token!==version)return;questions=parsed;
             $('batchPreviewSummary').textContent='已辨識 '+questions.length+' 題，依檔案中出現的順序排列。';
-            $('batchPreviewList').innerHTML=questions.map(q=>'<li><span class="batch-preview-number">第 '+q.number+' 題</span><span>'+esc(q.stem.slice(0,110)||'題幹不完整')+'</span>'+details(q)+'</li>').join('');
+            $('batchPreviewList').innerHTML=questions.map(q=>'<li><span class="batch-preview-number">第 '+q.number+' 題</span><span>'+esc(q.stem.slice(0,110)||'題幹不完整')+'</span>'+imageBadge(q)+details(q)+'</li>').join('');
             $('batchPreview').hidden=false;status(decoded.warning||'請確認預覽內容；接著按「批次查答案」。');sync();
         }catch(error){if(token===version){questions=[];status(error.message||'無法讀取這份檔案。',true);sync();}}
     });
@@ -53,7 +54,7 @@ export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
             rows=await enrichRows(rows,entries);if(token!==version)return;
             const labels={matched:'找到對應',review:'需要核對',unmatched:'尚未收錄'};
             $('batchResultSummary').textContent='共 '+rows.length+' 題：'+['matched','review','unmatched'].map(s=>labels[s]+' '+rows.filter(r=>r.status===s).length+' 題').join('・');
-            $('batchResultList').innerHTML=rows.map(row=>'<li class="batch-result" data-batch-number="'+row.input.number+'" data-status="'+row.status+'"><div class="batch-result-heading"><h3>第 '+row.input.number+' 題</h3><span class="batch-state batch-state-'+row.status+'">'+labels[row.status]+'</span></div><div class="batch-stem">'+esc(row.input.stem)+'</div>'+
+            $('batchResultList').innerHTML=rows.map(row=>'<li class="batch-result" data-batch-number="'+row.input.number+'" data-status="'+row.status+'"><div class="batch-result-heading"><h3>第 '+row.input.number+' 題</h3><span class="batch-state batch-state-'+row.status+'">'+labels[row.status]+'</span>'+imageBadge(row.input,row.references)+'</div><div class="batch-stem">'+esc(row.input.stem)+'</div>'+
                 (row.answers.length?'<div class="batch-answer"><strong>正確答案</strong>'+row.answers.map(a=>'<p>'+esc(a)+'</p>').join('')+'</div>':'<p class="batch-reason">'+esc(row.reason)+'</p>')+
                 row.notes.map(note=>'<p class="batch-note">'+esc(note)+'</p>').join('')+
                 (row.references.length?'<div class="batch-candidates">'+row.references.map(ref=>'<a class="batch-question-link" href="'+esc(batchQuestionHref(ref))+'" target="_blank" rel="noopener noreferrer" data-subject="'+esc(ref.subject)+'" data-unit="'+esc(ref.unit)+'" data-question-id="'+ref.id+'">查看題庫：'+names[ref.subject]+' '+esc(ref.unit==='treasure'?'挖寶單元':ref.unit.toUpperCase())+' 第 '+ref.id+' 題 ↗<span class="sr-only">（開啟新分頁）</span>'+(ref.relation_status?'<small>'+esc(ref.relation_status==='confirmed'?'已核對的完整版本':'可能對應的完整版本')+'</small><small>'+esc(ref.question.slice(0,160))+'</small><small>'+esc(ref.relation_reason||'請核對題意、條件與選項。')+'</small>':'')+'</a>').join('')+'</div>':'')+details(row.input)+'</li>').join('');

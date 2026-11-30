@@ -2,6 +2,16 @@ export function normalizeBatchText(value) {
     return String(value??'').replace(/²/g,'^2').replace(/³/g,'^3').normalize('NFKC')
         .replace(/[−–]/g,'-').replace(/\[(?:__|\*\*)(\d+)(?:__|\*\*)\]/g,'[__$1__]').replace(/\s+/g,'');
 }
+// Canonicalize fill fields only; array indices such as A[3] and mathematical tokens stay intact.
+function normalizeBatchStem(value,fill) {
+    if(!fill)return normalizeBatchText(value);
+    let ordinal=0;
+    const text=String(value??'').replace(/\[(?:__|\*\*)(\d+)(?:__|\*\*)\]|(?<![A-Za-z0-9_])\[([1-9]\d*)\]|_{3,}/g,(token,wrapped,plain)=>{
+        if(wrapped||plain){const id=Number(wrapped||plain);ordinal=Math.max(ordinal,id);return '[__'+id+'__]';}
+        return '[__'+(++ordinal)+'__]';
+    });
+    return normalizeBatchText(text);
+}
 export function stripBatchOption(value){return String(value??'').replace(/^\s*(?:[A-Ha-h][.．、:)）]\s*|[1-9][.．、:)）]\s+)/,'').trim();}
 const blankCount=text=>new Set([...String(text).matchAll(/\[(?:__|\*\*)(\d+)(?:__|\*\*)\]/g)].map(m=>m[1])).size;
 function grams(value){const result=new Set();for(let i=0;i<value.length-1;i++)result.add(value.slice(i,i+2));return result;}
@@ -16,8 +26,8 @@ export function createBatchIndex(entries){
             typeof variant.correct_answer === 'string') : [];
         return [entry, ...variants.map(variant => ({...entry, question:variant.question, options:variant.options,
             correct_answer:variant.correct_answer, question_aliases:[], originalEntry:entry}))].map(e=>{
-        const stem=normalizeBatchText(e.question),options=(e.options||[]).map(stripBatchOption).map(normalizeBatchText);
-        return {...e,normalizedStem:stem,normalizedStems:[stem,...(Array.isArray(e.question_aliases)?e.question_aliases.filter(s=>typeof s==='string'&&s.trim()).map(normalizeBatchText):[])],normalizedOptions:options,grams:grams(stem.toLowerCase()),blanks:blankCount(e.question)};
+        const stem=normalizeBatchStem(e.question,e.type==='fill_blank'),options=(e.options||[]).map(stripBatchOption).map(normalizeBatchText);
+        return {...e,normalizedStem:stem,normalizedStems:[stem,...(Array.isArray(e.question_aliases)?e.question_aliases.filter(s=>typeof s==='string'&&s.trim()).map(s=>normalizeBatchStem(s,e.type==='fill_blank')):[])],normalizedOptions:options,grams:grams(stem.toLowerCase()),blanks:blankCount(stem)};
         });
     });
 }
@@ -63,7 +73,7 @@ function answerFor(input,entry){
 export function compareBatchQuestions(questions,index,{subject,unit='all'}={}){
     const eligible=index.filter(e=>e.subject===subject&&(unit==='all'||e.unit===unit));
     return questions.map(input=>{
-        const stem=normalizeBatchText(input.stem);
+        const stem=normalizeBatchStem(input.stem,input.kind==='fill');
         const same=eligible.filter(e=>(e.normalizedStems||[e.normalizedStem]).includes(stem));
         const exact=same.filter(e=>input.kind==='fill'?!e.normalizedOptions.length&&e.blanks===input.blankCount:sameOptions(input,e));
         const validInput=!input.issues.length&&input.stem&&(!input.options.length||new Set(input.options.map(o=>normalizeBatchText(o.text))).size===input.options.length)&&new Set(input.options.map(o=>o.label)).size===input.options.length;

@@ -503,7 +503,10 @@
     "source_question_text": "處理方法總覽 Which deadlock handling method is the simplest but can lead to the lowest resource utilization?",
     "source_answer": "D",
     "topic": "處理方法總覽",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "Which deadlock handling method is the simplest but can lead to the lowest resource utilization?"
+    ]
   },
   {
     "id": 46,
@@ -1735,7 +1738,10 @@
     "source_question_text": "死結恢復 Which deadlock recovery method involves aborting one or more deadlocked processes to break the cycle?",
     "source_answer": "C",
     "topic": "死結恢復",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "Which deadlock recovery method involves aborting one or more deadlocked processes to break the cycle?"
+    ]
   },
   {
     "id": 160,
@@ -1981,7 +1987,10 @@
     "source_question_text": "資源類型 Which of the following are preemptable resources?",
     "source_answer": "B、C",
     "topic": "資源類型",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "Which of the following are preemptable resources?"
+    ]
   },
   {
     "id": 14,
@@ -2368,7 +2377,10 @@
     "source_question_text": "資源分配圖 What elements does a Resource-Allocation Graph include?",
     "source_answer": "A、B、C、D",
     "topic": "資源分配圖",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "What elements does a Resource-Allocation Graph include?"
+    ]
   },
   {
     "id": 37,
@@ -2811,7 +2823,10 @@
     "source_question_text": "死結預防 What are the disadvantages of Deadlock Prevention?",
     "source_answer": "A、B、D",
     "topic": "死結預防",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "What are the disadvantages of Deadlock Prevention?"
+    ]
   },
   {
     "id": 78,
@@ -3010,7 +3025,10 @@
     "source_question_text": "死結避免 以下哪些是死結避免的主要優點？",
     "source_answer": "A、B、D",
     "topic": "死結避免",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "以下哪些是死結避免的主要優點？"
+    ]
   },
   {
     "id": 174,
@@ -3034,7 +3052,10 @@
     "source_question_text": "安全狀態 以下哪些情況可能會導致一個系統從安全狀態進入不安全狀態？",
     "source_answer": "C",
     "topic": "安全狀態",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "以下哪些情況可能會導致一個系統從安全狀態進入不安全狀態？"
+    ]
   },
   {
     "id": 93,
@@ -3202,7 +3223,10 @@
     "source_question_text": "安全狀態 When a system is in an unsafe state what can happen?",
     "source_answer": "A、B",
     "topic": "安全狀態",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "When a system is in an unsafe state what can happen?"
+    ]
   },
   {
     "id": 108,
@@ -3542,7 +3566,10 @@
     "source_question_text": "死結偵測 When do deadlock detection algorithms run?",
     "source_answer": "A、B、D",
     "topic": "死結偵測",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "When do deadlock detection algorithms run?"
+    ]
   },
   {
     "id": 144,
@@ -3882,7 +3909,10 @@
     "source_question_text": "死結恢復 In deadlock recovery which factors might influence the choice of a victim process to terminate?",
     "source_answer": "A、B、C、D",
     "topic": "死結恢復",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "In deadlock recovery which factors might influence the choice of a victim process to terminate?"
+    ]
   },
   {
     "id": 162,
@@ -4384,7 +4414,10 @@
     "source_question_text": "死結預防 死結預防的一個缺點是可能會導致低 ____________ 。(請用小寫英文回答 單字間留一個空白)",
     "source_answer": "resource utilization",
     "topic": "死結預防",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "死結預防的一個缺點是可能會導致低 [__1__] 。(請用小寫英文回答 單字間留一個空白)"
+    ]
   },
   {
     "id": 179,
@@ -4403,7 +4436,10 @@
     "source_question_text": "死結預防 Deadlock Prevention can usually be achieved by breaking one of the four necessary conditions for a deadlock. For example by forcing all resources to be shareable you break ____________ .(Please answer in lowercase English, leaving a space between each word)",
     "source_answer": "mutual exclusion",
     "topic": "死結預防",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "Deadlock Prevention can usually be achieved by breaking one of the four necessary conditions for a deadlock. For example by forcing all resources to be shareable you break [__1__] .(Please answer in lowercase English, leaving a space between each word)"
+    ]
   },
   {
     "id": 85,
@@ -4530,7 +4566,10 @@
     "source_question_text": "死結避免 死結避免(Deadlock Avoidance)演算法可以確保系統不會進入 ____________ 狀態。(請用小寫英文回答)",
     "source_answer": "unsafe",
     "topic": "死結避免",
-    "answer_basis": "user_supplied_complete_bank_20261130"
+    "answer_basis": "user_supplied_complete_bank_20261130",
+    "question_aliases": [
+      "死結避免(Deadlock Avoidance)演算法可以確保系統不會進入 [__1__] 狀態。(請用小寫英文回答)"
+    ]
   },
   {
     "id": 97,

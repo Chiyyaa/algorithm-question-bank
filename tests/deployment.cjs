@@ -16,5 +16,30 @@ const next=memory();next.setItem('question_bank_answers_shown_v1','false');asser
 for(const key of ['question_bank_collaboration_session_v1','__proto__','sb-auth-token'])assert.throws(()=>core.validateBackup({...backup,entries:[{key,value:'x'}]}));assert.throws(()=>core.validateBackup({...backup,entries:[backup.entries[0],backup.entries[0]]}));assert.equal(core.importBackup({getItem:()=>null,setItem:()=>{throw Error('quota')}},backup).failed,2);
 const imageSource=fs.readFileSync(path.join(root,'js/asset-paths.js'),'utf8');for(const base of ['https://worker.test/js/asset-paths.js','https://pages.test/algorithm-question-bank/js/asset-paths.js']){const image=await import('data:text/javascript;base64,'+Buffer.from(imageSource.replaceAll('import.meta.url',JSON.stringify(base))).toString('base64'));for(const value of ['../images/os-u6-rr.png','https://chiyyaa.github.io/algorithm-question-bank/images/os-u6-rr.png'])assert.equal(image.localImageUrl(value),new URL('../images/os-u6-rr.png',base).href);for(const value of ['https://evil.test/a.png','../images/../secret.png','javascript:alert(1)','../images/a.png?x=1'])assert.equal(image.localImageUrl(value),null);}
 const config=JSON.parse(fs.readFileSync(path.join(root,'wrangler.jsonc'),'utf8'));assert.equal(config.assets.directory,'./dist');assert.equal(config.assets.run_worker_first,false);assert.equal(config.main,undefined);for(const key of ['d1_databases','kv_namespaces','r2_buckets','durable_objects'])assert.equal(config[key],undefined);assert.match(fs.readFileSync(path.join(root,'js/practice-core.js'),'utf8'),/OS_PRACTICE_UNITS = Object\.freeze\(\['u6', 'u7', 'u8', 'u9'\]\)/);
+// Shared batch rules: aliases, reordered choices and fill fields must preserve conditions in both subjects.
+const batchCore=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path.join(root,'js/batch-core.js'),'utf8')).toString('base64'));
+for(const subject of ['algorithm','os']){
+ const entry={id:1,subject,unit:'u9',type:'choice',source_type:'單選',question:'主題 記憶體大小是 16 GB？',question_aliases:['記憶體大小是 16 GB？'],options:['A. 16','B. 32'],correct_answer:'16'};
+ const input={number:1,kind:'single',stem:'記憶體大小是 16 GB？',options:[{label:'A',text:'32'},{label:'B',text:'16'}],blankCount:0,issues:[]};
+ const compare=(q,entries=[entry])=>batchCore.compareBatchQuestions([q],batchCore.createBatchIndex(entries),{subject,unit:'u9'})[0];
+ assert.equal(compare(input).status,'matched');assert.deepEqual(compare(input).answers,['B．16']);
+ assert.notEqual(compare({...input,stem:'記憶體大小是 32 GB？'}).status,'matched');
+ assert.notEqual(compare({...input,options:[...input.options,{label:'C',text:'64'}]}).status,'matched');
+ assert.notEqual(compare({...input,issues:['含圖片／圖表']}).status,'matched');
+ assert.equal(compare(input,[entry,{...entry,id:2,correct_answer:'32'}]).status,'review');
+ assert.equal(compare(input,[{...entry,subject:subject==='os'?'algorithm':'os'}]).status,'unmatched');
+ const fill={...entry,type:'fill_blank',question:'A[3] = ____________；A[7] = ____________',question_aliases:[],options:[],correct_answer:'14/88'};
+ const fields={number:2,kind:'fill',stem:'A[3] = [__1__]；A[7] = [__2__]',options:[],blankCount:2,issues:[]};
+ assert.equal(compare(fields,[fill]).status,'matched');assert.deepEqual(compare(fields,[fill]).answers,['第 1 格：14','第 2 格：88']);
+ assert.notEqual(compare({...fields,stem:fields.stem.replace('A[3]','A[4]')},[fill]).status,'matched');
+ assert.notEqual(compare({...fields,blankCount:1},[fill]).status,'matched');
+ const literal={...fill,question:'__init__ [__1__]',correct_answer:'x'};
+ assert.equal(batchCore.createBatchIndex([literal])[0].blanks,1);
+}
+for(const unit of ['u8','u9']){
+ const rows=JSON.parse(fs.readFileSync(path.join(root,'data/os-'+unit+'.json'),'utf8'));
+ for(const q of rows.filter(q=>q.source_id?.includes('-20261130-'))){assert.ok(q.question_aliases?.length);assert.ok(q.question_aliases.some(alias=>alias!==q.question));}
+}
+console.log('PASS shared batch aliases, option remapping, math/index/number distinctions, fill groups, conflicting answers, image caution and subject isolation');
 console.log('PASS '+manifest.length+' public assets; '+refs+' root/subpath references; JSON/hash/limits; credential isolation; backup conflicts and quota; image compatibility; maintenance and gift download');
 })().catch(e=>{console.error(e);process.exitCode=1});

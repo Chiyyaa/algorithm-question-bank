@@ -46,8 +46,16 @@ export function parseBatchHTML(raw) {
         const fields=[...block.querySelectorAll('.question-text,.question,.stem,[data-question-text]')];
         const outer=fields.filter(n=>!fields.some(parent=>parent!==n&&parent.contains(n)));
         const heading=outer[0]?.textContent||'';
-        let stem=clean(outer.map(read).join('\n')).replace(/^\s*(?:(?:妖獸|Beast|題目|Question)\s*)?\d+[.．、:)）]\s*/i,'');
         const choices=inputs.filter(i=>i.type==='radio'||i.type==='checkbox');
+        // Saved question pages can place a condition/formula PRE next to the heading.
+        // Read only visible continuations before the first choice, within this question.
+        const continuations=choices.length&&outer.length?[...block.querySelectorAll('pre,table')].filter(node=>
+            !isHidden(node)&&!node.closest(ignored)&&!outer.some(field=>field.contains(node))&&
+            node.closest('.question-block,.question-card,[data-question]')===block&&
+            !!(outer[0].compareDocumentPosition(node)&4)&&!!(node.compareDocumentPosition(choices[0])&4)):[];
+        const stemNodes=[...outer,...continuations].filter((node,i,all)=>!all.some((parent,j)=>i!==j&&parent.contains(node)))
+            .sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);
+        let stem=clean(stemNodes.map(read).join('\n')).replace(/^\s*(?:(?:妖獸|Beast|題目|Question)\s*)?\d+[.．、:)）]\s*/i,'');
         const options=choices.map((input,i)=>{
             const label=input.closest('label')||[...block.querySelectorAll('label')].find(l=>l.htmlFor===input.id&&input.id);
             const shown=clean(label?read(label):'');
@@ -59,9 +67,10 @@ export function parseBatchHTML(raw) {
         if(choices.length&&blanks.size)issues.push('同一題同時含選擇與填空欄位');
         if(choices.length&&choices.some(i=>i.type!==choices[0].type))issues.push('選項類型不一致');
         if(choices.length&&(choices.length<2||options.some(o=>!o.text)))issues.push('選項不完整');
-        if(block.querySelector('img,svg,canvas,math'))issues.push('題目含圖片或其他未完整轉錄的內容');
+        const hasImage=[...block.querySelectorAll('img,svg,canvas,math')].some(node=>!isHidden(node)&&!node.closest(ignored));
+        if(hasImage)issues.push('含圖片／圖表，請開啟原題人工核對圖像內容');
         const sourceNumber=heading.match(/(?:妖獸|Beast|題目|Question)?\s*(\d+)[.．、:)）]/i)?.[1]||null;
         return {number:index+1,sourceNumber,originalId:inputs.map(i=>i.name.match(/^answers\[([^\]]+)\]/)?.[1]||i.dataset.questionId).find(Boolean)||null,
-            kind:blanks.size?'fill':choices[0]?.type==='checkbox'?'multiple':'single',stem,options,blankCount:blanks.size,issues};
+            kind:blanks.size?'fill':choices[0]?.type==='checkbox'?'multiple':'single',stem,options,blankCount:blanks.size,hasImage,issues};
     });
 }
