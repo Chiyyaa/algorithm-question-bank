@@ -15,7 +15,7 @@ OS U2～U5 與挖寶僅退出測驗選單，題庫全部保留。搜尋、篩選
 
 依使用者指示，考前必會、背景音樂與首頁提醒從公開輸出移除。原始碼中待人工刪除的殘留檔案見 [手動刪檔清單](docs/manual-cleanup.txt)。不批量刪檔，不清空使用者瀏覽器儲存資料。
 
-[英文題庫](https://algorithm-question-bank.winter0101.workers.dev/english.html) 與原有語音發音保留。[大禮包](https://github.com/Chiyyaa/algorithm-question-bank/releases/tag/v2026.11.24-coursereader) 仍使用 11/24 發行的 CourseReader_Windows.zip，不複製進 Cloudflare。
+[英文題庫](https://algorithm-question-bank.winter0101.workers.dev/english-Giselle/) 與原有語音發音保留。[大禮包](https://github.com/Chiyyaa/algorithm-question-bank/releases/tag/v2026.11.24-coursereader) 仍使用 11/24 發行的 CourseReader_Windows.zip，不複製進 Cloudflare。
 
 ## 架構
 
@@ -112,3 +112,11 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 2026-11-30 經使用者另行確認，舊 Pages 網址重新發布為單純轉址頁，前往 https://www.threads.com/@_.kai_0811/replies。pages-redirect/index.html 使用瀏覽器跳轉及 meta refresh，並提供手動連結；404.html 為相同內容，讓舊題庫子路徑也能跳轉。這是靜態頁跳轉，不是伺服器 HTTP 301。
 
 .github/workflows/pages-redirect.yml 只上傳 pages-redirect 中的兩個 HTML，不上傳 dist、題庫、程式或 Supabase 設定；只有轉址目錄或自身設定變更才觸發。原 static-site.yml 仍只執行檢查。Cloudflare 正式站及其原始碼、免費方案維持不變。前述 Pages 停用段落為處理歷程；目前 Pages 僅作 Threads 轉址，不是題庫備用站。
+
+## 分科網址與分類
+
+首頁為 `/BeMYaeweareaespa/`，演算法 `/algorithm-Karina/`，作業系統 `/os-Ningning/`，英文 `/english-Giselle/`。根網址開啟後由前端切換到首頁；舊 `?subject=os&unit=u9&question=1` 題目連結仍可使用。科目網址會保留單元參數，支援直接開啟、重新整理及瀏覽器上一頁。
+
+建置從原有 index.html／english.html 產生四個目錄入口，沒有另建一份網站或新增 Worker Script。GitHub Pages 的 Threads 轉址不變。同來源、不同路徑共用原有瀏覽器儲存與 Supabase 設定，無需搬移學習資料。
+
+作業系統 U7 起、演算法 U8 起，題庫篩選與卡片標記分為單選題／複選題；未來更高單元沿用。以來源題型為準；缺少來源標記時，只在完整答案可唯一對應完整選項時分類，其他保留「選擇題（未分類）」。爭議題維持原標記，不修改原始答案。較早單元沿用選擇題。

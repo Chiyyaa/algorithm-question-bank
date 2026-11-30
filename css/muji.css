@@ -309,3 +309,15 @@ body.muji-theme .unit-card:active:not(:disabled) { transform: translateY(0) scal
     body.muji-theme .unit-card:hover:not(:disabled), body.muji-theme .unit-card:active:not(:disabled),
     body.muji-theme .unit-card:hover .unit-card-action > span { transform: none; }
 }
+
+/* Keep the bank heading compact and let its search controls scroll normally. */
+body.muji-theme:has(#panel-bank.active) .main-shell > .container { padding-top: 54px; }
+body.muji-theme #panel-bank header { margin-bottom: 18px; }
+body.muji-theme #panel-bank .unit-context { margin-bottom: 4px; }
+body.muji-theme #panel-bank .toolbar { position: static; top: auto; }
+.filter-btn[hidden] { display: none !important; }
+@media (max-width: 850px) {
+    body.muji-theme:has(#panel-bank.active) .main-shell > .container { padding-top: 72px; }
+}
+
+body.muji-theme .switch-destination { white-space: nowrap; }

@@ -20,7 +20,8 @@
     "preview": "node scripts/preview.cjs",
     "deploy:check": "wrangler deploy --dry-run",
     "deploy:cloudflare": "wrangler deploy",
-    "test:site": "node tests/site-compatibility.cjs"
+    "test:site": "node tests/site-compatibility.cjs",
+    "test:routes": "node tests/routes.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.10",

@@ -4,7 +4,9 @@ const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const publicFiles = require('../static-assets.json');
 const out = path.join(root, 'dist');
-const generated = ['.nojekyll', 'deployment.json'];
+const routes = {'BeMYaeweareaespa':'index.html','algorithm-Karina':'index.html','os-Ningning':'index.html','english-Giselle':'english.html'};
+const routeFiles = Object.keys(routes).map(route => route+'/index.html');
+const generated = ['.nojekyll', 'deployment.json', ...routeFiles];
 function walk(dir) { return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e => {
   const file = path.join(dir,e.name);
   if(e.isSymbolicLink()) throw Error('Output must not contain symlinks: '+file);
@@ -31,7 +33,11 @@ const buffers = publicFiles.map(file => {
   }
   return {file,bytes};
 });
-if(publicFiles.length+generated.length>20000) throw Error('Workers Free file limit exceeded');
+for (const [route, source] of Object.entries(routes)) {
+  const html = buffers.find(item => item.file === source).bytes.toString('utf8');
+  buffers.push({file:route+'/index.html',bytes:Buffer.from(html.replace(/<head>/i,'<head>\n<base href="../">'))});
+}
+if(buffers.length+2>20000) throw Error('Workers Free file limit exceeded');
 if(fs.existsSync(out)) {
   if(fs.lstatSync(out).isSymbolicLink()) throw Error('Output must not be a symlink');
   const unexpected=walk(out).filter(f=>!publicFiles.includes(f)&&!generated.includes(f));
@@ -44,4 +50,4 @@ const metadata={schema:1,sourceCommit:commit,builtAt:new Date().toISOString(),fi
 for(const {file,bytes} of buffers) { const target=path.join(out,file); fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes); }
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 fs.writeFileSync(path.join(out,'deployment.json'),JSON.stringify(metadata,null,2)+'\n');
-console.log(JSON.stringify({output:'dist',files:buffers.length+generated.length,totalBytes:buffers.reduce((n,x)=>n+x.bytes.length,0),largest:buffers.reduce((a,b)=>a.bytes.length>b.bytes.length?a:b).file,sourceCommit:commit}));
+console.log(JSON.stringify({output:'dist',files:buffers.length+2,totalBytes:buffers.reduce((n,x)=>n+x.bytes.length,0),largest:buffers.reduce((a,b)=>a.bytes.length>b.bytes.length?a:b).file,sourceCommit:commit}));

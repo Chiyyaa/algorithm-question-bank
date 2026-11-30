@@ -3,7 +3,7 @@ import { createQuestionLinkController } from './question-links.js?v=20261118-os7
 import { initPractice } from './practice.js?v=20261125-os-practice';
 import { practiceUnits } from './practice-core.js?v=20261125-os-practice';
 import { curatePublishedQuestions } from './question-curation.js?v=20261031-bank1';
-import { escapeHtml, normalize, highlight, searchableText, getTypeLabel } from "./utils.js?v=20261017-formats1";
+import { escapeHtml, normalize, highlight, searchableText, getTypeLabel, splitChoiceUnit, questionDisplayType } from "./utils.js?v=20261017-formats1";
 import { mistakenAnswer } from "./custom-questions.js?v=20261029-no-private";
 import { initNavigation } from "./navigation.js";
 import { SUBJECTS, getUnit, mergeCollaborationUnits } from "./units.js?v=20261118-os78";
@@ -11,8 +11,21 @@ import { SUBJECTS, getUnit, mergeCollaborationUnits } from "./units.js?v=2026111
 import { loadPublishedQuestions, collaborationEnabled, publishedCounts } from "./collaboration-api.js?v=20261030-replace1";
 import { initAppearance, initHomeMotion } from './appearance.js?v=20261029-muji2';
 import { initBatch } from './batch.js?v=20261118-os78';
-import { batchQuestionHref } from './batch-core.js?v=20261118-os78';
 
+// Resolve resources before history changes the visible directory.
+const siteBase = new URL('../', import.meta.url);
+let documentBase = document.querySelector('base');
+if (!documentBase) { documentBase = document.createElement('base'); document.head.prepend(documentBase); }
+documentBase.href = siteBase.href;
+const routeNames = {home:'BeMYaeweareaespa', algorithm:'algorithm-Karina', os:'os-Ningning'};
+function routeHref(subject = 'home', unit, question) {
+    const url = new URL(routeNames[subject] + '/', siteBase);
+    if (unit) url.searchParams.set('unit', unit);
+    if (question != null) url.searchParams.set('question', question);
+    return url.pathname + url.search;
+}
+const initialParams = new URLSearchParams(location.search);
+const initialSubject = Object.keys(routeNames).find(key => key !== 'home' && location.pathname === new URL(routeNames[key]+'/',siteBase).pathname) || initialParams.get('subject');
 initAppearance();
 
 const clearHomeMotion = initHomeMotion();
@@ -27,12 +40,15 @@ let ready = false;
 let pendingQuestionTarget = null;
 const { updateBackToTop, setSidebarOpen } = initNavigation({
     onSelectUnit: selectUnit,
-    onLeaveSubject: leaveSubject
+    onSwitchSubject() {
+        enterSubject(currentSubject?.id === 'algorithm' ? 'os' : 'algorithm');
+        if (matchMedia('(max-width:850px)').matches) setSidebarOpen(false);
+    }
 });
 const practice = initPractice({
     getContext: () => ({subjectId: currentSubject?.id, unitId: currentUnit?.id}),
     onVerificationFailed() {
-        history.replaceState({ ...history.state, questionBank: { view: 'home' } }, '');
+        history.replaceState({ ...history.state, questionBank: { view: 'home' } }, '', routeHref());
         leaveSubject(true);
     },
     async loadQuestions(subjectId, unitId) {
@@ -113,7 +129,7 @@ function refreshQuestionLinkView(){
 function getFilteredQuestions() {
     const term = normalize(searchInput.value);
     return QUESTIONS.filter(q => {
-        const typeMatch = currentFilter === "all" || (currentFilter === 'shared' && q.shared_question) || q.type === currentFilter ||
+        const typeMatch = currentFilter === "all" || (currentFilter === 'shared' && q.shared_question) || questionDisplayType(q, currentSubject?.id, q.bankUnit || currentUnit?.id) === currentFilter ||
             (currentFilter === "choice" && q.type === "choice_options_missing");
         const textMatch = !term || searchableText(q).includes(term) || questionLinks.searchMatches(q,term);
         return typeMatch && textMatch;
@@ -133,6 +149,8 @@ function getBankUnit(subjectId, unitId) {
 function render() {
     questionLinks.prepare({subject:currentSubject?.id,unit:currentUnit?.id,questions:QUESTIONS});
     const term = normalize(searchInput.value);
+    const genericChoice = document.querySelector('[data-filter="choice"]');
+    genericChoice.hidden = splitChoiceUnit(currentSubject?.id, currentUnit?.id) && !QUESTIONS.some(q => ['choice','choice_options_missing'].includes(questionDisplayType(q, currentSubject?.id, q.bankUnit || currentUnit?.id)));
     const filtered = getFilteredQuestions();
 
     const pageCount = Math.ceil(filtered.length / PAGE_SIZE);
@@ -174,7 +192,7 @@ function render() {
             <div class="card-top">
                 <div class="number">${q.bankUnit ? q.bankUnit.toUpperCase() + " · " : ""}#${q.id}</div>
                 <div class="badges">
-                    <span class="badge">${escapeHtml(getTypeLabel(q.type))}</span>
+                    <span class="badge">${escapeHtml(getTypeLabel(questionDisplayType(q, currentSubject?.id, q.bankUnit || currentUnit?.id)))}</span>
                     ${q.shared_question ? '<span class="badge user-badge">友列協助題</span>' : ''}
                 </div>
             </div>
@@ -201,7 +219,7 @@ function render() {
 
             ${questionLinks.htmlFor(q)}
             <div class="meta">
-                題型：${escapeHtml(getTypeLabel(q.type))}
+                題型：${escapeHtml(getTypeLabel(questionDisplayType(q, currentSubject?.id, q.bankUnit || currentUnit?.id)))}
             </div>
         </article>`;
     }).join("");
@@ -324,13 +342,17 @@ function selectUnit(unitId) {
     currentPage = 1;
     document.querySelectorAll(".filter-btn").forEach(button =>
         button.classList.toggle("active", button.dataset.filter === "all"));
+    const split = splitChoiceUnit(currentSubject.id, unit.id);
+    document.querySelectorAll('[data-filter="single_choice"], [data-filter="multiple_choice"]').forEach(button => { button.hidden = !split; });
+    const genericChoice = document.querySelector('[data-filter="choice"]');
+    genericChoice.textContent = split ? '選擇題（未分類）' : '選擇題';
     const label = currentSubject.name + "｜" + unit.name;
     document.getElementById("currentUnitLabel").textContent = label;
     document.getElementById("bankFooter").textContent = "";
     document.title = label + " 題庫";
     renderUnitChoices();
     if (history.state?.questionBank?.view === "bank") {
-        history.replaceState({ ...history.state, questionBank: { view: "bank", subjectId: currentSubject.id, unitId: unit.id, ...(pendingQuestionTarget ? {questionId:pendingQuestionTarget.id} : {}) } }, "", pendingQuestionTarget ? batchQuestionHref(pendingQuestionTarget) : location.pathname);
+        history.replaceState({ ...history.state, questionBank: { view: "bank", subjectId: currentSubject.id, unitId: unit.id, ...(pendingQuestionTarget ? {questionId:pendingQuestionTarget.id} : {}) } }, "", routeHref(currentSubject.id, unit.id, pendingQuestionTarget?.id));
     }
     loadQuestionBank();
 }
@@ -378,10 +400,11 @@ function enterSubject(subjectId, unitId, pushHistory = true, questionId = null) 
     batch.setSubject(currentSubject.id);
     const selected = getBankUnit(currentSubject.id, unitId) || getBankUnit(currentSubject.id, currentSubject.defaultUnit);
     const bankState = {view:'bank',subjectId:currentSubject.id,unitId:selected.id,...(pendingQuestionTarget ? {questionId} : {})};
-    if (pushHistory) history.pushState({ ...history.state, questionBank: bankState }, "", pendingQuestionTarget ? batchQuestionHref(pendingQuestionTarget) : location.pathname);
-    else history.replaceState({ ...history.state, questionBank: bankState }, "");
+    if (pushHistory) history.pushState({ ...history.state, questionBank: bankState }, "", routeHref(currentSubject.id, selected.id, questionId));
+    else history.replaceState({ ...history.state, questionBank: bankState }, "", routeHref(currentSubject.id, selected.id, questionId));
+    document.getElementById('switchSubjectBtn').innerHTML = '<span>切換科目<span class="switch-destination">' + (currentSubject.id === 'algorithm' ? '（作業系統）' : '（演算法）') + '</span></span>';
     document.body.dataset.subject = currentSubject.id;
-    document.getElementById("bankHeading").textContent = currentSubject.name + "題庫搜尋系統";
+    document.getElementById("bankHeading").textContent = "題庫搜尋";
     document.getElementById("unitSubjectDescription").textContent = currentSubject.name + " · 選擇今天的練習單元";
     const brand = document.querySelector(".sidebar-brand");
     brand.textContent = currentSubject.name + "題庫";
@@ -532,14 +555,22 @@ function revealQuestionTarget(sharedComplete = false) {
     document.querySelectorAll('.filter-btn').forEach(button=>button.classList.toggle('active',button.dataset.filter==='all'));
     const resolvedId=questionKey(QUESTIONS[index]);answersHidden.delete(resolvedId);answersVisible.add(resolvedId);render();
     const card=list.querySelector('[data-id="'+resolvedId+'"]');
-    if(card){card.classList.add('batch-target');card.tabIndex=-1;card.style.scrollMarginTop=(document.querySelector('.toolbar').offsetHeight+90)+'px';card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:'instant'});}
+    if(card){card.classList.add('batch-target');card.tabIndex=-1;card.style.scrollMarginTop='90px';card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:'instant'});}
     if(matchMedia('(max-width: 850px)').matches)setSidebarOpen(false);
 }
 
-const linkParams = new URLSearchParams(location.search);
-const initialQuestionLink = {subject:linkParams.get('subject'),unit:linkParams.get('unit'),id:Number(linkParams.get('question'))};
+const linkParams = initialParams;
+const initialQuestionLink = {subject:initialSubject,unit:linkParams.get('unit'),id:Number(linkParams.get('question'))};
 if (['algorithm','os'].includes(initialQuestionLink.subject) && (/^u(?:[2-9]|[1-9][0-9]{1,2})$/.test(initialQuestionLink.unit||'')||initialQuestionLink.subject==='os'&&initialQuestionLink.unit==='treasure') && Number.isSafeInteger(initialQuestionLink.id) && initialQuestionLink.id > 0) {
     const openLinkedQuestion=()=>{if(getUnit(initialQuestionLink.subject,initialQuestionLink.unit))enterSubject(initialQuestionLink.subject,initialQuestionLink.unit,false,initialQuestionLink.id);};
     if(getUnit(initialQuestionLink.subject,initialQuestionLink.unit))openLinkedQuestion();
     else publishedUnitsReady.then(openLinkedQuestion);
 }
+
+else if (['algorithm','os'].includes(initialSubject)) {
+    const unit = linkParams.get('unit');
+    enterSubject(initialSubject, unit, false);
+    if (unit && !getBankUnit(initialSubject, unit)) publishedUnitsReady.then(() => {
+        if (currentSubject?.id === initialSubject && getBankUnit(initialSubject, unit)) enterSubject(initialSubject, unit, false);
+    });
+} else history.replaceState({...history.state, questionBank:{view:'home'}}, '', routeHref());

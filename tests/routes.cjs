@@ -1,0 +1,48 @@
+// Routes, classification boundaries and bank layout; production backend stays disabled.
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),root=path.resolve(__dirname,'../dist');
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json'};
+const server=http.createServer((req,res)=>{let route=new URL(req.url,'http://local').pathname.replace(/^\/algorithm-question-bank(?=\/|$)/,'');if(route==='/js/collaboration-config.js')return res.writeHead(200,{'content-type':'text/javascript'}).end('export const collaborationConfig={enabled:false};');const file=path.resolve(root,'.'+route+(route.endsWith('/')?'index.html':''));if(!file.startsWith(root+path.sep))return res.writeHead(403).end();fs.readFile(file,(e,b)=>{if(e)return res.writeHead(404).end();res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'}).end(b);});});
+(async()=>{let browser;try{
+const core=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path.join(root,'js/utils.js'))).toString('base64'));
+for(const [subject,old,newer] of [['os','u6','u7'],['algorithm','u7','u8']]){
+ for(const unit of [newer,'u10','u100']){
+ assert.equal(core.questionDisplayType({type:'choice',source_type:'單選'},subject,unit),'single_choice');
+ assert.equal(core.questionDisplayType({type:'choice',source_type:'多選'},subject,unit),'multiple_choice');
+ assert.equal(core.questionDisplayType({type:'choice',source_type:'單選 多選'},subject,unit),'choice');
+ assert.equal(core.questionDisplayType({type:'disputed',source_type:'單選'},subject,unit),'disputed');
+ assert.equal(core.questionDisplayType({type:'choice',options_status:'complete',options:['A. one','B. two'],correct_answer:'one\ntwo'},subject,unit),'multiple_choice');
+ assert.equal(core.questionDisplayType({type:'choice',options_status:'complete',options:['A. one','B. two'],correct_answer:'unknown'},subject,unit),'choice');
+ }
+ assert.equal(core.questionDisplayType({type:'choice',source_type:'多選'},subject,old),'choice');
+}
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+browser=await chromium.launch({channel:'msedge',headless:true});
+for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,390]){
+ const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],bad=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)bad.push(r.url())});
+ await page.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+ await page.goto(origin+prefix);await page.waitForURL('**/BeMYaeweareaespa/');
+ assert.equal(await page.locator('#englishSubjectLink').getAttribute('href'),'./english-Giselle/');
+ await page.locator('#algorithmSubjectBtn').click();await page.locator('.question-card').first().waitFor();assert.ok(page.url().includes(prefix+'algorithm-Karina/?unit=u8'));
+ await page.reload();await page.locator('.question-card').first().waitFor();
+ if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
+ assert.equal(await page.locator('#bankHeading').innerText(),'題庫搜尋');
+ const toolbar=page.locator('#panel-bank .toolbar');assert.equal(await toolbar.evaluate(e=>getComputedStyle(e).position),'static');
+ const heading=await page.locator('#currentUnitLabel').boundingBox();assert.ok(heading.y>=40&&heading.y<100,JSON.stringify(heading));
+ const top=(await toolbar.boundingBox()).y;await page.evaluate(()=>scrollTo(0,600));await page.waitForFunction(()=>scrollY>=590);assert.ok((await toolbar.boundingBox()).y<top-500);await page.evaluate(()=>scrollTo(0,0));
+ for(const [subject,route,units] of [['algorithm','algorithm-Karina',['u7','u8','u9']],['os','os-Ningning',['u6','u7','u8','u9']]])for(const unit of units){
+ await page.goto(origin+prefix+route+'/?unit='+unit);await page.locator('.question-card').first().waitFor();if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
+ const split=core.splitChoiceUnit(subject,unit);assert.equal(await page.locator('[data-filter="single_choice"]').isVisible(),split);
+ if(split){const rows=JSON.parse(fs.readFileSync(path.join(root,'data',subject+'-'+unit+'.json')));for(const type of ['single_choice','multiple_choice']){await page.locator('[data-filter="'+type+'"]').click();const count=rows.filter(q=>core.questionDisplayType(q,subject,unit)===type).length;assert.ok((await page.locator('#summary').innerText()).endsWith('/ '+count+' 題'));assert.ok((await page.locator('.question-card .badge').allTextContents()).every(t=>t===core.getTypeLabel(type)));}}
+ }
+ // Direct switch leads to the other subject's default bank, then browser Back restores OS U9.
+ if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')!=='true')await page.locator('#mobileMenuBtn').click();
+ assert.equal(await page.locator('#switchSubjectBtn').innerText(),'切換科目（演算法）');await page.locator('#switchSubjectBtn').click();await page.waitForURL('**/algorithm-Karina/?unit=u8');await page.locator('.question-card').first().waitFor();if(width<850)assert.equal(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded'),'false');
+ await page.goBack();await page.waitForURL('**/os-Ningning/?unit=u9');await page.locator('.question-card').first().waitFor();
+ await page.goto(origin+prefix+'?subject=os&unit=u9&question=30');await page.locator('.batch-target').waitFor();assert.ok(page.url().includes('/os-Ningning/?unit=u9&question=30'));assert.equal(await page.locator('.batch-target').getAttribute('data-id'),'30');
+ await page.goto(origin+prefix+'english-Giselle/');await page.locator('#loadStatus').waitFor({state:'hidden'});assert.ok(page.url().endsWith('/english-Giselle/'));assert.equal(await page.locator('.return-home').evaluate(e=>new URL(e.href).pathname),prefix+'BeMYaeweareaespa/');
+ await page.reload();await page.locator('#loadStatus').waitFor({state:'hidden'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);await context.close();console.log('PASS routes/layout/classification '+prefix+' '+width+'px');
+}
+}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});

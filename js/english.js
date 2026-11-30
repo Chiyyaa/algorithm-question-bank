@@ -1,5 +1,11 @@
 import { weekInfo, wordsForWeek, quizPrompt, normalizeAnswer, createQuiz, createTotalQuiz, vocabularyPeriods, submitAnswer, advanceQuiz, serverTime, QUIZ_AUDIO, resultRating, quizSummary, finishQuiz } from './english-core.js?v=20261104-midterm';
 
+const englishBase = new URL('../', import.meta.url);
+let documentBase = document.querySelector('base');
+if (!documentBase) { documentBase = document.createElement('base'); document.head.prepend(documentBase); }
+documentBase.href = englishBase.href;
+history.replaceState(history.state, '', new URL('english-Giselle/', englishBase).pathname + location.search + location.hash);
+
 const $ = id => document.getElementById(id);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8c3 2 3 6 0 8M19 5c5 4 5 10 0 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';

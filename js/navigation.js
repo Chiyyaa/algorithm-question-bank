@@ -1,4 +1,4 @@
-export function initNavigation({ onSelectUnit, onLeaveSubject }) {
+export function initNavigation({ onSelectUnit, onSwitchSubject }) {
 document.querySelectorAll(".nav-btn[data-panel]").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -25,7 +25,7 @@ document.getElementById("switchSubjectBtn").addEventListener("click", () => {
     desktopSidebarOpen = false;
     mobileSidebarOpen = false;
     updateSidebar();
-    onLeaveSubject();
+    onSwitchSubject();
 });
 
 const sidebar = document.getElementById("sidebar");
