@@ -2,7 +2,7 @@
 
 演算法、作業系統與英文共用同一套靜態原始碼。正式來源只有 [Chiyyaa/algorithm-question-bank](https://github.com/Chiyyaa/algorithm-question-bank)。
 
-唯一對外入口為 [Cloudflare 學習題庫](https://algorithm-question-bank.winter0101.workers.dev/)。使用者已於 2026-11-30 確認停止 GitHub Pages 題庫，舊網址僅自動前往 [Threads](https://www.threads.com/@_.kai_0811/replies)。GitHub 保留唯一原始碼，帳號與協作資料仍使用原 Supabase。
+使用者已於 2026-11-30 確認停止 GitHub Pages 題庫，舊網址僅自動前往 [Threads](https://www.threads.com/@_.kai_0811/replies)。GitHub 保留唯一原始碼，帳號與協作資料仍使用原 Supabase。
 
 ## 功能現況
 
