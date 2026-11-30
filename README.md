@@ -2,7 +2,7 @@
 
 演算法、作業系統與英文共用同一套靜態原始碼。正式來源只有 [Chiyyaa/algorithm-question-bank](https://github.com/Chiyyaa/algorithm-question-bank)。
 
-唯一對外入口為 [Cloudflare 學習題庫](https://algorithm-question-bank.winter0101.workers.dev/)。使用者已於 2026-11-30 確認停用 GitHub Pages；GitHub 保留唯一原始碼，帳號與協作資料仍使用原 Supabase。
+唯一對外入口為 [Cloudflare 學習題庫](https://algorithm-question-bank.winter0101.workers.dev/)。使用者已於 2026-11-30 確認停止 GitHub Pages 題庫，舊網址僅自動前往 [Threads](https://www.threads.com/@_.kai_0811/replies)。GitHub 保留唯一原始碼，帳號與協作資料仍使用原 Supabase。
 
 ## 功能現況
 
@@ -21,7 +21,7 @@ OS U2～U5 與挖寶僅退出測驗選單，題庫全部保留。搜尋、篩選
 
 - GitHub 管理唯一原始碼；Cloudflare 使用 static-assets.json 允許清單及 dist 建置結果。
 - Cloudflare Workers Static Assets 直接服務靜態檔，wrangler.jsonc 沒有 main、不啟用 run_worker_first，不建立 Worker API、D1、R2、KV 或 Durable Objects。
-- GitHub Pages 已停用。Cloudflare 使用根網域；頁面、模組、題庫及圖片皆以相對路徑載入，保留原子路徑相容性測試。
+- GitHub Pages 僅提供轉址頁，不再發布題庫。Cloudflare 使用根網域；頁面、模組、題庫及圖片皆以相對路徑載入，保留原子路徑相容性測試。
 - Cloudflare 沿用原 Supabase 專案、帳號、資料庫、RLS 與 RPC。部署不執行任何 SQL 遷移，不重建帳號、不重跑 schema。
 - 前端 collaboration-config.js 僅含可公開的 Supabase URL / publishable key；service_role、secret、環境檔、資料庫設定、測試截圖與原始測驗檔不得進入 dist。
 
@@ -106,3 +106,9 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 ## GitHub Pages 停用紀錄
 
 2026-11-30 經使用者確認，停用 chiyyaa.github.io/algorithm-question-bank/，僅保留 Cloudflare 對外服務。停站前目前瀏覽器的備份工具回報已匯出 3 項資料，不含登入憑證；其他裝置與瀏覽器未檢查。GitHub 儲存庫、既有題庫、歷史版本與 Supabase 不刪除。Supabase 既有允許來源設定未在這次停站中更動；上文提到 Pages 的後端設定及更名紀錄屬歷史相容性資訊，不代表 Pages 仍提供網站。
+
+## 舊 GitHub Pages 網址轉址
+
+2026-11-30 經使用者另行確認，舊 Pages 網址重新發布為單純轉址頁，前往 https://www.threads.com/@_.kai_0811/replies。pages-redirect/index.html 使用瀏覽器跳轉及 meta refresh，並提供手動連結；404.html 為相同內容，讓舊題庫子路徑也能跳轉。這是靜態頁跳轉，不是伺服器 HTTP 301。
+
+.github/workflows/pages-redirect.yml 只上傳 pages-redirect 中的兩個 HTML，不上傳 dist、題庫、程式或 Supabase 設定；只有轉址目錄或自身設定變更才觸發。原 static-site.yml 仍只執行檢查。Cloudflare 正式站及其原始碼、免費方案維持不變。前述 Pages 停用段落為處理歷程；目前 Pages 僅作 Threads 轉址，不是題庫備用站。

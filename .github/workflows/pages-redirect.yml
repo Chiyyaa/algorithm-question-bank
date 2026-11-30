@@ -1,0 +1,37 @@
+name: Pages redirect only
+on:
+  push:
+    branches: [main]
+    paths: ['pages-redirect/**', '.github/workflows/pages-redirect.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-redirect
+  cancel-in-progress: true
+jobs:
+  redirect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify redirect-only artifact
+        run: |
+          test "$(find pages-redirect -type f | wc -l)" -eq 2
+          test -f pages-redirect/index.html
+          test -f pages-redirect/404.html
+          cmp pages-redirect/index.html pages-redirect/404.html
+          grep -Fq 'https://www.threads.com/@_.kai_0811/replies' pages-redirect/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-redirect
+      - name: Deploy redirect page
+        id: deployment
+        uses: actions/deploy-pages@v4
