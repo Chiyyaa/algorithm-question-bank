@@ -321,3 +321,11 @@ body.muji-theme #panel-bank .toolbar { position: static; top: auto; }
 }
 
 body.muji-theme .switch-destination { white-space: nowrap; }
+
+/* Quiet subject schedules: existing palette, fine rules and aligned numerals. */
+body.muji-theme #sidebar { overflow-y: auto; }
+body.muji-theme .sidebar-schedule { margin-top: auto; padding: 24px 8px 8px; flex-shrink: 0; }
+body.muji-theme .sidebar-schedule h2 { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); color: var(--text); font: inherit; font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+body.muji-theme .sidebar-schedule table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.7; color: var(--muted); }
+body.muji-theme .sidebar-schedule th { text-align: left; font-weight: 400; font-size: 12px; padding: 5px 10px 5px 0; white-space: nowrap; }
+body.muji-theme .sidebar-schedule td { text-align: right; padding: 5px 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: .01em; }

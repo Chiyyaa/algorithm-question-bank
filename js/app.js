@@ -367,7 +367,6 @@ function leaveSubject(fromHistory = false) {
     currentUnit = null;
     pendingQuestionTarget = null;
     practice.setSubject(null);
-    document.getElementById('duelNavBtn').hidden = true;
     batch.setSubject(null);
     QUESTIONS.length = 0;
     answersVisible.clear();
@@ -396,13 +395,16 @@ function enterSubject(subjectId, unitId, pushHistory = true, questionId = null) 
     if (!currentSubject) return;
     pendingQuestionTarget = questionId != null ? {subject:subjectId,unit:unitId,id:questionId} : null;
     practice.setSubject(currentSubject.id);
-    document.getElementById('duelNavBtn').hidden = !['algorithm','os'].includes(currentSubject.id);
     batch.setSubject(currentSubject.id);
     const selected = getBankUnit(currentSubject.id, unitId) || getBankUnit(currentSubject.id, currentSubject.defaultUnit);
     const bankState = {view:'bank',subjectId:currentSubject.id,unitId:selected.id,...(pendingQuestionTarget ? {questionId} : {})};
     if (pushHistory) history.pushState({ ...history.state, questionBank: bankState }, "", routeHref(currentSubject.id, selected.id, questionId));
     else history.replaceState({ ...history.state, questionBank: bankState }, "", routeHref(currentSubject.id, selected.id, questionId));
     document.getElementById('switchSubjectBtn').innerHTML = '<span>切換科目<span class="switch-destination">' + (currentSubject.id === 'algorithm' ? '（作業系統）' : '（演算法）') + '</span></span>';
+    const schedule = currentSubject.id === 'algorithm'
+        ? [['星期五','12:00–17:00'],['星期五','18:00–23:00'],['星期六','13:00–18:00']]
+        : [['星期一','18:00–23:00'],['星期二','18:00–23:00'],['星期六','18:00–23:00']];
+    document.getElementById('sidebarSchedule').innerHTML = '<h2 id="sidebarScheduleHeading">' + currentSubject.name + '時間表</h2><table><tbody>' + schedule.map(([day,time]) => '<tr><th scope="row">' + day + '</th><td>' + time + '</td></tr>').join('') + '</tbody></table>';
     document.body.dataset.subject = currentSubject.id;
     document.getElementById("bankHeading").textContent = "題庫搜尋";
     document.getElementById("unitSubjectDescription").textContent = currentSubject.name + " · 選擇今天的練習單元";

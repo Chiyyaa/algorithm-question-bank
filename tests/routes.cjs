@@ -38,7 +38,10 @@ for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,3
  const heading=await page.locator('#currentUnitLabel').boundingBox();assert.ok(heading.y>=40&&heading.y<100,JSON.stringify(heading));
  const top=(await toolbar.boundingBox()).y;await page.evaluate(()=>scrollTo(0,600));await page.waitForFunction(()=>scrollY>=590);assert.ok((await toolbar.boundingBox()).y<top-500);await page.evaluate(()=>scrollTo(0,0));
  for(const [subject,route,units] of [['algorithm','algorithm-Karina',['u7','u8','u9']],['os','os-Ningning',['u6','u7','u8','u9']]])for(const unit of units){
- await page.goto(origin+prefix+route+'/?unit='+unit);await page.locator('.question-card').first().waitFor();if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
+ await page.goto(origin+prefix+route+'/?unit='+unit);await page.locator('.question-card').first().waitFor();
+ const expectedSchedule=subject==='algorithm'?['星期五12:00–17:00','星期五18:00–23:00','星期六13:00–18:00']:['星期一18:00–23:00','星期二18:00–23:00','星期六18:00–23:00'];
+ assert.equal(await page.locator('#sidebarScheduleHeading').textContent(),(subject==='algorithm'?'演算法':'作業系統')+'時間表');assert.deepEqual(await page.locator('#sidebarSchedule tr').allTextContents(),expectedSchedule);assert.equal(await page.locator('#duelNavBtn').count(),0);assert.equal(await page.locator('#sidebar a[href="./collaborate.html"]').count(),0);
+ if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
  const split=core.splitChoiceUnit(subject,unit);assert.equal(await page.locator('[data-filter="single_choice"]').isVisible(),split);
  if(split){const rows=JSON.parse(fs.readFileSync(path.join(root,'data',subject+'-'+unit+'.json')));for(const type of ['single_choice','multiple_choice']){await page.locator('[data-filter="'+type+'"]').click();const count=rows.filter(q=>core.questionDisplayType(q,subject,unit)===type).length;assert.ok((await page.locator('#summary').innerText()).endsWith('/ '+count+' 題'));assert.ok((await page.locator('.question-card .badge').allTextContents()).every(t=>t===core.getTypeLabel(type)));}}
  }
