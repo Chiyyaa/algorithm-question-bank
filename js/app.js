@@ -300,7 +300,7 @@ function renderUnitChoices() {
             (sharedCounts.get(currentSubject.id + ':' + item.id) || 0), 0);
         return `<button class="unit-card ${active ? "active" : ""}" data-unit="${escapeHtml(unit.id)}"
             type="button" ${available ? "" : "disabled"} ${active ? 'aria-current="true"' : ""}>
-            <span class="unit-card-top"><span class="unit-card-name">${escapeHtml(unit.name)}</span>
+            <span class="unit-card-top"><span class="unit-card-heading"><span class="unit-card-name">${escapeHtml(unit.name)}</span>${unit.topic ? `<span class="unit-card-topic">${escapeHtml(unit.topic)}</span>` : ""}</span>
             <span class="unit-card-status">${active ? "目前單元" : available ? "可練習" : "尚未開放"}</span></span>
             <span class="unit-card-count">${available ? `<strong>${count}</strong> 題` : "準備中"}</span>
             <span class="unit-card-action">${active ? "繼續練習" : available ? "進入題庫" : "敬請期待"}<span aria-hidden="true">${available ? "↗" : "—"}</span></span>
@@ -347,7 +347,7 @@ function selectUnit(unitId) {
     const genericChoice = document.querySelector('[data-filter="choice"]');
     genericChoice.textContent = split ? '選擇題（未分類）' : '選擇題';
     const label = currentSubject.name + "｜" + unit.name;
-    document.getElementById("currentUnitLabel").textContent = label;
+    document.getElementById("currentUnitLabel").innerHTML = escapeHtml(label) + (unit.topic ? `<span class="unit-context-topic"> · ${escapeHtml(unit.topic)}</span>` : "");
     document.getElementById("bankFooter").textContent = "";
     document.title = label + " 題庫";
     renderUnitChoices();

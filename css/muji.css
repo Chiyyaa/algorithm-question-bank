@@ -329,3 +329,10 @@ body.muji-theme .sidebar-schedule h2 { margin: 0 0 10px; padding-bottom: 10px; b
 body.muji-theme .sidebar-schedule table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.7; color: var(--muted); }
 body.muji-theme .sidebar-schedule th { text-align: left; font-weight: 400; font-size: 12px; padding: 5px 10px 5px 0; white-space: nowrap; }
 body.muji-theme .sidebar-schedule td { text-align: right; padding: 5px 0; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+/* Unit topics use the existing quiet secondary type, without changing unit names. */
+body.muji-theme .unit-card-heading { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; text-align: left; }
+body.muji-theme .unit-card-topic { font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+body.muji-theme .unit-card-top { align-items: flex-start; }
+body.muji-theme .unit-card-status { flex-shrink: 0; }
+body.muji-theme .unit-context-topic { color: var(--muted); font-size: .9em; font-weight: 400; }

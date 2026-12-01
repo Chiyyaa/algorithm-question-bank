@@ -39,6 +39,9 @@ for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,3
  const top=(await toolbar.boundingBox()).y;await page.evaluate(()=>scrollTo(0,600));await page.waitForFunction(()=>scrollY>=590);assert.ok((await toolbar.boundingBox()).y<top-500);await page.evaluate(()=>scrollTo(0,0));
  for(const [subject,route,units] of [['algorithm','algorithm-Karina',['u7','u8','u9']],['os','os-Ningning',['u6','u7','u8','u9']]])for(const unit of units){
  await page.goto(origin+prefix+route+'/?unit='+unit);await page.locator('.question-card').first().waitFor();
+ const topics=subject==='os'?{u7:'程序同步',u8:'死結',u9:'主記憶體管理'}:{u7:'選擇問題與順序統計',u8:'基本資料結構',u9:'雜湊表'};
+ const contextLabel=(subject==='os'?'作業系統':'演算法')+'｜'+unit.toUpperCase();assert.equal(await page.locator('#currentUnitLabel').textContent(),contextLabel+(topics[unit]?' · '+topics[unit]:''));
+ for(const [id,title] of Object.entries(topics))assert.equal(await page.locator('[data-unit="'+id+'"] .unit-card-topic').textContent(),title);assert.equal(await page.locator('[data-unit="u2-u6"] .unit-card-topic').count(),0);
  const expectedSchedule=subject==='algorithm'?['星期五12:00–17:00','星期五18:00–23:00','星期六13:00–18:00']:['星期一18:00–23:00','星期二18:00–23:00','星期六18:00–23:00'];
  assert.equal(await page.locator('#sidebarScheduleHeading').textContent(),(subject==='algorithm'?'演算法':'作業系統')+'時間表');assert.deepEqual(await page.locator('#sidebarSchedule tr').allTextContents(),expectedSchedule);assert.equal(await page.locator('#duelNavBtn').count(),0);assert.equal(await page.locator('#sidebar a[href="./collaborate.html"]').count(),0);
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
