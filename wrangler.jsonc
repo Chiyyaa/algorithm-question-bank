@@ -15,8 +15,8 @@
   "main": "worker/submissions.js",
   "vars": {
     "SUPABASE_URL": "https://kzgfbfarihvzuutnkpfu.supabase.co",
-    "TURNSTILE_SITE_KEY": "",
-    "SUBMISSION_ENABLED": "false"
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGbLEoo9C5HgSPE0",
+    "SUBMISSION_ENABLED": "true"
   },
   "observability": {
     "enabled": true,
