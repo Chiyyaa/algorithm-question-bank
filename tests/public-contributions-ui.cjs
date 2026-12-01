@@ -23,7 +23,7 @@ function fixture(rows){return {q:rows.map((q,i)=>'<div class="question-block"><p
  for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,390]){
   const ctx=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[],unwanted=[];p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',async route=>{const url=new URL(route.request().url());if(url.origin===origin)return route.continue();
-   if(url.hostname==='challenges.cloudflare.com'&&url.pathname.includes('/api.js'))return route.fulfill({contentType:'text/javascript',body:'window.turnstile={render:(selector,options)=>{window.__turnstileCallback=options.callback;setTimeout(()=>options.callback("fixture-token"),0);return "fixture-widget";},remove:()=>{},reset:()=>{setTimeout(()=>window.__turnstileCallback?.("fixture-token"),0);}};'});
+   if(url.hostname==='challenges.cloudflare.com'&&url.pathname.includes('/api.js'))return route.fulfill({contentType:'text/javascript',body:'window.turnstile={render:(selector,options)=>{window.__turnstileCallback=options.callback;setTimeout(()=>options.callback("fixture-token"),0);return "fixture-widget";},remove:()=>{},reset:()=>{window.__challengeResets=(window.__challengeResets||0)+1;setTimeout(()=>window.__turnstileCallback?.("fixture-token"),0);}};'});
    if(url.hostname!=='contrib-test.supabase.co'){unwanted.push(url.href);return route.abort();}
    let data=[];if(url.pathname==='/rest/v1/rpc/public_question_feed_counts')data=(await db.query('select * from public.public_question_feed_counts()')).rows;
    else if(url.pathname==='/rest/v1/published_question_feed'){
@@ -41,7 +41,15 @@ function fixture(rows){return {q:rows.map((q,i)=>'<div class="question-block"><p
    assert.equal(await p.locator('#submissionList > li').count(),1);assert.match(await p.locator('#submissionSummary').innerText(),/已收錄／本批重複 2 題/);
    assert.equal(await p.locator('#publishContribution').isDisabled(),true);await p.locator('#confirmPublication').check();await p.waitForFunction(()=>!document.getElementById('publishContribution').disabled);
    if(process.env.CONTRIBUTION_SCREENSHOT_DIR&&prefix==='/'&&subject==='os'){const target=path.resolve(process.env.CONTRIBUTION_SCREENSHOT_DIR);fs.mkdirSync(target,{recursive:true});await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:path.join(target,'contribution-'+width+'.png')});}
-   await p.locator('#publishContribution').click();await p.locator('#receiptSummary').filter({hasText:'新增 1 題'}).waitFor();assert.equal(await p.locator('#publishedQuestionLinks a').count(),1);
+   if(prefix==='/'&&width===1440&&subject==='os'){
+    await p.route(origin+prefix+'api/contributions/submit',route=>route.fulfill({status:503,json:{error:'投稿未完成，請保留檔案後稍後重試。'}}),{times:1});
+    await p.locator('#publishContribution').click();await p.locator('#publicationStatus').filter({hasText:'投稿未完成'}).waitFor();
+    assert.equal(await p.evaluate(()=>window.__challengeResets||0),0);assert.equal(await p.locator('#publishContribution').isDisabled(),true);
+    await p.getByRole('button',{name:'重新驗證',exact:true}).click();await p.waitForFunction(()=>!document.getElementById('publishContribution').disabled);
+    assert.equal(await p.evaluate(()=>window.__challengeResets),1);
+   }
+   const resetsBeforeSuccess=await p.evaluate(()=>window.__challengeResets||0);
+   await p.locator('#publishContribution').click();await p.locator('#receiptSummary').filter({hasText:'新增 1 題'}).waitFor();assert.equal(await p.locator('#publishedQuestionLinks a').count(),1);assert.equal(await p.evaluate(()=>window.__challengeResets||0),resetsBeforeSuccess);
    const id=Number((await p.locator('#publishedQuestionLinks a').getAttribute('href')).match(/question=(\d+)/)[1]);
    assert.equal((await db.query('select content from public.public_contributed_questions where id=$1',[id])).rows[0].content.correct_answer,'正確內容');
    // A repeat file now has zero uploadable rows. Duplicates are never displayed as upload cards.
