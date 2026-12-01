@@ -47,6 +47,8 @@ let commit='unknown';
 try { commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(); } catch { /* Archives may have no Git metadata. */ }
 const metadata={schema:1,sourceCommit:commit,builtAt:new Date().toISOString(),files:buffers.length,
   sha256:Object.fromEntries(buffers.map(({file,bytes})=>[file,crypto.createHash('sha256').update(bytes).digest('hex')]))};
+const catalogFiles=[...new Set([...fs.readFileSync(path.join(root,'js/units.js'),'utf8').matchAll(/\.\.\/data\/([a-zA-Z0-9_.-]+\.json)/g)].map(m=>'data/'+m[1]))].sort();
+metadata.contributionCatalogRevision=crypto.createHash('sha256').update(JSON.stringify(catalogFiles.map(file=>[file,crypto.createHash('sha256').update(JSON.stringify(JSON.parse(buffers.find(b=>b.file===file).bytes.toString('utf8')))).digest('hex')]))).digest('hex');
 for(const {file,bytes} of buffers) { const target=path.join(out,file); fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes); }
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 fs.writeFileSync(path.join(out,'deployment.json'),JSON.stringify(metadata,null,2)+'\n');

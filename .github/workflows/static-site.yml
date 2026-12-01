@@ -2,9 +2,9 @@ name: Static website checks
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'js/**', 'css/**', 'data/**', 'images/**', 'scripts/**', 'tests/deployment.cjs', 'static-assets.json', 'package*.json', 'wrangler.jsonc', '.github/workflows/static-site.yml']
+    paths: ['*.html', 'js/**', 'css/**', 'data/**', 'images/**', 'scripts/**', 'worker/**', 'tests/deployment.cjs', 'static-assets.json', 'package*.json', 'wrangler.jsonc', '.github/workflows/static-site.yml']
   pull_request:
-    paths: ['*.html', 'js/**', 'css/**', 'data/**', 'images/**', 'scripts/**', 'tests/deployment.cjs', 'static-assets.json', 'package*.json', 'wrangler.jsonc', '.github/workflows/static-site.yml']
+    paths: ['*.html', 'js/**', 'css/**', 'data/**', 'images/**', 'scripts/**', 'worker/**', 'tests/deployment.cjs', 'static-assets.json', 'package*.json', 'wrangler.jsonc', '.github/workflows/static-site.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,3 +21,4 @@ jobs:
           node-version: '24'
       - run: npm run build
       - run: npm run check:deploy
+      - run: node tests/public-contributions-worker.cjs

@@ -337,3 +337,5 @@ body.muji-theme .unit-card-topic { font-size: 13px; font-weight: 400; line-heigh
 body.muji-theme .unit-card-top { align-items: flex-start; }
 body.muji-theme .unit-card-status { flex-shrink: 0; }
 body.muji-theme .unit-context-topic { color: var(--muted); font-size: .9em; font-weight: 400; }
+
+body.muji-theme .home-collaboration .home-contribution-link { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 8px 12px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--text); font-size: 13px; text-decoration: none; }

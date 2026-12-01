@@ -84,7 +84,19 @@ export const rpc = async (name,body) => {
     const data=await api('/rest/v1/rpc/'+name,{method:'POST',body});
     return Array.isArray(data)?data[0]:data;
 };
-export async function publishedCounts(){return collaborationEnabled()?(await api('/rest/v1/rpc/published_question_counts',{method:'POST',body:{},authenticated:false})).filter(row=>row.unit_id!=='treasure'):[];}
+let publicFeedAvailable=true;
+export async function publishedCounts(){
+ if(!collaborationEnabled())return [];
+ let rows;try{rows=await api('/rest/v1/rpc/'+(publicFeedAvailable?'public_question_feed_counts':'published_question_counts'),{method:'POST',body:{},authenticated:false});}
+ catch(error){if(!publicFeedAvailable||error.httpStatus!==404)throw error;publicFeedAvailable=false;rows=await api('/rest/v1/rpc/published_question_counts',{method:'POST',body:{},authenticated:false});}
+ return rows.filter(row=>row.unit_id!=='treasure');
+}
+export async function publishedQuestionRows(params,{headers={},request=api}={}){
+ const query=new URLSearchParams(params);
+ if(publicFeedAvailable){try{return await request('/rest/v1/published_question_feed?'+query,{authenticated:false,headers});}catch(error){if(error.httpStatus!==404)throw error;publicFeedAvailable=false;}}
+ query.set('select',(query.get('select')||'*').replace(/,?public_source/g,''));
+ return request('/rest/v1/published_questions?'+query,{authenticated:false,headers});
+}
 export async function listSubmissions({status,author,offset=0}={}){
     const params=new URLSearchParams({select:'*,published_questions(visible),question_replacements(visible,target_id,revision),question_replacement_publications(is_current,target_id,unit_id)',order:'updated_at.desc,id.desc',limit:'100',offset:String(offset),unit_id:'neq.treasure'});
     if(status)params.set('status','eq.'+status);if(author)params.set('author_id','eq.'+author);
@@ -103,13 +115,13 @@ export async function loadQuestionReplacements(subject,unit) {
 }
 export async function loadPublishedQuestions(subject,unit) {
     if(unit==='treasure'||!collaborationEnabled())return [];
-    const params=new URLSearchParams({select:'id,content,subject_id,unit_id',subject_id:'eq.'+subject,unit_id:'eq.'+unit,visible:'eq.true',order:'id.asc'});
+    const params=new URLSearchParams({select:'id,content,subject_id,unit_id,public_source',subject_id:'eq.'+subject,unit_id:'eq.'+unit,visible:'eq.true',order:'id.asc'});
     const result=[];
     for(let offset=0;offset<50000;offset+=500){
-        const rows=await api('/rest/v1/published_questions?'+params,{authenticated:false,headers:{Range:`${offset}-${offset+499}`,'Range-Unit':'items'}});
+        const rows=await publishedQuestionRows(params,{headers:{Range:`${offset}-${offset+499}`,'Range-Unit':'items'}});
         if(!Array.isArray(rows))throw new Error('共用題庫格式不正確。');
         result.push(...rows.map(q=>({...q.content,id:Number(q.id),title:'',shared_question:true,
-            options_status:'known_options_only',sources:['協作題庫（管理員已審核）']})));
+            options_status:q.public_source?'complete':'known_options_only',sources:[q.public_source?'訪客題庫投稿':'協作題庫（管理員已審核）']})));
         if(rows.length<500)return [...result,...await loadQuestionReplacements(subject,unit)];
     }
     throw new Error('共用題庫超過目前載入上限，請聯絡管理員。');

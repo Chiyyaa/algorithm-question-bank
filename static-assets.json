@@ -1,8 +1,10 @@
 [
   "collaborate.html",
+  "contribute.html",
   "css/batch.css",
   "css/classic-duel.css",
   "css/collaboration.css",
+  "css/contribute.css",
   "css/duel.css",
   "css/english-home.css",
   "css/english.css",
@@ -57,6 +59,7 @@
   "js/collaboration-review.js",
   "js/collaboration-theme.js",
   "js/collaboration.js",
+  "js/contribute.js",
   "js/custom-questions.js",
   "js/duel-api.js",
   "js/duel.js",
@@ -74,6 +77,7 @@
   "js/question-versions.js",
   "js/review-decision.js",
   "js/storage-migration.js",
+  "js/submission-core.js",
   "js/units.js",
   "js/utils.js",
   "migration.html"

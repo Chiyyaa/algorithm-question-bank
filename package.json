@@ -22,7 +22,10 @@
     "deploy:cloudflare": "wrangler deploy",
     "test:site": "node tests/site-compatibility.cjs",
     "test:routes": "node tests/routes.cjs",
-    "test:recheck": "node tests/recheck.cjs"
+    "test:recheck": "node tests/recheck.cjs",
+    "test:contributions:db": "node scripts/build-contribution-catalog.cjs && node tests/public-contributions-db.cjs",
+    "build:contribution-catalog": "node scripts/build-contribution-catalog.cjs",
+    "test:contributions": "node scripts/build-contribution-catalog.cjs && npm run build && node tests/public-contributions-db.cjs && node tests/public-contributions-worker.cjs && node tests/public-contributions-ui.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.10",

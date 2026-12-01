@@ -7,6 +7,24 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
-    "run_worker_first": false
+    "run_worker_first": [
+      "/api/contributions/*"
+    ],
+    "binding": "ASSETS"
+  },
+  "main": "worker/submissions.js",
+  "vars": {
+    "SUPABASE_URL": "https://kzgfbfarihvzuutnkpfu.supabase.co",
+    "TURNSTILE_SITE_KEY": "",
+    "SUBMISSION_ENABLED": "false"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "persist": true
+    }
   }
 }

@@ -20,7 +20,7 @@ OS U2～U5 保留題庫，僅退出測驗選單。挖寶單元已從網站入口
 ## 架構
 
 - GitHub 管理唯一原始碼；Cloudflare 使用 static-assets.json 允許清單及 dist 建置結果。
-- Cloudflare Workers Static Assets 直接服務靜態檔，wrangler.jsonc 沒有 main、不啟用 run_worker_first，不建立 Worker API、D1、R2、KV 或 Durable Objects。
+- Cloudflare Workers Static Assets 直接服務靜態檔；只有 /api/contributions/* 投稿請求優先執行 Worker。投稿使用原 Supabase，不建立 D1、R2、KV 或 Durable Objects。
 - GitHub Pages 僅提供轉址頁，不再發布題庫。Cloudflare 使用根網域；頁面、模組、題庫及圖片皆以相對路徑載入，保留原子路徑相容性測試。
 - Cloudflare 沿用原 Supabase 專案、帳號、資料庫、RLS 與 RPC。部署不執行任何 SQL 遷移，不重建帳號、不重跑 schema。
 - 前端 collaboration-config.js 僅含可公開的 Supabase URL / publishable key；service_role、secret、環境檔、資料庫設定、測試截圖與原始測驗檔不得進入 dist。
@@ -77,7 +77,7 @@ Pages 停用前已使用舊站 migration.html 匯出本機資料。已有備份�
 
 ## 免費限制與費用
 
-2026-11-26 查核官方文件：Workers Free 每版本最多 20,000 個靜態資源、單檔 25 MiB。直接服務靜態資源的請求免費且不限量，靜態儲存無額外費用；未來若新增 Worker 程式，其免費請求額度為 100,000/day。勿啟用 run_worker_first 讓靜態請求進入程式額度。
+2026-11-26 查核官方文件：Workers Free 每版本最多 20,000 個靜態資源、單檔 25 MiB。直接服務靜態資源的請求免費且不限量，靜態儲存無額外費用；投稿 API 使用 Worker 免費請求額度；run_worker_first 只指定 /api/contributions/*，靜態資源不強制進入 Worker 程式。
 
 Workers Builds Free 目前為每月 3,000 分鐘、同時 1 個建置。此案無付費資源綁定。Supabase 仍使用既有免費專案，其資料庫、Auth、流量等用量另計；不能保證任意流量永遠無限制。未來若要付費或加入服務，須另行確認。
 
@@ -117,7 +117,7 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 
 首頁為 `/BeMYaeweareaespa/`，演算法 `/algorithm-Karina/`，作業系統 `/os-Ningning/`，英文 `/english-Giselle/`。根網址開啟後由前端切換到首頁；舊 `?subject=os&unit=u9&question=1` 題目連結仍可使用。科目網址會保留單元參數，支援直接開啟、重新整理及瀏覽器上一頁。
 
-建置從原有 index.html／english.html 產生四個目錄入口，沒有另建一份網站或新增 Worker Script。GitHub Pages 的 Threads 轉址不變。同來源、不同路徑共用原有瀏覽器儲存與 Supabase 設定，無需搬移學習資料。
+建置從原有 index.html／english.html 產生四個目錄入口，沒有另建一份網站；後續新增的 Worker Script 僅處理投稿 API。GitHub Pages 的 Threads 轉址不變。同來源、不同路徑共用原有瀏覽器儲存與 Supabase 設定，無需搬移學習資料。
 
 兩科側欄移除協作／審核入口（首頁入口保留），底部依使用者提供的時間表顯示各科時段，沿用無印配色、細線、留白與對齊數字。
 
@@ -146,3 +146,9 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 | U9 | 主記憶體管理 | 雜湊表 |
 
 較早單元及合併單元維持原標示；未設定主題的後續單元先顯示編號，待確認主題後再填入 topic。
+
+## 訪客題庫投稿
+
+首頁新增「＋ 題庫投稿」細框入口。免登入，題目／標準答案 HTML 符合範本後，先辨識科目／單元並去重，確認送出後即公開於友列協助題；批次查題共用相同來源。原始檔案不公開。投稿事件在 Cloudflare 官方後台 Logs 查看，Supabase 歷史超過 100 份即縮減為最新 50 份，已公開題目與來源編號保留。友列題日後依使用者指示才整合到總題庫。
+
+完整的後台設定、範本、版本同步、免費額度、測試及暫停／回復方式見 [訪客投稿部署說明](docs/public-contributions.md)。初次部署必須先完成資料庫安裝、Turnstile 與加密 Secret，再啟用 SUBMISSION_ENABLED；未完成時只提供預覽，不宣稱正式送出已可用。
