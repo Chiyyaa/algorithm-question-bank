@@ -411,7 +411,7 @@ function enterSubject(subjectId, unitId, pushHistory = true, questionId = null) 
     document.getElementById("unitSubjectDescription").textContent = currentSubject.name + " · 選擇今天的練習單元";
     const brand = document.querySelector(".sidebar-brand");
     brand.textContent = currentSubject.name + "題庫";
-    if (currentSubject.id === "algorithm") brand.setAttribute("href", "https://canva.link/evygbbmrt3v2umy");
+    if (currentSubject.id === "algorithm") brand.setAttribute("href", "https://youtube.com/shorts/g9DQTK_NJ9E?si=O-OTmahQ3fBQxwSi");
     else brand.removeAttribute("href");
 
     clearHomeMotion();
