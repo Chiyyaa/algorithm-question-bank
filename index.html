@@ -157,11 +157,12 @@
     </section>
 
     <section id="panel-batch" class="panel" aria-labelledby="batchHeading">
-        <header><h1 id="batchHeading" tabindex="-1">批次查題</h1><p class="subtitle"><span id="batchVersion" class="batch-version" aria-label="批次查題次版">次版</span> 匯入題目頁 HTML，依原本順序查看題庫可對應的答案。</p></header>
+        <header><h1 id="batchHeading" tabindex="-1">批次查題</h1><div class="batch-mode-tabs" role="tablist" aria-label="查題模式"><button id="batchLookupTab" type="button" role="tab" aria-selected="true" aria-controls="batchWorkspace">批次查答案</button><button id="batchRecheckTab" type="button" role="tab" aria-selected="false" aria-controls="batchWorkspace" tabindex="-1">二次檢查</button></div><p id="batchSubtitle" class="subtitle"><span id="batchVersion" class="batch-version" aria-label="批次查題次版">次版</span> 匯入題目頁 HTML，依原本順序查看題庫可對應的答案。</p></header>
+        <div id="batchWorkspace" role="tabpanel" aria-labelledby="batchLookupTab">
         <div class="batch-form">
             <div class="batch-controls">
                 <label class="batch-field">比對範圍<select id="batchScope"><option value="all">全部單元</option></select></label>
-                <label class="batch-field">題目頁 HTML<input id="batchFile" type="file" accept=".html,.htm" aria-describedby="batchImportHelp"></label>
+                <label class="batch-field"><span id="batchFileLabel">題目頁 HTML</span><input id="batchFile" type="file" accept=".html,.htm" aria-describedby="batchImportHelp"></label>
             </div>
             <p id="batchImportHelp" class="batch-muted">單檔最多 2 MB、100 題。檔案只在這台裝置讀取，不會上傳或自動修改題庫。目前支援題目頁 HTML。</p>
             <div class="batch-actions"><button id="batchCompare" class="primary-btn" type="button" disabled>批次查答案</button><button id="batchClear" type="button">清除本次匯入</button></div>
@@ -169,6 +170,8 @@
         </div>
         <section id="batchPreview" class="batch-preview" aria-labelledby="batchPreviewHeading" hidden><h2 id="batchPreviewHeading">辨識預覽</h2><p id="batchPreviewSummary"></p><ol id="batchPreviewList"></ol></section>
         <section id="batchResults" aria-labelledby="batchResultsHeading" hidden><h2 id="batchResultsHeading" tabindex="-1">查題結果</h2><p id="batchResultSummary" role="status" aria-live="polite"></p><p id="batchCoverage"></p><ol id="batchResultList"></ol></section>
+        <section id="batchUnverified" aria-labelledby="batchUnverifiedHeading" hidden><h2 id="batchUnverifiedHeading" tabindex="-1">無法核對的題目</h2><p id="batchUnverifiedCoverage" class="batch-muted">以下題目未判定對錯，請依原因核對原始檔案或題庫。</p><ol id="batchUnverifiedList"></ol></section>
+        </div>
     </section>
 
     <section id="panel-practice" class="panel" aria-labelledby="practiceHeading">

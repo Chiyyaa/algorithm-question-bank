@@ -62,6 +62,13 @@ export function parseBatchHTML(raw) {
             const match=/^(?:([A-Ha-h])[.．、:)）]\s*|([1-9])[.．、:)）]\s+)([\s\S]+)$/.exec(shown);
             return {label:match?(match[1]||match[2]).toUpperCase():String.fromCharCode(65+i),text:match?match[3].trim():shown};
         });
+        // Read only values actually serialized in the saved HTML, never scripts or storage.
+        const values = [...blanks.keys()].map(input => input.getAttribute('value') ?? '');
+        const selected = choices.flatMap((input,i) => input.hasAttribute('checked') ? [i] : []);
+        const responseState = blanks.size
+            ? values.every(value => value.trim()) ? 'saved' : values.some(value => value.trim()) ? 'partial' : 'missing'
+            : choices[0]?.type === 'radio' && selected.length > 1 ? 'invalid' : selected.length ? 'saved' : 'missing';
+        const response = {state:responseState, values:blanks.size ? values : selected};
         const issues=[];
         if(!stem)issues.push('題幹不完整');
         if(choices.length&&blanks.size)issues.push('同一題同時含選擇與填空欄位');
@@ -71,6 +78,6 @@ export function parseBatchHTML(raw) {
         if(hasImage)issues.push('含圖片／圖表，請開啟原題人工核對圖像內容');
         const sourceNumber=heading.match(/(?:妖獸|Beast|題目|Question)?\s*(\d+)[.．、:)）]/i)?.[1]||null;
         return {number:index+1,sourceNumber,originalId:inputs.map(i=>i.name.match(/^answers\[([^\]]+)\]/)?.[1]||i.dataset.questionId).find(Boolean)||null,
-            kind:blanks.size?'fill':choices[0]?.type==='checkbox'?'multiple':'single',stem,options,blankCount:blanks.size,hasImage,issues};
+            response,kind:blanks.size?'fill':choices[0]?.type==='checkbox'?'multiple':'single',stem,options,blankCount:blanks.size,hasImage,issues};
     });
 }

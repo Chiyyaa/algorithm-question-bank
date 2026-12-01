@@ -21,7 +21,8 @@
     "deploy:check": "wrangler deploy --dry-run",
     "deploy:cloudflare": "wrangler deploy",
     "test:site": "node tests/site-compatibility.cjs",
-    "test:routes": "node tests/routes.cjs"
+    "test:routes": "node tests/routes.cjs",
+    "test:recheck": "node tests/recheck.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.10",

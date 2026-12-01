@@ -27,3 +27,11 @@ body.muji-theme .batch-question-link{color:var(--link);text-underline-offset:4px
 body.muji-theme #batchResults{scroll-margin-top:84px}
 body.muji-theme .question-card.batch-target{outline:2px solid var(--primary);outline-offset:4px}
 @media(max-width:700px){body.muji-theme .batch-form,body.muji-theme .batch-preview,body.muji-theme .batch-result{padding:18px}body.muji-theme .batch-field{width:100%;min-width:0}body.muji-theme .batch-field input[type=file]{width:100%}}
+
+body.muji-theme .batch-mode-tabs { display: flex; gap: 12px; border-bottom: 1px solid var(--border); margin: 24px 0 18px; }
+body.muji-theme .batch-mode-tabs button { border: 0; border-radius: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); padding: 12px 18px; }
+body.muji-theme .batch-mode-tabs button[aria-selected="true"] { border-bottom-color: var(--primary); color: var(--text); }
+body.muji-theme #batchUnverifiedList { list-style: none; padding: 0; margin: 0; }
+body.muji-theme .batch-user-answer { color: var(--warning-text); overflow-wrap: anywhere; }
+body.muji-theme .batch-user-answer p { white-space: pre-wrap; margin: 8px 0; }
+body.muji-theme #batchUnverified { scroll-margin-top: 84px; }

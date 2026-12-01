@@ -1,14 +1,15 @@
 import {parseBatchHTML,decodeBatchFile,MAX_BATCH_BYTES} from './batch-import.js?v=20261030-batch1';
-import {createBatchIndex,compareBatchQuestions,batchQuestionHref} from './batch-core.js?v=20261118-os78';
+import {createBatchIndex,compareBatchQuestions,batchQuestionHref,checkBatchResponses} from './batch-core.js?v=20261118-os78';
 import {escapeHtml as esc} from './utils.js?v=20261017-formats1';
 
 export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
     const $=id=>document.getElementById(id);
-    let subject=null,questions=[],version=0,busy=false;
+    let subject=null,questions=[],version=0,busy=false,mode='lookup';
+    const lookupSubtitle=$('batchSubtitle').innerHTML;
     const names={algorithm:'演算法',os:'作業系統'};
     function status(text,error=false){$('batchStatus').textContent=text;$('batchStatus').classList.toggle('is-error',error);$('batchStatus').setAttribute('role',error?'alert':'status');}
     function sync(){$('batchCompare').disabled=busy||!questions.length||!subject;$('batchScope').disabled=busy;}
-    function clearResults(){$('batchResults').hidden=true;$('batchResultList').replaceChildren();$('batchResultSummary').textContent='';}
+    function clearResults(){$('batchResults').hidden=true;$('batchResultList').replaceChildren();$('batchResultSummary').textContent='';$('batchUnverified').hidden=true;$('batchUnverifiedList').replaceChildren();}
     function imageBadge(q,references=[]){return q.hasImage||references.some(ref=>ref.image)?'<span class="batch-state batch-state-review">含圖片／圖表</span>':'';}
     function details(q){
         return '<details class="batch-original"><summary>查看完整題目與選項</summary><div class="batch-stem">'+esc(q.stem)+'</div>'+
@@ -19,7 +20,7 @@ export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
         $('batchScope').innerHTML='<option value="all">全部單元</option>'+units.map(u=>'<option value="'+esc(u.id)+'">'+esc(u.name)+'</option>').join('');
         $('batchScope').value=units.some(u=>u.id===saved)?saved:'all';
     }
-    function reset(){version++;busy=false;questions=[];$('batchFile').value='';$('batchPreview').hidden=true;$('batchPreviewList').replaceChildren();clearResults();status('請匯入題目頁 HTML，先確認辨識內容，再批次查答案。');sync();}
+    function reset(){version++;busy=false;questions=[];$('batchFile').value='';$('batchPreview').hidden=true;$('batchPreviewList').replaceChildren();clearResults();status(mode==='recheck'?'請匯入已保存作答的 HTML，再開始二次檢查。':'請匯入題目頁 HTML，先確認辨識內容，再批次查答案。');sync();}
     $('batchFile').addEventListener('change',async()=>{
         const token=++version,file=$('batchFile').files[0];questions=[];busy=false;clearResults();$('batchPreview').hidden=true;$('batchPreviewList').replaceChildren();sync();
         if(!file){status('請選擇題目頁 HTML。');return;}
@@ -31,11 +32,61 @@ export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
             const parsed=parseBatchHTML(decoded.text);if(token!==version)return;questions=parsed;
             $('batchPreviewSummary').textContent='已辨識 '+questions.length+' 題，依檔案中出現的順序排列。';
             $('batchPreviewList').innerHTML=questions.map(q=>'<li><span class="batch-preview-number">第 '+q.number+' 題</span><span>'+esc(q.stem.slice(0,110)||'題幹不完整')+'</span>'+imageBadge(q)+details(q)+'</li>').join('');
-            $('batchPreview').hidden=false;status(decoded.warning||'請確認預覽內容；接著按「批次查答案」。');sync();
+            $('batchPreview').hidden=mode==='recheck';status(decoded.warning||(mode==='recheck'?'已辨識 '+questions.length+' 題；讀取到 '+questions.filter(q=>q.response.state==='saved').length+' 題的已保存作答。請按「開始二次檢查」。':'請確認預覽內容；接著按「批次查答案」。'));sync();
         }catch(error){if(token===version){questions=[];status(error.message||'無法讀取這份檔案。',true);sync();}}
     });
+    function setMode(next) {
+        if (mode===next) return;
+        mode=next;version++;busy=false;clearResults();
+        if(!questions.length)$('batchFile').value='';
+        const checking=mode==='recheck';
+        for(const [id,active] of [['batchLookupTab',!checking],['batchRecheckTab',checking]]) {
+            $(id).setAttribute('aria-selected',String(active));$(id).tabIndex=active?0:-1;
+        }
+        $('batchWorkspace').setAttribute('aria-labelledby',checking?'batchRecheckTab':'batchLookupTab');
+        $('batchSubtitle').innerHTML=checking?'匯入作答後的 HTML，核對作答內容，僅列出答錯與無法核對的題目。':lookupSubtitle;
+        $('batchFileLabel').textContent=checking?'作答後 HTML':'題目頁 HTML';
+        $('batchCompare').textContent=checking?'開始二次檢查':'批次查答案';
+        $('batchClear').textContent=checking?'清除檔案':'清除本次匯入';
+        $('batchImportHelp').textContent='單檔最多 2 MB、100 題。檔案只在這台裝置讀取，不會上傳或自動修改題庫。'+(checking?'檔案需包含完整題目、選項與已保存的勾選／填空內容。填空依題庫文字核對，不推算代數等價答案。':'目前支援題目頁 HTML。');
+        $('batchResultsHeading').textContent=checking?'作答錯誤的題目':'查題結果';
+        $('batchPreview').hidden=checking||!questions.length;
+        status(questions.length?'已辨識 '+questions.length+' 題，請按「'+$('batchCompare').textContent+'」。':checking?'請匯入已保存作答的 HTML，再開始二次檢查。':'請匯入題目頁 HTML，先確認辨識內容，再批次查答案。');sync();
+    }
+    for(const [id,next] of [['batchLookupTab','lookup'],['batchRecheckTab','recheck']]) {
+        $(id).addEventListener('click',()=>setMode(next));
+        $(id).addEventListener('keydown',event=>{
+            if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+            event.preventDefault();const target=event.key==='Home'?'lookup':event.key==='End'?'recheck':mode==='lookup'?'recheck':'lookup';
+            setMode(target);$(target==='lookup'?'batchLookupTab':'batchRecheckTab').focus();
+        });
+    }
+    function responseHTML(input) {
+        const values=input.response?.values||[];
+        const lines=input.kind==='fill'?values.map((v,i)=>'第 '+(i+1)+' 格：'+(v||'未保存作答')):
+            values.map(i=>input.options[i]).filter(Boolean).map(o=>o.label+'．'+o.text);
+        return '<div class="batch-user-answer"><strong>你的作答</strong>'+(lines.length?lines.map(v=>'<p>'+esc(v)+'</p>').join(''):'<p>未讀取到已保存的作答</p>')+'</div>';
+    }
+    function recheckCard(row) {
+        const wrong=row.checkStatus==='incorrect',number=row.input.sourceNumber||row.input.number;
+        return '<li class="batch-result" data-batch-number="'+row.input.number+'" data-check-status="'+row.checkStatus+'"><div class="batch-result-heading"><h3>第 '+esc(number)+' 題</h3><span class="batch-state batch-state-review">'+(wrong?'作答錯誤':'無法核對')+'</span>'+imageBadge(row.input,row.references)+'</div><div class="batch-stem">'+esc(row.input.stem)+'</div>'+responseHTML(row.input)+
+            (wrong?'<div class="batch-answer"><strong>題庫答案</strong>'+row.answers.map(a=>'<p>'+esc(a)+'</p>').join('')+'</div>':'<p class="batch-reason">'+esc(row.reason)+'</p>')+
+            row.notes.map(note=>'<p class="batch-note">'+esc(note)+'</p>').join('')+details(row.input)+
+            (row.references.length?'<div class="batch-candidates">'+row.references.map(ref=>'<a class="batch-question-link" href="'+esc(batchQuestionHref(ref))+'" target="_blank" rel="noopener noreferrer">查看題庫：'+names[ref.subject]+' '+esc(ref.unit.toUpperCase())+' 第 '+ref.id+' 題 ↗<span class="sr-only">（開啟新分頁）</span></a>').join('')+'</div>':'')+'</li>';
+    }
+    function showRecheck(rows,warnings) {
+        const checked=checkBatchResponses(rows,{incomplete:warnings.length>0});
+        const wrong=checked.filter(row=>row.checkStatus==='incorrect'),unknown=checked.filter(row=>row.checkStatus==='unverified');
+        $('batchResultList').innerHTML=wrong.map(recheckCard).join('');
+        $('batchResults').hidden=!wrong.length;$('batchResultSummary').textContent=wrong.length?'共 '+wrong.length+' 題，依原始題號排列。':'';$('batchCoverage').textContent='';
+        $('batchUnverifiedList').innerHTML=unknown.map(recheckCard).join('');$('batchUnverified').hidden=!unknown.length;
+        $('batchUnverifiedCoverage').textContent='以下題目未判定對錯，請依原因核對原始檔案或題庫。'+(warnings.length?'本次載入提醒：'+warnings.join('；'):'');
+        status('檢查完成。'+(wrong.length||unknown.length?'作答錯誤 '+wrong.length+' 題，無法核對 '+unknown.length+' 題。':''));
+        const target=wrong.length?$('batchResultsHeading'):unknown.length?$('batchUnverifiedHeading'):null;
+        if(target){target.focus({preventScroll:true});target.parentElement.scrollIntoView({block:'start',behavior:'instant'});}
+    }
     $('batchClear').addEventListener('click',reset);
-    $('batchScope').addEventListener('change',()=>{version++;clearResults();status(questions.length?'範圍已變更，請重新批次查答案。':'請先匯入題目頁 HTML。');sync();});
+    $('batchScope').addEventListener('change',()=>{version++;clearResults();status(questions.length?'範圍已變更，請重新'+(mode==='recheck'?'二次檢查。':'批次查答案。'):'請先匯入題目頁 HTML。');sync();});
     $('batchCompare').addEventListener('click',async()=>{
         if(busy||!questions.length||!subject)return;
         const token=++version,activeSubject=subject,scope=$('batchScope').value,units=getUnits(subject).filter(u=>scope==='all'||u.id===scope);
@@ -52,6 +103,7 @@ export function initBatch({getUnits,loadUnit,enrichRows=(rows)=>rows}){
             if(!loaded)throw new Error('題庫無法載入，請稍後再按「批次查答案」重試。');
             let rows=compareBatchQuestions(questions,createBatchIndex(entries),{subject:activeSubject,unit:scope});
             rows=await enrichRows(rows,entries);if(token!==version)return;
+            if(mode==='recheck'){showRecheck(rows,warnings);return;}
             const labels={matched:'找到對應',review:'需要核對',unmatched:'尚未收錄'};
             $('batchResultSummary').textContent='共 '+rows.length+' 題：'+['matched','review','unmatched'].map(s=>labels[s]+' '+rows.filter(r=>r.status===s).length+' 題').join('・');
             $('batchResultList').innerHTML=rows.map(row=>'<li class="batch-result" data-batch-number="'+row.input.number+'" data-status="'+row.status+'"><div class="batch-result-heading"><h3>第 '+row.input.number+' 題</h3><span class="batch-state batch-state-'+row.status+'">'+labels[row.status]+'</span>'+imageBadge(row.input,row.references)+'</div><div class="batch-stem">'+esc(row.input.stem)+'</div>'+
