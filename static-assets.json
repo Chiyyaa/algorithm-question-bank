@@ -83,5 +83,7 @@
   "js/submission-core.js",
   "js/units.js",
   "js/utils.js",
-  "migration.html"
+  "migration.html",
+  "css/christmas-home.css",
+  "js/christmas-home.js"
 ]
