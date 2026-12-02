@@ -22,6 +22,8 @@ vm.createContext(context);
 let code=source.replaceAll('export function','function');
 code=code.replace('setInterval(applySchedule,30000);applySchedule();','globalThis.state=()=>({snowCount,enabled,holidayActive,surfaces,flakes});globalThis.pile=pile;setInterval(applySchedule,30000);applySchedule();');
 vm.runInContext(code,context);
+const layerMarkup=JSON.parse(source.slice(source.indexOf('layer.innerHTML=')+16,source.indexOf(';home.append(layer);')));assert.equal((layerMarkup.match(/class="bell-chain /g)||[]).length,2);
+
 for(const [date,value]of [['2026-12-01',0],['2026-12-02',30],['2026-12-10',30],['2026-12-11',60],['2026-12-20',60],['2026-12-21',90],['2027-01-02',90],['2027-01-03',0]])assert.equal(context.christmasStage(date),value);
 assert.equal(context.taiwanDate(new Date('2027-01-02T15:59:59Z')),'2027-01-02');assert.equal(context.taiwanDate(new Date('2027-01-02T16:00:00Z')),'2027-01-03');
 assert(home.classes.has('christmas-active'));assert.equal(gift.textContent,'聖誕大禮包');assert.equal(context.state().snowCount,54);assert.equal(rafs.size,1);assert.equal(elements['#christmasSoundToggle'].attrs['aria-pressed'],undefined);
