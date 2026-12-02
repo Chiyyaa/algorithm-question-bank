@@ -25,6 +25,7 @@
     "test:recheck": "node tests/recheck.cjs",
     "test:contributions:db": "node scripts/build-contribution-catalog.cjs && node tests/public-contributions-db.cjs",
     "build:contribution-catalog": "node scripts/build-contribution-catalog.cjs",
+    "test:catalog-parts": "node scripts/build-contribution-catalog.cjs && node tests/contribution-catalog-parts.cjs",
     "test:contributions": "node scripts/build-contribution-catalog.cjs && npm run build && node tests/public-contributions-db.cjs && node tests/public-contributions-worker.cjs && node tests/public-contributions-ui.cjs"
   },
   "devDependencies": {

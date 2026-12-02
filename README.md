@@ -164,3 +164,6 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 
 
 作業系統中英合併題的查題規則：中文題幹與英文題幹各自對應同一個總題庫題號，選擇題另保留各語言的完整選項及對應答案（batch_variants），共用程式碼選項沿用；填空題保留單語 question_aliases。匯入其中一種語言即可，不要求中英文同時出現。選項不符、填空格數不同及既有爭議題仍需人工核對。後續增加中英合併題時，應一併提供兩組單語對應資料；不可依語意翻譯猜答案。
+
+
+若 Supabase SQL Editor 顯示 Query is too large，改用產生器輸出的 parts-manifest.json 所列分段 SQL，依序各自執行；不要把所有分段重新合併貼入。各段可重跑，最後一段會檢查前面各段的完成收據後才切換比對版本，先前的比對資料在完成前保留。僅清理比對中繼資料，不觸及題目及投稿歷史。驗證指令：npm run test:catalog-parts。
