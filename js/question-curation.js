@@ -99,4 +99,19 @@ async function reviewedMetadata(questions,subject,unit) {
         .then(r=>{if(!r.ok)throw new Error('共用題庫核對資料無法載入，請重試。');return r.json();}).catch(e=>{reviewedSharedBank=null;throw e;});
     return applyReviewedSharedBank(questions,await reviewedSharedBank,subject,unit);
 }
-export async function curatePublishedQuestions(questions,subject,unit){const overlays=questions.filter(q=>q.replacement_question);const originals=questions.filter(q=>!q.replacement_question);const curated=await curateOriginalPublishedQuestions(originals,subject,unit);const ids=new Set(curated.map(q=>q.id));for(const overlay of overlays){const source=originals.find(q=>q.id===overlay.id);if(source&&!ids.has(source.id)){curated.push(source);ids.add(source.id);}}return reviewedMetadata([...curated,...overlays],subject,unit);}
+export async function curatePublishedQuestions(questions,subject,unit){const overlays=questions.filter(q=>q.replacement_question);const originals=questions.filter(q=>!q.replacement_question);const curated=await curateOriginalPublishedQuestions(originals,subject,unit);const ids=new Set(curated.map(q=>q.id));for(const overlay of overlays){const source=originals.find(q=>q.id===overlay.id);if(source&&!ids.has(source.id)){curated.push(source);ids.add(source.id);}}return integratedMetadata(await reviewedMetadata([...curated,...overlays],subject,unit),subject,unit);}
+
+// Snapshots suppress only the exact shared versions now preserved in the built-in bank.
+let integratedSharedBank;
+export function omitIntegratedSharedBank(questions, registry, subject, unit) {
+    if(registry?.schema!==1||!Array.isArray(registry.records))throw new Error('題庫整合資料格式不正確。');
+    const records=new Map(registry.records.filter(r=>r.subject===subject&&r.unit===unit).map(r=>[Number(r.id),r]));
+    const signature=q=>JSON.stringify([q.question,q.type,q.options||[],q.correct_answer]);
+    return questions.filter(q=>q.replacement_question||!q.shared_question||!records.has(Number(q.id))||signature(q)!==signature(records.get(Number(q.id)).expected));
+}
+async function integratedMetadata(questions,subject,unit) {
+    if(!questions.some(q=>q.shared_question&&!q.replacement_question))return questions;
+    if(!integratedSharedBank)integratedSharedBank=fetch(new URL('../data/shared-bank-integration.json?v=20261202',import.meta.url),{cache:'no-cache',signal:AbortSignal.timeout(15000)})
+        .then(r=>{if(!r.ok)throw new Error('題庫整合資料無法載入，請稍後重試。');return r.json();}).catch(e=>{integratedSharedBank=null;throw e;});
+    return omitIntegratedSharedBank(questions,await integratedSharedBank,subject,unit);
+}

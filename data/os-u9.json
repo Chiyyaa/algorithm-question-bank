@@ -3643,5 +3643,47 @@
     "question_aliases": [
       "The Intel technology that allows 32-bit applications to access more than 4GB of physical memory space is [__1__] . (Please answer in English lowercase)"
     ]
+  },
+  {
+    "type": "choice",
+    "options": [
+      "A. I/O control",
+      "B. Sharing mechanism",
+      "C. Caching mechanism",
+      "D. Memory protection"
+    ],
+    "question": "What is the primary purpose of the Valid/Invalid Bit in the page table in paging?",
+    "source_type": "單選",
+    "correct_answer": "Memory protection",
+    "id": 1000000243,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "訪客題庫投稿"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u9-1000000243"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "A. 地址綁定 (Address Binding)",
+      "B. 動態載入 (Dynamic Loading)",
+      "C. 倒置頁表 (Inverted Page Table)",
+      "D. 頁地址擴展 (PAE)"
+    ],
+    "question": "為了將 32 位元應用程式的物理地址空間擴展到 4GB 以上，Intel 發展了什麼技術？",
+    "source_type": "單選",
+    "correct_answer": "頁地址擴展 (PAE)",
+    "id": 1000000244,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "訪客題庫投稿"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u9-1000000244"
   }
 ]

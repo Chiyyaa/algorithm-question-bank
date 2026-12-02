@@ -1232,5 +1232,598 @@
     "reference_question_ids": [
       "basics-41"
     ]
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Driver",
+      "Application",
+      "Kernel",
+      "Shell"
+    ],
+    "question": "電腦系統中執行時最核心且永遠在運作的程式是？",
+    "correct_answer": "Kernel",
+    "id": 1000000232,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "單選題",
+    "question_aliases": [
+      "What is the program that runs at all times on the computer?"
+    ],
+    "reference_question_ids": [
+      "community-0193fc99-46c4-43ba-9be0-88c92d11d376-2",
+      "community-b218102d-60b5-451f-8ae6-4d074ce7aa32-4"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000232"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "固定的時間限制",
+      "圖形化介面",
+      "多使用者",
+      "高效能"
+    ],
+    "question": "即時作業系統 (Real-time OS) 的核心特徵是？",
+    "correct_answer": "固定的時間限制",
+    "id": 1000000236,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "單選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "community-b5fa3636-bfa3-4439-80ab-b63b02f97307-9"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000236"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Hard disk",
+      "Registers",
+      "Cache",
+      "Main memory"
+    ],
+    "question": "下列哪種儲存媒介的速度最快？",
+    "correct_answer": "Registers",
+    "id": 1000000237,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "單選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "basics-12",
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-6"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000237"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "建立檔案",
+      "控制對系統資源的存取",
+      "管理網路流量",
+      "防禦外部攻擊"
+    ],
+    "question": "保護 (Protection) 機制主要是用來？",
+    "correct_answer": "控制對系統資源的存取",
+    "id": 1000000238,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "單選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "community-2215fba3-0142-4ff9-87fd-e7434b627f12-1"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000238"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Binary search tree",
+      "Singly linked list",
+      "Doubly linked list",
+      "Circular linked list"
+    ],
+    "question": "哪種連結串列結構適合表示循環的資源管理？",
+    "correct_answer": "Circular linked list",
+    "id": 1000000240,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "單選題",
+    "question_aliases": [
+      "哪種連結串列結構適合表示循環的資源管理？",
+      "Which linked list structure is suitable for cyclic resource management?"
+    ],
+    "reference_question_ids": [
+      "basics-46",
+      "community-a241a5bb-8b24-4bae-af12-2d896244a7bc-1"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000240"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Word",
+      "System call",
+      "Bit",
+      "Byte"
+    ],
+    "question": "儲存體單位包含？",
+    "correct_answer": "Word\nBit\nByte",
+    "id": 1000000220,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "basics-10"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000220"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Mode bit",
+      "Privileged instructions",
+      "Interrupt vectors",
+      "System calls"
+    ],
+    "question": "雙模式操作 (Dual-mode operation) 使用什麼來區分？",
+    "correct_answer": "Mode bit\nPrivileged instructions",
+    "id": 1000000226,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "basics-29"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000226"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Hardware as a Service",
+      "PaaS",
+      "IaaS",
+      "SaaS"
+    ],
+    "question": "雲端運算的服務模型包含？",
+    "correct_answer": "PaaS\nIaaS\nSaaS",
+    "id": 1000000227,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "basics-38"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000227"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "System calls",
+      "I/O devices",
+      "Interrupt vectors",
+      "CPU"
+    ],
+    "question": "硬體資源包含？",
+    "correct_answer": "I/O devices\nCPU",
+    "id": 1000000228,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "basics-55"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000228"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "A. Users",
+      "B. Hardware",
+      "C. Application programs",
+      "D. Operating system"
+    ],
+    "question": "計算機系統的四大組成部分包含？",
+    "correct_answer": "Hardware\nOperating system\nApplication programs\nUsers",
+    "id": 1000000229,
+    "title": "",
+    "options_status": "known_options_only",
+    "sources": [
+      "協作題庫（管理員已審核）"
+    ],
+    "source_type": "",
+    "question_aliases": [],
+    "reference_question_ids": [],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000229"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Memory management",
+      "File generation",
+      "CPU scheduling",
+      "User management"
+    ],
+    "question": "下列哪些屬於作業系統的資源管理功能？",
+    "correct_answer": "Memory management\nCPU scheduling",
+    "id": 1000000230,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "basics-42"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000230"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Distributed locking",
+      "Stand-alone",
+      "Asymmetric clustering",
+      "Symmetric clustering"
+    ],
+    "question": "叢集系統（Clustered Systems）包含哪些類型？",
+    "correct_answer": "Asymmetric clustering\nSymmetric clustering",
+    "id": 1000000231,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [
+      "叢集系統（Clustered Systems）包含哪些類型？",
+      "叢集系統 (Clustered Systems) 包含哪些類型？"
+    ],
+    "reference_question_ids": [
+      "basics-21"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000231"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "A. User-request generated",
+      "B. Error-generated",
+      "C. Hardware interrupt",
+      "D. Software interrupt (Trap/Exception)"
+    ],
+    "question": "中斷 (Interrupt) 的常見類型包含？",
+    "correct_answer": "Hardware interrupt\nSoftware interrupt (Trap/Exception)\nError-generated\nUser-request generated",
+    "id": 1000000234,
+    "title": "",
+    "options_status": "known_options_only",
+    "sources": [
+      "協作題庫（管理員已審核）"
+    ],
+    "source_type": "",
+    "question_aliases": [],
+    "reference_question_ids": [],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000234"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "Deadlock handling",
+      "Disk formating",
+      "Creating/deleting processes",
+      "Memory management"
+    ],
+    "question": "Process 管理包含哪些活動？",
+    "correct_answer": "Deadlock handling\nCreating/deleting processes",
+    "id": 1000000235,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [],
+    "reference_question_ids": [
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-4"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000235"
+  },
+  {
+    "type": "choice",
+    "options": [
+      "IaaS",
+      "Hardware as a Service",
+      "FaaS",
+      "SaaS"
+    ],
+    "question": "雲端運算的服務模型包含？",
+    "correct_answer": "IaaS\nFaaS\nSaaS",
+    "id": 1000000242,
+    "title": "",
+    "options_status": "complete",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "多選題",
+    "question_aliases": [
+      "What are the cloud computing service models?"
+    ],
+    "reference_question_ids": [
+      "basics-61",
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-8"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000242"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "作業系統定義程式執行時的結構稱為 [__1__] (請用小寫英文回答)。",
+    "correct_answer": "process",
+    "id": 1000000221,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "作業系統定義程式執行時的結構稱為 ____________ (請用小寫英文回答)。",
+      "The structure defined by the operating system for program execution is called a ____________ (please answer in lowercase english)."
+    ],
+    "reference_question_ids": [
+      "community-2215fba3-0142-4ff9-87fd-e7434b627f12-2",
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-9"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000221"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "叢集系統中，存取共享儲存通常透過 [__1__] (請用小寫英文回答)。",
+    "correct_answer": "san",
+    "id": 1000000222,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "叢集系統中，存取共享儲存通常透過 [__1__]（請用小寫英文回答）。"
+    ],
+    "reference_question_ids": [
+      "basics-57"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000222"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "叢集系統生存故障的關鍵在於提供 [__1__] 服務 (請用小寫英文回答 字母間留一空白)。",
+    "correct_answer": "high availability",
+    "id": 1000000223,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "叢集系統生存故障的關鍵在於提供 [__1__] 服務（請用小寫英文回答，字母間留一空白）。"
+    ],
+    "reference_question_ids": [
+      "basics-56",
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-5"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000223"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "為了實現互動式運算，[__1__] 讓 CPU 在不同作業之間快速切換 (請用小寫英文回答字母間留一個空白)。",
+    "correct_answer": "time sharing",
+    "id": 1000000224,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "為了實現互動式運算，[__1__]讓 CPU 在不同作業之間快速切換。（請用小寫英文回答，字母間留一個空白）"
+    ],
+    "reference_question_ids": [
+      "basics-23"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000224"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "[__1__] 是一種透過將輸出與輸入重疊來提升 I/O 效率的技術 (請用小寫英文回答)。",
+    "correct_answer": "spooling",
+    "id": 1000000225,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "[__1__] 是一種透過將輸出與輸入重疊來提升 I/O 效率的技術（請用小寫英文回答）。"
+    ],
+    "reference_question_ids": [
+      "basics-65",
+      "community-b5fa3636-bfa3-4439-80ab-b63b02f97307-8"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000225"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "多處理器(multiprocessing)架構中區分任務分配的兩類型為[__1__]（請用小寫英文回答字母間 用 and 寫法如 b and a)。",
+    "correct_answer": "asymmetric and symmetric|symmetric and asymmetric",
+    "id": 1000000233,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "多處理器(multiprocessing)架構中區分任務分配的兩類型為 [__1__]（請用小寫英文回答，字母間用 and，寫法如 b and a）。",
+      "多處理器(multiprocessing)架構中區分任務分配的兩類型為 ____________ （請用小寫英文回答字母間 用 and 寫法如 b and a)。"
+    ],
+    "reference_question_ids": [
+      "basics-63",
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-1"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000233"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "系統中定義的一組使用者可以透過 [__1__] 來管理權限 (請用小寫英文回答 字母間留一空白)。",
+    "correct_answer": "group id",
+    "id": 1000000239,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "系統中定義的一組使用者可以透過 [__1__] 來管理權限（請用小寫英文回答，字母間留一空白）。"
+    ],
+    "reference_question_ids": [
+      "basics-47",
+      "community-719cea30-56ae-4d9c-b3c2-e5cd5a70e812-3"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000239"
+  },
+  {
+    "type": "fill_blank",
+    "options": [],
+    "question": "Through the method of [__1__], the operating system can retrieve data from slow storage devices into faster cache memory. (Please use lowercase English letters)",
+    "correct_answer": "caching",
+    "id": 1000000241,
+    "title": "",
+    "options_status": "not_applicable",
+    "sources": [
+      "協作題庫（管理員已審核）",
+      "https://yocheng06.github.io/course-library/os.html"
+    ],
+    "source_type": "",
+    "question_aliases": [
+      "[__1__] 技術是指將資訊從較慢儲存體複製到較快儲存體的過程（請用小寫英文回答）。",
+      "Through the method of ____________ , the operating system can retrieve data from slow storage devices into faster cache memory. (Please use lowercase English letters)",
+      "透過 ____________ 的方式，作業系統可由慢速儲存裝置中提取資料到較快速的快取記憶體中。(請用英文小寫)"
+    ],
+    "reference_question_ids": [
+      "basics-13",
+      "community-0193fc99-46c4-43ba-9be0-88c92d11d376-1",
+      "community-b5fa3636-bfa3-4439-80ab-b63b02f97307-5"
+    ],
+    "integrated_from": "published_question_feed",
+    "integrated_at": "2026-12-02",
+    "source_id": "published-os-u2-1000000241"
   }
 ]

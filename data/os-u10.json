@@ -1,0 +1,3376 @@
+[
+  {
+    "id": 1,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-001",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which technique allows the execution of processes that are not completely in memory?",
+    "options": [
+      "A. Segmentation",
+      "B. Virtual Memory",
+      "C. Registers",
+      "D. Caching"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Virtual Memory",
+    "source_question_number": 1,
+    "source_question_text": "Which technique allows the execution of processes that are not completely in memory?",
+    "source_answer": "B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 2,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-002",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "虛擬記憶體的主要目的是什麼？",
+    "options": [
+      "A. 增加硬碟速度",
+      "B. 分離邏輯記憶體與物理記憶體",
+      "C. 減少 CPU 負載",
+      "D. 取代 L1 快取"
+    ],
+    "options_status": "complete",
+    "correct_answer": "分離邏輯記憶體與物理記憶體",
+    "source_question_number": 2,
+    "source_question_text": "虛擬記憶體的主要目的是什麼？",
+    "source_answer": "B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 3,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-003",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種技術允許執行不完全在記憶體中的程序？",
+    "options": [
+      "A. 虛擬記憶體",
+      "B. 分段",
+      "C. 快取",
+      "D. 暫存器"
+    ],
+    "options_status": "complete",
+    "correct_answer": "虛擬記憶體",
+    "source_question_number": 3,
+    "source_question_text": "哪種技術允許執行不完全在記憶體中的程序？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 4,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-004",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What is the primary purpose of virtual memory?",
+    "options": [
+      "A. Separate logical memory from physical memory",
+      "B. Replace L1 cache",
+      "C. Reduce CPU load",
+      "D. Increase disk speed"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Separate logical memory from physical memory",
+    "source_question_number": 4,
+    "source_question_text": "What is the primary purpose of virtual memory?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 11,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-011",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "When does a sparse address space occur?",
+    "options": [
+      "A. Contains large unused holes",
+      "B. Only one page",
+      "C. Large physical memory",
+      "D. Memory full"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Contains large unused holes",
+    "source_question_number": 11,
+    "source_question_text": "When does a sparse address space occur?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 12,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-012",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "How does virtual address space typically grow?",
+    "options": [
+      "A. Down (stack) and up (heap)",
+      "B. Down only",
+      "C. Up only",
+      "D. Mid outwards"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Down (stack) and up (heap)",
+    "source_question_number": 12,
+    "source_question_text": "How does virtual address space typically grow?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 13,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-013",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "什麼情況下會出現「稀疏」(Sparse) 位址空間？",
+    "options": [
+      "A. 包含大量未使用的孔洞",
+      "B. 記憶體全滿",
+      "C. 物理記憶體極大",
+      "D. 只有一個頁面"
+    ],
+    "options_status": "complete",
+    "correct_answer": "包含大量未使用的孔洞",
+    "source_question_number": 13,
+    "source_question_text": "什麼情況下會出現「稀疏」(Sparse) 位址空間？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 14,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-014",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "虛擬位址空間通常如何增長？",
+    "options": [
+      "A. 向下（堆疊）與向上（堆）",
+      "B. 僅向上",
+      "C. 從中間向兩端",
+      "D. 僅向下"
+    ],
+    "options_status": "complete",
+    "correct_answer": "向下（堆疊）與向上（堆）",
+    "source_question_number": 14,
+    "source_question_text": "虛擬位址空間通常如何增長？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 17,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-017",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種硬體負責處理分頁中的地址轉換？",
+    "options": [
+      "A. DMA 暫存器",
+      "B. ALU",
+      "C. 控制單元",
+      "D. MMU"
+    ],
+    "options_status": "complete",
+    "correct_answer": "MMU",
+    "source_question_number": 17,
+    "source_question_text": "哪種硬體負責處理分頁中的地址轉換？",
+    "source_answer": "D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 18,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-018",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "If a system supports TLB, what is affected?",
+    "options": [
+      "A. Speed up translation",
+      "B. Increase disk capacity",
+      "C. Increase page faults",
+      "D. Reduce registers"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Speed up translation",
+    "source_question_number": 18,
+    "source_question_text": "If a system supports TLB, what is affected?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 19,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-019",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "如果一個系統支持 TLB，這會影響什麼？",
+    "options": [
+      "A. 加快位址轉換速度",
+      "B. 減少暫存器數量",
+      "C. 增加頁面錯誤率",
+      "D. 增加磁碟容量"
+    ],
+    "options_status": "complete",
+    "correct_answer": "加快位址轉換速度",
+    "source_question_number": 19,
+    "source_question_text": "如果一個系統支持 TLB，這會影響什麼？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 20,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-020",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which hardware unit handles address translation in paging?",
+    "options": [
+      "A. MMU",
+      "B. DMA Register",
+      "C. Control Unit",
+      "D. ALU"
+    ],
+    "options_status": "complete",
+    "correct_answer": "MMU",
+    "source_question_number": 20,
+    "source_question_text": "Which hardware unit handles address translation in paging?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 33,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-033",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "修改位元 (Modify bit / Dirty bit) 的主要用途是？",
+    "options": [
+      "A. 減少頁面換出的寫入次數",
+      "B. 加快 CPU 運算",
+      "C. 檢查頁面權限",
+      "D. 排序頁面"
+    ],
+    "options_status": "complete",
+    "correct_answer": "減少頁面換出的寫入次數",
+    "source_question_number": 33,
+    "source_question_text": "修改位元 (Modify bit / Dirty bit) 的主要用途是？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 34,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-034",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "In demand paging, what does it mean when the valid bit is 0?",
+    "options": [
+      "A. Page is invalid or on disk",
+      "B. Page is in cache",
+      "C. Page is protected",
+      "D. Page is corrupted"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page is invalid or on disk",
+    "source_question_number": 34,
+    "source_question_text": "In demand paging, what does it mean when the valid bit is 0?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 35,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-035",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What is the main use of the modify bit (dirty bit)?",
+    "options": [
+      "A. Reduce writes on page-out",
+      "B. Check permissions",
+      "C. Sort pages",
+      "D. Speed up CPU"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Reduce writes on page-out",
+    "source_question_number": 35,
+    "source_question_text": "What is the main use of the modify bit (dirty bit)?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 36,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-036",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "在請求分頁中，當有效位為 0 時代表什麼？",
+    "options": [
+      "A. 頁面無效或在磁碟上",
+      "B. 頁面已損毀",
+      "C. 頁面在快取中",
+      "D. 頁面受保護"
+    ],
+    "options_status": "complete",
+    "correct_answer": "頁面無效或在磁碟上",
+    "source_question_number": 36,
+    "source_question_text": "在請求分頁中，當有效位為 0 時代表什麼？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 37,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-037",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What is demand paging?",
+    "options": [
+      "A. Load pages only when needed",
+      "B. Load all pages at once",
+      "C. Load in fixed order",
+      "D. Load randomly"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Load pages only when needed",
+    "source_question_number": 37,
+    "source_question_text": "What is demand paging?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 38,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-038",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "什麼是「需求分頁」？",
+    "options": [
+      "A. 僅在需要時加載頁面",
+      "B. 按固定順序加載",
+      "C. 一次加載所有頁面",
+      "D. 隨機加載"
+    ],
+    "options_status": "complete",
+    "correct_answer": "僅在需要時加載頁面",
+    "source_question_number": 38,
+    "source_question_text": "什麼是「需求分頁」？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 45,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-045",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What occurs when a process references a page that is not currently in physical memory?",
+    "options": [
+      "A. Page Fault",
+      "B. Kernel panic",
+      "C. System crash",
+      "D. Segmentation fault"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page Fault",
+    "source_question_number": 45,
+    "source_question_text": "What occurs when a process references a page that is not currently in physical memory?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 46,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-046",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "當一個程序引用尚未加載到物理記憶體的頁面時，會發生什麼？",
+    "options": [
+      "A. 頁面錯誤 (Page Fault)",
+      "B. 核心恐慌",
+      "C. 分段錯誤",
+      "D. 系統當機"
+    ],
+    "options_status": "complete",
+    "correct_answer": "頁面錯誤 (Page Fault)",
+    "source_question_number": 46,
+    "source_question_text": "當一個程序引用尚未加載到物理記憶體的頁面時，會發生什麼？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 51,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-051",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What mainly affects page-fault latency?",
+    "options": [
+      "A. RAM bandwidth",
+      "B. CPU clock",
+      "C. Disk access time",
+      "D. Bus width"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Disk access time",
+    "source_question_number": 51,
+    "source_question_text": "What mainly affects page-fault latency?",
+    "source_answer": "C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 52,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-052",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "頁面錯誤延遲 (Page-fault latency) 主要受什麼影響？",
+    "options": [
+      "A. 磁碟訪問時間",
+      "B. RAM 頻寬",
+      "C. CPU 時脈",
+      "D. 匯流排寬度"
+    ],
+    "options_status": "complete",
+    "correct_answer": "磁碟訪問時間",
+    "source_question_number": 52,
+    "source_question_text": "頁面錯誤延遲 (Page-fault latency) 主要受什麼影響？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 61,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-061",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "FIFO 頁面置換演算法的主要缺點是什麼？",
+    "options": [
+      "A. 貝拉迪異常 (Belady's Anomaly)",
+      "B. 需要硬體支持",
+      "C. 速度太慢",
+      "D. 實作複雜"
+    ],
+    "options_status": "complete",
+    "correct_answer": "貝拉迪異常 (Belady's Anomaly)",
+    "source_question_number": 61,
+    "source_question_text": "FIFO 頁面置換演算法的主要缺點是什麼？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 62,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-062",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What is the main disadvantage of the FIFO page-replacement algorithm?",
+    "options": [
+      "A. Belady's Anomaly",
+      "B. Too slow",
+      "C. Complex implementation",
+      "D. Requires hardware support"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Belady's Anomaly",
+    "source_question_number": 62,
+    "source_question_text": "What is the main disadvantage of the FIFO page-replacement algorithm?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 65,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-065",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種演算法置換未來最長時間內不會被使用的頁面？",
+    "options": [
+      "A. 最優 (Optimal)",
+      "B. LRU",
+      "C. 二次機會",
+      "D. FIFO"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最優 (Optimal)",
+    "source_question_number": 65,
+    "source_question_text": "哪種演算法置換未來最長時間內不會被使用的頁面？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 66,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-066",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which algorithm replaces the page that will not be used for the longest period of time in the future?",
+    "options": [
+      "A. Optimal",
+      "B. Second-chance",
+      "C. LRU",
+      "D. FIFO"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Optimal",
+    "source_question_number": 66,
+    "source_question_text": "Which algorithm replaces the page that will not be used for the longest period of time in the future?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 71,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-071",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which page-replacement algorithm tracks the count of page references?",
+    "options": [
+      "A. LFU",
+      "B. FIFO",
+      "C. Second-chance",
+      "D. LRU"
+    ],
+    "options_status": "complete",
+    "correct_answer": "LFU",
+    "source_question_number": 71,
+    "source_question_text": "Which page-replacement algorithm tracks the count of page references?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 72,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-072",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種頁面置換演算法近似 LRU 並使用參照位？",
+    "options": [
+      "A. 二次機會 (Second-chance)",
+      "B. 隨機",
+      "C. FIFO",
+      "D. 最優 (Optimal)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "二次機會 (Second-chance)",
+    "source_question_number": 72,
+    "source_question_text": "哪種頁面置換演算法近似 LRU 並使用參照位？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 73,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-073",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種頁面置換演算法追蹤頁面被使用的計數？",
+    "options": [
+      "A. LFU (Least Frequently Used)",
+      "B. LRU",
+      "C. 二次機會",
+      "D. FIFO"
+    ],
+    "options_status": "complete",
+    "correct_answer": "LFU (Least Frequently Used)",
+    "source_question_number": 73,
+    "source_question_text": "哪種頁面置換演算法追蹤頁面被使用的計數？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 74,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-074",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "In the stack implementation of LRU, where is the most recently used page?",
+    "options": [
+      "A. Top",
+      "B. Middle",
+      "C. Bottom",
+      "D. Random"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Top",
+    "source_question_number": 74,
+    "source_question_text": "In the stack implementation of LRU, where is the most recently used page?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 75,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-075",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "LRU 的堆疊實作法中，最近使用的頁面在哪裡？",
+    "options": [
+      "A. 堆疊頂部",
+      "B. 堆疊中間",
+      "C. 堆疊底部",
+      "D. 隨機位置"
+    ],
+    "options_status": "complete",
+    "correct_answer": "堆疊頂部",
+    "source_question_number": 75,
+    "source_question_text": "LRU 的堆疊實作法中，最近使用的頁面在哪裡？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 76,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-076",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which page-replacement algorithm approximates LRU using a reference bit?",
+    "options": [
+      "A. Second-chance",
+      "B. FIFO",
+      "C. Random",
+      "D. Optimal"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Second-chance",
+    "source_question_number": 76,
+    "source_question_text": "Which page-replacement algorithm approximates LRU using a reference bit?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 85,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-085",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "全域置換 (Global Replacement) 的特點是？",
+    "options": [
+      "A. 可從所有框架中挑選",
+      "B. 不准置換",
+      "C. 只從程序自身的框架中挑選",
+      "D. 僅置換核心頁面"
+    ],
+    "options_status": "complete",
+    "correct_answer": "可從所有框架中挑選",
+    "source_question_number": 85,
+    "source_question_text": "全域置換 (Global Replacement) 的特點是？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 86,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-086",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種分配策略在所有程序間平均分配框架？",
+    "options": [
+      "A. 固定分配",
+      "B. 比例分配",
+      "C. 動態分配",
+      "D. 優先權分配"
+    ],
+    "options_status": "complete",
+    "correct_answer": "固定分配",
+    "source_question_number": 86,
+    "source_question_text": "哪種分配策略在所有程序間平均分配框架？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 87,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-087",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What is a characteristic of Global Replacement?",
+    "options": [
+      "A. Pick from all frames",
+      "B. No replacement allowed",
+      "C. Pick from process's own frames",
+      "D. Only replace kernel pages"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Pick from all frames",
+    "source_question_number": 87,
+    "source_question_text": "What is a characteristic of Global Replacement?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 88,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-088",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which allocation strategy divides frames equally among all processes?",
+    "options": [
+      "A. Equal allocation",
+      "B. Dynamic",
+      "C. Proportional",
+      "D. Priority"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Equal allocation",
+    "source_question_number": 88,
+    "source_question_text": "Which allocation strategy divides frames equally among all processes?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 95,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-095",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "工作集模型 (Working-set model) 主要是為了防止什麼？",
+    "options": [
+      "A. 死結",
+      "B. 優先權反轉",
+      "C. 分段錯誤",
+      "D. 抖動 (Thrashing)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "抖動 (Thrashing)",
+    "source_question_number": 95,
+    "source_question_text": "工作集模型 (Working-set model) 主要是為了防止什麼？",
+    "source_answer": "D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 96,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-096",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What happens when physical memory is insufficient to support the set of active processes?",
+    "options": [
+      "A. Speed up execution",
+      "B. Process merging",
+      "C. Thrashing",
+      "D. Automatic shutdown"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Thrashing",
+    "source_question_number": 96,
+    "source_question_text": "What happens when physical memory is insufficient to support the set of active processes?",
+    "source_answer": "C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 97,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-097",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "The Working-set model is primarily designed to prevent what?",
+    "options": [
+      "A. Thrashing",
+      "B. Deadlock",
+      "C. Segmentation fault",
+      "D. Priority inversion"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Thrashing",
+    "source_question_number": 97,
+    "source_question_text": "The Working-set model is primarily designed to prevent what?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 98,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-098",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "當物理記憶體不足以支撐當前活動程序的集合時，會發生什麼？",
+    "options": [
+      "A. 抖動 (Thrashing)",
+      "B. 程序合併",
+      "C. 加速執行",
+      "D. 自動關機"
+    ],
+    "options_status": "complete",
+    "correct_answer": "抖動 (Thrashing)",
+    "source_question_number": 98,
+    "source_question_text": "當物理記憶體不足以支撐當前活動程序的集合時，會發生什麼？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 111,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-111",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "「寫入時複製」(Copy-on-Write) 通常用於哪種系統調用？",
+    "options": [
+      "A. fork()",
+      "B. exit()",
+      "C. wait()",
+      "D. exec()"
+    ],
+    "options_status": "complete",
+    "correct_answer": "fork()",
+    "source_question_number": 111,
+    "source_question_text": "「寫入時複製」(Copy-on-Write) 通常用於哪種系統調用？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 112,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-112",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Copy-on-Write is typically used for which system call?",
+    "options": [
+      "A. fork()",
+      "B. wait()",
+      "C. exit()",
+      "D. exec()"
+    ],
+    "options_status": "complete",
+    "correct_answer": "fork()",
+    "source_question_number": 112,
+    "source_question_text": "Copy-on-Write is typically used for which system call?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 117,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-117",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種分頁方法將文件與程序位址空間關聯？",
+    "options": [
+      "A. 記憶體映射文件 (Memory-mapped files)",
+      "B. 虛擬分頁",
+      "C. 二進位分頁",
+      "D. 需求分頁"
+    ],
+    "options_status": "complete",
+    "correct_answer": "記憶體映射文件 (Memory-mapped files)",
+    "source_question_number": 117,
+    "source_question_text": "哪種分頁方法將文件與程序位址空間關聯？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 118,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-118",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which method associates a file with a process's address space?",
+    "options": [
+      "A. Memory-mapped files",
+      "B. Virtual paging",
+      "C. Demand paging",
+      "D. Binary paging"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Memory-mapped files",
+    "source_question_number": 118,
+    "source_question_text": "Which method associates a file with a process's address space?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 123,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-123",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "預分頁 (Prepaging) 的目的是什麼？",
+    "options": [
+      "A. 增加硬碟剩餘空間",
+      "B. 防止病毒",
+      "C. 簡化編譯器",
+      "D. 減少初始頁面錯誤次數"
+    ],
+    "options_status": "complete",
+    "correct_answer": "減少初始頁面錯誤次數",
+    "source_question_number": 123,
+    "source_question_text": "預分頁 (Prepaging) 的目的是什麼？",
+    "source_answer": "D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 124,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-124",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What is the purpose of prepaging?",
+    "options": [
+      "A. Reduce initial page faults",
+      "B. Prevent viruses",
+      "C. Simplify compiler",
+      "D. Increase disk space"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Reduce initial page faults",
+    "source_question_number": 124,
+    "source_question_text": "What is the purpose of prepaging?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 135,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-135",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪種核心分配器會合併相鄰的空閒區塊？",
+    "options": [
+      "A. Buddy System",
+      "B. Slab",
+      "C. FIFO",
+      "D. 堆疊"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Buddy System",
+    "source_question_number": 135,
+    "source_question_text": "哪種核心分配器會合併相鄰的空閒區塊？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 136,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-136",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which kernel allocator merges adjacent free blocks?",
+    "options": [
+      "A. Buddy System",
+      "B. Slab",
+      "C. Stack",
+      "D. FIFO"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Buddy System",
+    "source_question_number": 136,
+    "source_question_text": "Which kernel allocator merges adjacent free blocks?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 141,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-141",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Slab 分配器中的「Slab」由什麼組成？",
+    "options": [
+      "A. 物理上連續的一或多個頁面",
+      "B. 硬碟區塊",
+      "C. 虛擬位址空間",
+      "D. 暫存器"
+    ],
+    "options_status": "complete",
+    "correct_answer": "物理上連續的一或多個頁面",
+    "source_question_number": 141,
+    "source_question_text": "Slab 分配器中的「Slab」由什麼組成？",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 142,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "U10-20261202-142",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "A Slab in the Slab allocator consists of what?",
+    "options": [
+      "A. One or more physically contiguous pages",
+      "B. Virtual address space",
+      "C. Registers",
+      "D. Disk blocks"
+    ],
+    "options_status": "complete",
+    "correct_answer": "One or more physically contiguous pages",
+    "source_question_number": 142,
+    "source_question_text": "A Slab in the Slab allocator consists of what?",
+    "source_answer": "A",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 5,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-005",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Virtual memory can be implemented via?",
+    "options": [
+      "A. Demand paging",
+      "B. Software only",
+      "C. Demand segmentation",
+      "D. Hardware only"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Demand paging\nDemand segmentation",
+    "source_question_number": 5,
+    "source_question_text": "Virtual memory can be implemented via?",
+    "source_answer": "A、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 6,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-006",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "下列哪些是使用虛擬記憶體的好處？",
+    "options": [
+      "A. 減少載入程式所需的 I/O",
+      "B. 程式不再受限於物理記憶體",
+      "C. 更多的程式可以同時執行",
+      "D. 增加 CPU 利用率"
+    ],
+    "options_status": "complete",
+    "correct_answer": "減少載入程式所需的 I/O\n程式不再受限於物理記憶體\n更多的程式可以同時執行\n增加 CPU 利用率",
+    "source_question_number": 6,
+    "source_question_text": "下列哪些是使用虛擬記憶體的好處？",
+    "source_answer": "A、B、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 7,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-007",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which are benefits of virtual memory?",
+    "options": [
+      "A. Increased CPU utilization",
+      "B. Programs not constrained by RAM",
+      "C. More programs can run",
+      "D. Less I/O needed"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Increased CPU utilization\nPrograms not constrained by RAM\nMore programs can run\nLess I/O needed",
+    "source_question_number": 7,
+    "source_question_text": "Which are benefits of virtual memory?",
+    "source_answer": "A、B、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 8,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-008",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "虛擬記憶體可以透過哪些方式實現？",
+    "options": [
+      "A. 需求分頁",
+      "B. 需求分段",
+      "C. 只有硬體",
+      "D. 只有軟體"
+    ],
+    "options_status": "complete",
+    "correct_answer": "需求分頁\n需求分段",
+    "source_question_number": 8,
+    "source_question_text": "虛擬記憶體可以透過哪些方式實現？",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 21,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-021",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "TLB Reach 的定義包含哪些要素？",
+    "options": [
+      "A. 頁面大小",
+      "B. TLB 條目數量",
+      "C. 磁碟速度",
+      "D. CPU 核心數"
+    ],
+    "options_status": "complete",
+    "correct_answer": "頁面大小\nTLB 條目數量",
+    "source_question_number": 21,
+    "source_question_text": "TLB Reach 的定義包含哪些要素？",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 22,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-022",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Crucial hardware for VM?",
+    "options": [
+      "A. Page Table",
+      "B. TLB",
+      "C. Secondary storage",
+      "D. Sound card"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page Table\nTLB\nSecondary storage",
+    "source_question_number": 22,
+    "source_question_text": "Crucial hardware for VM?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 23,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-023",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪些硬體支持對虛擬記憶體至關重要？",
+    "options": [
+      "A. 頁面表 (Page Table)",
+      "B. TLB",
+      "C. 次級儲存 (Disk)",
+      "D. 聲卡"
+    ],
+    "options_status": "complete",
+    "correct_answer": "頁面表 (Page Table)\nTLB\n次級儲存 (Disk)",
+    "source_question_number": 23,
+    "source_question_text": "哪些硬體支持對虛擬記憶體至關重要？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 24,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-024",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Components of TLB Reach?",
+    "options": [
+      "A. TLB entries",
+      "B. Page size",
+      "C. CPU cores",
+      "D. Disk speed"
+    ],
+    "options_status": "complete",
+    "correct_answer": "TLB entries\nPage size",
+    "source_question_number": 24,
+    "source_question_text": "Components of TLB Reach?",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 39,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-039",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "True about Valid-Invalid bit?",
+    "options": [
+      "A. 1 is in memory",
+      "B. 0 is on disk",
+      "C. Maintained in page table",
+      "D. CPU only"
+    ],
+    "options_status": "complete",
+    "correct_answer": "1 is in memory\n0 is on disk\nMaintained in page table",
+    "source_question_number": 39,
+    "source_question_text": "True about Valid-Invalid bit?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 40,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-040",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "下列關於「有效-無效位」的描述正確的是？",
+    "options": [
+      "A. 1 代表在記憶體中",
+      "B. 0 代表在磁碟上",
+      "C. 在頁面表中維護",
+      "D. 僅由 CPU 決定"
+    ],
+    "options_status": "complete",
+    "correct_answer": "1 代表在記憶體中\n0 代表在磁碟上\n在頁面表中維護",
+    "source_question_number": 40,
+    "source_question_text": "下列關於「有效-無效位」的描述正確的是？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 47,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-047",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "導致頁面錯誤的常見原因？",
+    "options": [
+      "A. 頁面被換出",
+      "B. 程式邏輯錯誤 (無效訪問)",
+      "C. CPU 過熱",
+      "D. 頁面不在物理記憶體"
+    ],
+    "options_status": "complete",
+    "correct_answer": "頁面被換出\n程式邏輯錯誤 (無效訪問)\n頁面不在物理記憶體",
+    "source_question_number": 47,
+    "source_question_text": "導致頁面錯誤的常見原因？",
+    "source_answer": "A、B、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 48,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-048",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What steps handle a page fault?",
+    "options": [
+      "A. Update page table",
+      "B. Check internal table",
+      "C. Find free frame",
+      "D. Read page into frame"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Update page table\nCheck internal table\nFind free frame\nRead page into frame",
+    "source_question_number": 48,
+    "source_question_text": "What steps handle a page fault?",
+    "source_answer": "A、B、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 49,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-049",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Common causes of page faults?",
+    "options": [
+      "A. Page not in RAM",
+      "B. Invalid access",
+      "C. Page swapped out",
+      "D. CPU overheat"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Page not in RAM\nInvalid access\nPage swapped out",
+    "source_question_number": 49,
+    "source_question_text": "Common causes of page faults?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 50,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-050",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "處理「頁面錯誤」的步驟包括哪些？",
+    "options": [
+      "A. 尋找空閒框架",
+      "B. 檢查內部表格",
+      "C. 將頁面讀入框架",
+      "D. 更新頁面表"
+    ],
+    "options_status": "complete",
+    "correct_answer": "尋找空閒框架\n檢查內部表格\n將頁面讀入框架\n更新頁面表",
+    "source_question_number": 50,
+    "source_question_text": "處理「頁面錯誤」的步驟包括哪些？",
+    "source_answer": "A、B、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 53,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-053",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Parts of Effective Access Time (EAT)?",
+    "options": [
+      "A. Service fault time",
+      "B. Read page time",
+      "C. Restart time",
+      "D. Register access time"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Service fault time\nRead page time\nRestart time",
+    "source_question_number": 53,
+    "source_question_text": "Parts of Effective Access Time (EAT)?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 54,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-054",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "分頁錯誤處理中，哪些時間屬於有效存取時間 (EAT) 的一部分？",
+    "options": [
+      "A. 重新啟動指令的時間",
+      "B. 服務頁面錯誤的時間",
+      "C. 讀入頁面的時間",
+      "D. CPU 暫存器訪問時間"
+    ],
+    "options_status": "complete",
+    "correct_answer": "重新啟動指令的時間\n服務頁面錯誤的時間\n讀入頁面的時間",
+    "source_question_number": 54,
+    "source_question_text": "分頁錯誤處理中，哪些時間屬於有效存取時間 (EAT) 的一部分？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 57,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-057",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "下列哪些屬於頁面置換演算法？",
+    "options": [
+      "A. FIFO",
+      "B. LRU",
+      "C. Optimal",
+      "D. SJF"
+    ],
+    "options_status": "complete",
+    "correct_answer": "FIFO\nLRU\nOptimal",
+    "source_question_number": 57,
+    "source_question_text": "下列哪些屬於頁面置換演算法？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 58,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-058",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which are page replacement algorithms?",
+    "options": [
+      "A. Optimal",
+      "B. FIFO",
+      "C. LRU",
+      "D. SJF"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Optimal\nFIFO\nLRU",
+    "source_question_number": 58,
+    "source_question_text": "Which are page replacement algorithms?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 67,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-067",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Limits of Optimal algorithm?",
+    "options": [
+      "A. Needs future knowledge",
+      "B. Used as benchmark",
+      "C. Worst performance",
+      "D. Not implementable"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Needs future knowledge\nUsed as benchmark\nNot implementable",
+    "source_question_number": 67,
+    "source_question_text": "Limits of Optimal algorithm?",
+    "source_answer": "A、B、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 68,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-068",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "最優置換演算法 (Optimal) 的限制？",
+    "options": [
+      "A. 需要預知未來",
+      "B. 無法在現實中完美實作",
+      "C. 常用作基準測試",
+      "D. 效能最差"
+    ],
+    "options_status": "complete",
+    "correct_answer": "需要預知未來\n無法在現實中完美實作\n常用作基準測試",
+    "source_question_number": 68,
+    "source_question_text": "最優置換演算法 (Optimal) 的限制？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 77,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-077",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "哪些是 LRU 的可能實作方式？",
+    "options": [
+      "A. 計數器",
+      "B. 堆疊",
+      "C. 雜湊表",
+      "D. 鏈結串列"
+    ],
+    "options_status": "complete",
+    "correct_answer": "計數器\n堆疊",
+    "source_question_number": 77,
+    "source_question_text": "哪些是 LRU 的可能實作方式？",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 78,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-078",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "二次機會演算法 (Second-chance) 的組成要素？",
+    "options": [
+      "A. 參照位 (Reference bit)",
+      "B. FIFO 隊列",
+      "C. LIFO 堆疊",
+      "D. 修改位 (Modify bit)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "參照位 (Reference bit)\nFIFO 隊列",
+    "source_question_number": 78,
+    "source_question_text": "二次機會演算法 (Second-chance) 的組成要素？",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 79,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-079",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Components of Second-chance algorithm?",
+    "options": [
+      "A. Reference bit",
+      "B. FIFO queue",
+      "C. Modify bit",
+      "D. LIFO stack"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Reference bit\nFIFO queue",
+    "source_question_number": 79,
+    "source_question_text": "Components of Second-chance algorithm?",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 80,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-080",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Possible implementations of LRU?",
+    "options": [
+      "A. Counters",
+      "B. Stack",
+      "C. Linked list",
+      "D. Hash table"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Counters\nStack",
+    "source_question_number": 80,
+    "source_question_text": "Possible implementations of LRU?",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 89,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-089",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "局部置換 (Local Replacement) 的特點？",
+    "options": [
+      "A. 可能導致框架閒置",
+      "B. 會搶奪別人的框架",
+      "C. 比較公平",
+      "D. 每個程序只從自己分配到的框架中挑選"
+    ],
+    "options_status": "complete",
+    "correct_answer": "可能導致框架閒置\n比較公平\n每個程序只從自己分配到的框架中挑選",
+    "source_question_number": 89,
+    "source_question_text": "局部置換 (Local Replacement) 的特點？",
+    "source_answer": "A、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 90,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-090",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "常見的分頁分配演算法包括？",
+    "options": [
+      "A. 比例分配",
+      "B. 固定分配",
+      "C. 優先權分配",
+      "D. 動態隨機分配"
+    ],
+    "options_status": "complete",
+    "correct_answer": "比例分配\n固定分配\n優先權分配",
+    "source_question_number": 90,
+    "source_question_text": "常見的分頁分配演算法包括？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 91,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-091",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Common frame allocation algorithms?",
+    "options": [
+      "A. Proportional",
+      "B. Fixed",
+      "C. Priority",
+      "D. Dynamic random"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Proportional\nFixed\nPriority",
+    "source_question_number": 91,
+    "source_question_text": "Common frame allocation algorithms?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 92,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-092",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Characteristics of Local Replacement?",
+    "options": [
+      "A. Pick from own frames",
+      "B. Fairer",
+      "C. Potential idle frames",
+      "D. Steal from others"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Pick from own frames\nFairer\nPotential idle frames",
+    "source_question_number": 92,
+    "source_question_text": "Characteristics of Local Replacement?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 99,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-099",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "How to monitor thrashing?",
+    "options": [
+      "A. High page fault rate",
+      "B. High disk activity",
+      "C. Slow response",
+      "D. Low CPU utilization"
+    ],
+    "options_status": "complete",
+    "correct_answer": "High page fault rate\nHigh disk activity\nSlow response\nLow CPU utilization",
+    "source_question_number": 99,
+    "source_question_text": "How to monitor thrashing?",
+    "source_answer": "A、B、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 100,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-100",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "導致抖動 (Thrashing) 的因素可能有哪些？",
+    "options": [
+      "A. 多工程序程度過高",
+      "B. 頻繁的頁面置換",
+      "C. 物理記憶體嚴重不足",
+      "D. CPU 運算太快"
+    ],
+    "options_status": "complete",
+    "correct_answer": "多工程序程度過高\n頻繁的頁面置換\n物理記憶體嚴重不足",
+    "source_question_number": 100,
+    "source_question_text": "導致抖動 (Thrashing) 的因素可能有哪些？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 101,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-101",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What factors contribute to thrashing?",
+    "options": [
+      "A. High degree of multiprogramming",
+      "B. Frequent page replacement",
+      "C. Insufficient physical memory",
+      "D. CPU too fast"
+    ],
+    "options_status": "complete",
+    "correct_answer": "High degree of multiprogramming\nFrequent page replacement\nInsufficient physical memory",
+    "source_question_number": 101,
+    "source_question_text": "What factors contribute to thrashing?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 102,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-102",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "下列關於工作集 (Working-Set) 的敘述哪些正確？",
+    "options": [
+      "A. 是程序最近使用的頁面集合",
+      "B. 隨時間動態變化",
+      "C. 用於防止抖動",
+      "D. 大小是固定的"
+    ],
+    "options_status": "complete",
+    "correct_answer": "是程序最近使用的頁面集合\n隨時間動態變化\n用於防止抖動",
+    "source_question_number": 102,
+    "source_question_text": "下列關於工作集 (Working-Set) 的敘述哪些正確？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 103,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-103",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "如何監測抖動 (Thrashing)？",
+    "options": [
+      "A. 檢查 CPU 利用率下降",
+      "B. 檢查分頁錯誤率上升",
+      "C. 系統反應變慢",
+      "D. 硬碟燈狂閃"
+    ],
+    "options_status": "complete",
+    "correct_answer": "檢查 CPU 利用率下降\n檢查分頁錯誤率上升\n系統反應變慢\n硬碟燈狂閃",
+    "source_question_number": 103,
+    "source_question_text": "如何監測抖動 (Thrashing)？",
+    "source_answer": "A、B、C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 104,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-104",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which are true about the Working-Set?",
+    "options": [
+      "A. Pages recently used",
+      "B. Changes over time",
+      "C. Prevents thrashing",
+      "D. Size is fixed"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Pages recently used\nChanges over time\nPrevents thrashing",
+    "source_question_number": 104,
+    "source_question_text": "Which are true about the Working-Set?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 113,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-113",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Which are true about Copy-on-Write?",
+    "options": [
+      "A. Shared pages marked read-only",
+      "B. Copy on modification",
+      "C. Saves memory",
+      "D. Windows only"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Shared pages marked read-only\nCopy on modification\nSaves memory",
+    "source_question_number": 113,
+    "source_question_text": "Which are true about Copy-on-Write?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 114,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-114",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "關於「寫入時複製」(COW) 的描述哪些正確？",
+    "options": [
+      "A. 共享頁面標記為唯讀",
+      "B. 修改時產生頁面副本",
+      "C. 節省記憶體空間",
+      "D. 僅適用於 Windows"
+    ],
+    "options_status": "complete",
+    "correct_answer": "共享頁面標記為唯讀\n修改時產生頁面副本\n節省記憶體空間",
+    "source_question_number": 114,
+    "source_question_text": "關於「寫入時複製」(COW) 的描述哪些正確？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 119,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-119",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "記憶體映射文件 (Memory-mapped files) 的特點？",
+    "options": [
+      "A. 將磁碟塊映射到內存頁",
+      "B. 加快文件讀寫",
+      "C. 可用於進程間通訊",
+      "D. 不佔用虛擬位址"
+    ],
+    "options_status": "complete",
+    "correct_answer": "將磁碟塊映射到內存頁\n加快文件讀寫\n可用於進程間通訊",
+    "source_question_number": 119,
+    "source_question_text": "記憶體映射文件 (Memory-mapped files) 的特點？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 120,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-120",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Characteristics of Memory-mapped files?",
+    "options": [
+      "A. Inter-process communication",
+      "B. Disk blocks to memory pages",
+      "C. Faster file access",
+      "D. No virtual address used"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Inter-process communication\nDisk blocks to memory pages\nFaster file access",
+    "source_question_number": 120,
+    "source_question_text": "Characteristics of Memory-mapped files?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 125,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-125",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "減少頁面錯誤率的方法有哪些？",
+    "options": [
+      "A. 增加程序的局部性",
+      "B. 增加框架數量",
+      "C. 選擇更好的置換演算法",
+      "D. 關閉虛擬記憶體"
+    ],
+    "options_status": "complete",
+    "correct_answer": "增加程序的局部性\n增加框架數量\n選擇更好的置換演算法",
+    "source_question_number": 125,
+    "source_question_text": "減少頁面錯誤率的方法有哪些？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 126,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-126",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Side effects of prepaging?",
+    "options": [
+      "A. Waste RAM",
+      "B. Waste I/O",
+      "C. Damage disk",
+      "D. Shorten startup"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Waste RAM\nWaste I/O",
+    "source_question_number": 126,
+    "source_question_text": "Side effects of prepaging?",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 127,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-127",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "預分頁 (Prepaging) 可能的副作用？",
+    "options": [
+      "A. 浪費記憶體（若頁面未被使用）",
+      "B. 浪費 I/O",
+      "C. 縮短程序啟動時間",
+      "D. 損壞硬碟"
+    ],
+    "options_status": "complete",
+    "correct_answer": "浪費記憶體（若頁面未被使用）\n浪費 I/O",
+    "source_question_number": 127,
+    "source_question_text": "預分頁 (Prepaging) 可能的副作用？",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 128,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-128",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Ways to reduce page fault rate?",
+    "options": [
+      "A. Increase frames",
+      "B. Better algorithm",
+      "C. Improve locality",
+      "D. Disable virtual memory"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Increase frames\nBetter algorithm\nImprove locality",
+    "source_question_number": 128,
+    "source_question_text": "Ways to reduce page fault rate?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 131,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-131",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "下列哪些屬於核心記憶體分配技術？",
+    "options": [
+      "A. FIFO",
+      "B. LFU",
+      "C. Buddy System",
+      "D. Slab Allocation"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Buddy System\nSlab Allocation",
+    "source_question_number": 131,
+    "source_question_text": "下列哪些屬於核心記憶體分配技術？",
+    "source_answer": "C、D",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 132,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-132",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Kernel memory allocation techniques?",
+    "options": [
+      "A. Buddy System",
+      "B. Slab Allocation",
+      "C. LFU",
+      "D. FIFO"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Buddy System\nSlab Allocation",
+    "source_question_number": 132,
+    "source_question_text": "Kernel memory allocation techniques?",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 137,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-137",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Buddy System 的優缺點包括？",
+    "options": [
+      "A. 快速合併相鄰區塊",
+      "B. 內部碎片化",
+      "C. 實作簡單",
+      "D. 外部碎片化嚴重"
+    ],
+    "options_status": "complete",
+    "correct_answer": "快速合併相鄰區塊\n內部碎片化\n實作簡單",
+    "source_question_number": 137,
+    "source_question_text": "Buddy System 的優缺點包括？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 138,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-138",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What are pros/cons of the Buddy System?",
+    "options": [
+      "A. Fast merging",
+      "B. Internal fragmentation",
+      "C. Easy implementation",
+      "D. Heavy external fragmentation"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Fast merging\nInternal fragmentation\nEasy implementation",
+    "source_question_number": 138,
+    "source_question_text": "What are pros/cons of the Buddy System?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 143,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-143",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "為什麼 Slab 分配器比 Buddy 效率高？",
+    "options": [
+      "A. 物件已預先初始化",
+      "B. 減少碎片化",
+      "C. 避免頻繁的分頁操作",
+      "D. 程式碼量少"
+    ],
+    "options_status": "complete",
+    "correct_answer": "物件已預先初始化\n減少碎片化\n避免頻繁的分頁操作",
+    "source_question_number": 143,
+    "source_question_text": "為什麼 Slab 分配器比 Buddy 效率高？",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 144,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-144",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Slab 分配器的優點有哪些？",
+    "options": [
+      "A. 快速分配物件",
+      "B. 初始化只需一次",
+      "C. 僅適用於用戶態",
+      "D. 無碎片化問題"
+    ],
+    "options_status": "complete",
+    "correct_answer": "快速分配物件\n初始化只需一次",
+    "source_question_number": 144,
+    "source_question_text": "Slab 分配器的優點有哪些？",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 145,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-145",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "What are benefits of the Slab allocator?",
+    "options": [
+      "A. One-time initialization",
+      "B. Fast object allocation",
+      "C. No fragmentation",
+      "D. User mode only"
+    ],
+    "options_status": "complete",
+    "correct_answer": "One-time initialization\nFast object allocation",
+    "source_question_number": 145,
+    "source_question_text": "What are benefits of the Slab allocator?",
+    "source_answer": "A、B",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 146,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "U10-20261202-146",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "choice",
+    "question": "Why Slab is more efficient than Buddy?",
+    "options": [
+      "A. Objects pre-initialized",
+      "B. Less fragmentation",
+      "C. Avoid paging",
+      "D. Less code"
+    ],
+    "options_status": "complete",
+    "correct_answer": "Objects pre-initialized\nLess fragmentation\nAvoid paging",
+    "source_question_number": 146,
+    "source_question_text": "Why Slab is more efficient than Buddy?",
+    "source_answer": "A、B、C",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 9,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-009",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "只有部分加載的程式執行時， [__1__] 利用率和吞吐量可以同時提高。(請用英文簡寫並用大寫回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "CPU",
+    "source_question_number": 9,
+    "source_question_text": "只有部分加載的程式執行時， ____________ 利用率和吞吐量可以同時提高。(請用英文簡寫並用大寫回答)",
+    "source_answer": "CPU",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "只有部分加載的程式執行時， ____________ 利用率和吞吐量可以同時提高。(請用英文簡寫並用大寫回答)"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-010",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "With partial loading, [__1__] utilization and throughput increase. (Please answer using English abbreviations in uppercase.)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "CPU",
+    "source_question_number": 10,
+    "source_question_text": "With partial loading, [__1__] utilization and throughput increase. (Please answer using English abbreviations in uppercase.)",
+    "source_answer": "CPU",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 15,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-015",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "虛擬記憶體的大小受到 [__1__] 系統的位址限制，而非物理記憶體的限制。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "computer",
+    "source_question_number": 15,
+    "source_question_text": "虛擬記憶體的大小受到 [__1__] 系統的位址限制，而非物理記憶體的限制。(請用小寫英文回答)",
+    "source_answer": "computer",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 16,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-016",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Virtual memory size is limited by the [__1__] system's addressing.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "computer",
+    "source_question_number": 16,
+    "source_question_text": "Virtual memory size is limited by the [__1__] system's addressing.(Please answer in lowercase English)",
+    "source_answer": "computer",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 25,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-025",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "For faster translation, hardware uses [__1__] . (Please answer using English abbreviations in uppercase.)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "tlb",
+    "source_question_number": 25,
+    "source_question_text": "For faster translation, hardware uses ____________ . (Please answer using English abbreviations in uppercase.)",
+    "source_answer": "tlb",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "For faster translation, hardware uses ____________ . (Please answer using English abbreviations in uppercase.)"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-026",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "如果一個頁面在 TLB 中找不到，則會發生[__1__]。(請用小寫英文回答字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "tlb miss",
+    "source_question_number": 26,
+    "source_question_text": "如果一個頁面在 TLB 中找不到，則會發生[__1__]。(請用小寫英文回答字母間留一個空白)",
+    "source_answer": "tlb miss",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 27,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-027",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "TLB [__1__] 是指 TLB 條目數乘以頁面大小。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "reach",
+    "source_question_number": 27,
+    "source_question_text": "TLB [__1__] 是指 TLB 條目數乘以頁面大小。(請用小寫英文回答)",
+    "source_answer": "reach",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 28,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-028",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "If a page is not in TLB, a [__1__] occurs.(Please answer in lowercase English, leaving a space between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "tlb miss",
+    "source_question_number": 28,
+    "source_question_text": "If a page is not in TLB, a [__1__] occurs.(Please answer in lowercase English, leaving a space between each word)",
+    "source_answer": "tlb miss",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 29,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-029",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "為了加快位址轉換，硬體使用一種特殊的快速查詢硬體快取稱為 [__1__]。(請用英文簡寫並用大寫回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "tlb",
+    "source_question_number": 29,
+    "source_question_text": "為了加快位址轉換，硬體使用一種特殊的快速查詢硬體快取稱為 [__1__]。(請用英文簡寫並用大寫回答)",
+    "source_answer": "tlb",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 30,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-030",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "虛擬位址到物理位址的轉換是由硬體中的 [__1__] 負責。(請用英文簡寫並用大寫回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "MMU",
+    "source_question_number": 30,
+    "source_question_text": "虛擬位址到物理位址的轉換是由硬體中的 [__1__] 負責。(請用英文簡寫並用大寫回答)",
+    "source_answer": "MMU",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 31,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-031",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "TLB [__1__] is entries times page size.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "reach",
+    "source_question_number": 31,
+    "source_question_text": "TLB [__1__] is entries times page size.(Please answer in lowercase English)",
+    "source_answer": "reach",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 32,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-032",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Virtual to physical address translation is handled by[__1__]. (Please answer using English abbreviations in uppercase.)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "MMU",
+    "source_question_number": 32,
+    "source_question_text": "Virtual to physical address translation is handled by[__1__]. (Please answer using English abbreviations in uppercase.)",
+    "source_answer": "MMU",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 41,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-041",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "The [__1__] bit in page replacement reduces unnecessary disk writes.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "modify",
+    "source_question_number": 41,
+    "source_question_text": "The ____________ bit in page replacement reduces unnecessary disk writes.(Please answer in lowercase English)",
+    "source_answer": "modify",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "The ____________ bit in page replacement reduces unnecessary disk writes.(Please answer in lowercase English)"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-042",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "在需求分頁中，硬體會檢查 [__1__] 位元來判斷頁面是否在記憶體中。(請用小寫英文回答，單字間留 -)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "valid-invalid",
+    "source_question_number": 42,
+    "source_question_text": "在需求分頁中，硬體會檢查 [__1__] 位元來判斷頁面是否在記憶體中。(請用小寫英文回答，單字間留 -)",
+    "source_answer": "valid-invalid",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 43,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-043",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "In demand paging, hardware checks the [__1__] bit to determine if a page is in memory.(Please answer in lowercase English, leaving a - between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "valid-invalid",
+    "source_question_number": 43,
+    "source_question_text": "In demand paging, hardware checks the [__1__] bit to determine if a page is in memory.(Please answer in lowercase English, leaving a - between each word)",
+    "source_answer": "valid-invalid",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 44,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-044",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "頁面置換中的 [__1__] 位元可以減少不必要的磁碟寫入次數。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "modify",
+    "source_question_number": 44,
+    "source_question_text": "頁面置換中的 [__1__] 位元可以減少不必要的磁碟寫入次數。(請用小寫英文回答)",
+    "source_answer": "modify",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 55,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-055",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Performance of demand paging depends on [__1__] fault rate.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "page",
+    "source_question_number": 55,
+    "source_question_text": "Performance of demand paging depends on [__1__] fault rate.(Please answer in lowercase English)",
+    "source_answer": "page",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 56,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-056",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "請求分頁的性能主要取決於 [__1__] 錯誤率。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "page",
+    "source_question_number": 56,
+    "source_question_text": "請求分頁的性能主要取決於 [__1__] 錯誤率。(請用小寫英文回答)",
+    "source_answer": "page",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 59,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-059",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "When no free frames are available, [__1__] must be performed.(Please answer in lowercase English, leaving a space between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "page replacement",
+    "source_question_number": 59,
+    "source_question_text": "When no free frames are available, [__1__] must be performed.(Please answer in lowercase English, leaving a space between each word)",
+    "source_answer": "page replacement",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 60,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-060",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "當一個程序需要新框架但沒有空閒框架時，必須執行 [__1__]。(請用小寫英文回答字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "page replacement",
+    "source_question_number": 60,
+    "source_question_text": "當一個程序需要新框架但沒有空閒框架時，必須執行 [1]。(請用小寫英文回答字母間留一個空白)",
+    "source_answer": "page replacement",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "當一個程序需要新框架但沒有空閒框架時，必須執行 [1]。(請用小寫英文回答字母間留一個空白)"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-063",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "The phenomenon where page fault rate increases with more frames is called [__1__] anomaly.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "belady's",
+    "source_question_number": 63,
+    "source_question_text": "The phenomenon where page fault rate increases with more frames is called [__1__] anomaly.(Please answer in lowercase English)",
+    "source_answer": "belady's",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 64,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-064",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "指的是在增加框架數量時，分頁錯誤率反而上升的現象，稱為 [__1__] 異常。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "belady's",
+    "source_question_number": 64,
+    "source_question_text": "指的是在增加框架數量時，分頁錯誤率反而上升的現象，稱為 [__1__] 異常。(請用小寫英文回答)",
+    "source_answer": "belady's",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 69,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-069",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] algorithm is a benchmark for lowest page faults.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "optimal",
+    "source_question_number": 69,
+    "source_question_text": "[__1__] algorithm is a benchmark for lowest page faults.(Please answer in lowercase English)",
+    "source_answer": "optimal",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 70,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-070",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] 置換演算法通常作為比較的基準，因為它能產生最低的分頁錯誤率。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "optimal",
+    "source_question_number": 70,
+    "source_question_text": "[__1__] 置換演算法通常作為比較的基準，因為它能產生最低的分頁錯誤率。(請用小寫英文回答)",
+    "source_answer": "optimal",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 81,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-081",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] page replacement algorithm replaces the page that has not been used for the longest period of time. (Please answer using English abbreviations in uppercase.)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "LRU",
+    "source_question_number": 81,
+    "source_question_text": "[__1__] page replacement algorithm replaces the page that has not been used for the longest period of time. (Please answer using English abbreviations in uppercase.)",
+    "source_answer": "LRU",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 82,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-082",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] 演算法是 FIFO 的改良版，檢查參照位元來決定是否給予頁面第二次機會。(請用小寫英文回答 字母間留空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "second chance",
+    "source_question_number": 82,
+    "source_question_text": "[__1__] 演算法是 FIFO 的改良版，檢查參照位元來決定是否給予頁面第二次機會。(請用小寫英文回答 字母間留空白)",
+    "source_answer": "second chance",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 83,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-083",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] 頁面置換演算法會取代最近最少使用的頁面。(請用英文簡寫並用大寫回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "LRU",
+    "source_question_number": 83,
+    "source_question_text": "[__1__] 頁面置換演算法會取代最近最少使用的頁面。(請用英文簡寫並用大寫回答)",
+    "source_answer": "LRU",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 84,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-084",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] algorithm is a modified FIFO that checks the reference bit.(Please answer in lowercase English, leaving a space between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "second chance",
+    "source_question_number": 84,
+    "source_question_text": "[__1__] algorithm is a modified FIFO that checks the reference bit.(Please answer in lowercase English, leaving a space between each word)",
+    "source_answer": "second chance",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 93,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-093",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "In [__1__] allocation, frames are given based on priority.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "priority",
+    "source_question_number": 93,
+    "source_question_text": "In [__1__] allocation, frames are given based on priority.(Please answer in lowercase English)",
+    "source_answer": "priority",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 94,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-094",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "在 [__1__] 分配策略中，框架是根據程序的優先級而不是大小來分配的。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "priority",
+    "source_question_number": 94,
+    "source_question_text": "在 [__1__] 分配策略中，框架是根據程序的優先級而不是大小來分配的。(請用小寫英文回答)",
+    "source_answer": "priority",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 105,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-105",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "當系統花費在分頁上的時間多於執行的時間時，這種現象稱為 [__1__] 。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "thrashing",
+    "source_question_number": 105,
+    "source_question_text": "當系統花費在分頁上的時間多於執行的時間時，這種現象稱為 ____________ 。(請用小寫英文回答)",
+    "source_answer": "thrashing",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "當系統花費在分頁上的時間多於執行的時間時，這種現象稱為 ____________ 。(請用小寫英文回答)"
+    ]
+  },
+  {
+    "id": 106,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-106",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "A process tends to access a specific set of pages, called [__1__] .(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "locality",
+    "source_question_number": 106,
+    "source_question_text": "A process tends to access a specific set of pages, called ____________ .(Please answer in lowercase English)",
+    "source_answer": "locality",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "A process tends to access a specific set of pages, called ____________ .(Please answer in lowercase English)"
+    ]
+  },
+  {
+    "id": 107,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-107",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] 模型基於局部性假設，定義了一個程序在特定時間內需要的頁面集合。(請用英文小寫回答，單字間留 -)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "working-set",
+    "source_question_number": 107,
+    "source_question_text": "____________ 模型基於局部性假設，定義了一個程序在特定時間內需要的頁面集合。(請用英文小寫回答，單字間留 -)",
+    "source_answer": "working-set",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "____________ 模型基於局部性假設，定義了一個程序在特定時間內需要的頁面集合。(請用英文小寫回答，單字間留 -)"
+    ]
+  },
+  {
+    "id": 108,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-108",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "當一個程序在執行時，它傾向於訪問一組集中的頁面，這稱為 [__1__] 性。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "locality",
+    "source_question_number": 108,
+    "source_question_text": "當一個程序在執行時，它傾向於訪問一組集中的頁面，這稱為 [__1__] 性。(請用小寫英文回答)",
+    "source_answer": "locality",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 109,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-109",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "The [__1__] model is based on locality, defining needed pages.(Please answer in lowercase English, leaving a - between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "working-set",
+    "source_question_number": 109,
+    "source_question_text": "The [__1__] model is based on locality, defining needed pages.(Please answer in lowercase English, leaving a - between each word)",
+    "source_answer": "working-set",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 110,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-110",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "When a system spends more time paging than executing, it is called [__1__].(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "thrashing",
+    "source_question_number": 110,
+    "source_question_text": "When a system spends more time paging than executing, it is called [__1__].(請用小寫英文回答)",
+    "source_answer": "thrashing",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 115,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-115",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "使用 [__1__] 技術，父子進程在 fork() 後可以共享相同的物理頁面，直到其中一方修改內容。(請用小寫英文回答字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "copy on write",
+    "source_question_number": 115,
+    "source_question_text": "使用 [__1__] 技術，父子進程在 fork() 後可以共享相同的物理頁面，直到其中一方修改內容。(請用小寫英文回答字母間留一個空白)",
+    "source_answer": "copy on write",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 116,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-116",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Using [__1__], parent and child share pages until modification.(Please answer in lowercase English, leaving a space between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "copy on write",
+    "source_question_number": 116,
+    "source_question_text": "Using [1], parent and child share pages until modification.(Please answer in lowercase English, leaving a space between each word)",
+    "source_answer": "copy on write",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "Using [1], parent and child share pages until modification.(Please answer in lowercase English, leaving a space between each word)"
+    ]
+  },
+  {
+    "id": 121,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-121",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Memory-mapped file I/O is handled by [__1__].(Please answer in lowercase English, leaving a space between each word)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "demand paging",
+    "source_question_number": 121,
+    "source_question_text": "Memory-mapped file I/O is handled by [__1__].(Please answer in lowercase English, leaving a space between each word)",
+    "source_answer": "demand paging",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 122,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-122",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "記憶體映射文件的 I/O 是透過 [__1__] 來處理的，而不是 read() 系統調用。(請用小寫英文回答字母間留一個空白)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "demand paging",
+    "source_question_number": 122,
+    "source_question_text": "記憶體映射文件的 I/O 是透過 [__1__] 來處理的，而不是 read() 系統調用。(請用小寫英文回答字母間留一個空白)",
+    "source_answer": "demand paging",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 129,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-129",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] 分頁是指在進程啟動前先預載入可能需要的頁面。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "prepaging",
+    "source_question_number": 129,
+    "source_question_text": "[__1__] 分頁是指在進程啟動前先預載入可能需要的頁面。(請用小寫英文回答)",
+    "source_answer": "prepaging",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 130,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-130",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "[__1__] refers to preloading pages before process start.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "prepaging",
+    "source_question_number": 130,
+    "source_question_text": "[__1__] refers to preloading pages before process start.(Please answer in lowercase English)",
+    "source_answer": "prepaging",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 133,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-133",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "為了處理核心記憶體分配，核心常使用 [__1__] 分配器或 [__2__] 分配器。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）buddy\n（2）slab",
+    "source_question_number": 133,
+    "source_question_text": "為了處理核心記憶體分配，核心常使用 ____________ 分配器或 ____________ 分配器。(請用小寫英文回答)",
+    "source_answer": "buddy/slab",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "為了處理核心記憶體分配，核心常使用 ____________ 分配器或 ____________ 分配器。(請用小寫英文回答)"
+    ]
+  },
+  {
+    "id": 134,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-134",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "For kernel memory allocation, the kernel often uses the [__1__] allocator or [__2__] allocator.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "（1）buddy\n（2）slab",
+    "source_question_number": 134,
+    "source_question_text": "For kernel memory allocation, the kernel often uses the ____________ allocator or ____________ allocator.(Please answer in lowercase English)",
+    "source_answer": "buddy/slab",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "For kernel memory allocation, the kernel often uses the ____________ allocator or ____________ allocator.(Please answer in lowercase English)"
+    ]
+  },
+  {
+    "id": 139,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-139",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "在 Buddy 系統中，若一個 256KB 的區塊分裂，會產生兩個 [__1__] KB 的區塊。(請用數字)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "128",
+    "source_question_number": 139,
+    "source_question_text": "在 Buddy 系統中，若一個 256KB 的區塊分裂，會產生兩個 ____________ KB 的區塊。(請用數字)",
+    "source_answer": "128",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "在 Buddy 系統中，若一個 256KB 的區塊分裂，會產生兩個 ____________ KB 的區塊。(請用數字)"
+    ]
+  },
+  {
+    "id": 140,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-140",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "In Buddy system, if a 256KB block splits, it creates two [__1__] KB blocks.(Please answer in number)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "128",
+    "source_question_number": 140,
+    "source_question_text": "In Buddy system, if a 256KB block splits, it creates two [__1__] KB blocks.(Please answer in number)",
+    "source_answer": "128",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 147,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-147",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Slab 分配器利用 [__1__] 來存放相同類型的物件，如 process descriptors。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "cache",
+    "source_question_number": 147,
+    "source_question_text": "Slab 分配器利用 [__1__] 來存放相同類型的物件，如 process descriptors。(請用小寫英文回答)",
+    "source_answer": "cache",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 148,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-148",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "Slab allocator uses [__1__] to store same-type objects.(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "cache",
+    "source_question_number": 148,
+    "source_question_text": "Slab allocator uses [__1__] to store same-type objects.(Please answer in lowercase English)",
+    "source_answer": "cache",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  },
+  {
+    "id": 149,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-149",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "In Windows, low memory triggers working set [__1__] .(Please answer in lowercase English)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "trimming",
+    "source_question_number": 149,
+    "source_question_text": "In Windows, low memory triggers working set ____________ .(Please answer in lowercase English)",
+    "source_answer": "trimming",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": [
+      "In Windows, low memory triggers working set ____________ .(Please answer in lowercase English)"
+    ]
+  },
+  {
+    "id": 150,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "U10-20261202-150",
+    "sources": [
+      "OS_U9-U10_題庫.txt"
+    ],
+    "type": "fill_blank",
+    "question": "在 Windows 中，當空閒記憶體低於閾值時，會觸發工作集 [__1__]。(請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "trimming",
+    "source_question_number": 150,
+    "source_question_text": "在 Windows 中，當空閒記憶體低於閾值時，會觸發工作集 [__1__]。(請用小寫英文回答)",
+    "source_answer": "trimming",
+    "answer_basis": "user_supplied_bank_20261202",
+    "question_aliases": []
+  }
+]
