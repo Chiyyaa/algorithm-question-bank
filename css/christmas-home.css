@@ -1,6 +1,34 @@
-#subjectHome.christmas-active .decor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}#subjectHome.christmas-active .ribbon{position:absolute;width:145%;height:270px;left:-20%;top:-150px;border:17px solid transparent;border-radius:50%;transform:rotate(-13deg);border-bottom-color:#bfcbd2;box-shadow:0 4px 0 #fff,0 9px 0 #d0d9de;opacity:.6}#subjectHome.christmas-active .ribbon.bottom{top:auto;bottom:-195px;transform:rotate(12deg);border-top-color:#c1cdd4;border-bottom-color:transparent;box-shadow:0 -4px 0 white,0 -9px 0 #d0d9de}#subjectHome.christmas-active .ornament{position:absolute;right:10%;top:-5px;width:1px;height:115px;background:#a9b7bf}#subjectHome.christmas-active .ornament:after{content:"";position:absolute;left:-26px;bottom:-50px;width:52px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff,#d7e0e4 40%,#91a7b3);box-shadow:inset -6px -4px 8px #879ca34a,0 8px 15px #60798610}#subjectHome.christmas-active .snow-pendant{position:absolute;right:17%;top:0;width:1px;height:85px;background:#aebfc9}#subjectHome.christmas-active .snow-pendant:after{content:"❄";position:absolute;bottom:-47px;left:-23px;font-size:47px;color:#8ca8b9;text-shadow:1px 2px 0 white,0 4px 12px #6d8d9d22}#subjectHome.christmas-active .star{position:absolute;left:13%;top:24%;color:#8fa4ae;font-size:35px;font-weight:200}#subjectHome.christmas-active .star.two{left:auto;right:7%;top:62%;font-size:25px}#subjectHome.christmas-active .bell-chain{position:fixed;z-index:4;top:140px;left:12px;width:95px;height:235px;border:0;padding:0;background:transparent;transform-origin:50% 0;filter:drop-shadow(0 6px 7px #6e879722);color:#355a50}#subjectHome.christmas-active .bell-chain.right{left:auto;right:15px;top:auto;bottom:110px;transform:rotate(7deg)}#subjectHome.christmas-active .bell-chain svg{width:100%;height:100%;overflow:visible}#subjectHome.christmas-active .bell-chain .bell{transform-box:fill-box;transform-origin:50% 0}#subjectHome.christmas-active .bell-chain.ringing{animation:chain-swing 1.7s ease-out}#subjectHome.christmas-active .bell-chain.ringing .bell{animation:bell-swing 1.5s ease-out}#subjectHome.christmas-active .bell-chain.ringing .bell:nth-of-type(2){animation-delay:.08s}#subjectHome.christmas-active .bell-chain.ringing .bell:nth-of-type(3){animation-delay:.17s}@keyframes chain-swing{0%,100%{rotate:0deg}15%{rotate:9deg}35%{rotate:-7deg}55%{rotate:5deg}75%{rotate:-2deg}}@keyframes bell-swing{0%,100%{rotate:0deg}12%{rotate:23deg}30%{rotate:-19deg}48%{rotate:13deg}67%{rotate:-8deg}85%{rotate:3deg}}#subjectHome.christmas-active .snowman{position:fixed;bottom:17px;right:95px;width:145px;height:200px;border:0;padding:0;background:transparent;z-index:4;filter:drop-shadow(0 6px 8px #6e879733);transform-origin:50% 100%}#subjectHome.christmas-active .snowman svg{width:100%;height:100%;overflow:visible}#subjectHome.christmas-active .snowman .eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}#subjectHome.christmas-active .snowman .arm{transform-origin:112px 107px}#subjectHome.christmas-active .snowman:hover .arm,#subjectHome.christmas-active .snowman.waving .arm{animation:wave 1s ease-in-out 3}#subjectHome.christmas-active .snowman:hover,#subjectHome.christmas-active .snowman.waving{animation:bob 1.5s ease-in-out 2}#subjectHome.christmas-active .snowman .hello{opacity:0;transition:opacity .25s;position:absolute;left:-50px;top:10px;background:#fffffff5;border:1px solid #b7cbd4;border-radius:15px;padding:8px 12px;font-size:12px;white-space:nowrap;color:#355a50}#subjectHome.christmas-active .snowman:hover .hello,#subjectHome.christmas-active .snowman.waving .hello{opacity:1}@keyframes blink{0%,44%,48%,100%{scale:1 1}46%{scale:1 .1}}@keyframes wave{0%,100%{rotate:0deg}35%{rotate:-23deg}70%{rotate:12deg}}@keyframes bob{0%,100%{rotate:0deg}50%{rotate:3deg}}@media(max-width:1100px){#subjectHome.christmas-active .bell-chain{left:-16px;width:66px;opacity:.8}#subjectHome.christmas-active .bell-chain.right{right:-12px}#subjectHome.christmas-active .snowman{right:43px;width:106px;height:150px;bottom:12px}}@media(max-width:700px){#subjectHome.christmas-active .tools{flex-wrap:wrap;justify-content:flex-end;max-width:220px;gap:6px}#subjectHome.christmas-active .top{align-items:flex-start}#subjectHome.christmas-active .bell-chain{top:150px;left:-8px;width:45px;height:140px}#subjectHome.christmas-active .bell-chain.right{right:-6px;bottom:170px;width:47px;height:140px}#subjectHome.christmas-active .snowman{position:relative;display:block;right:auto;bottom:auto;margin:-80px auto 55px;width:110px;height:155px}#subjectHome.christmas-active .snowman .hello{left:-70px}#subjectHome.christmas-active .snow-pendant:after{font-size:33px;bottom:-34px;left:-16px}}@media(prefers-reduced-motion:reduce){#subjectHome.christmas-active .bell-chain,#subjectHome.christmas-active .bell-chain .bell,#subjectHome.christmas-active .snowman,#subjectHome.christmas-active .snowman .eye,#subjectHome.christmas-active .snowman .arm{animation:none!important}#subjectHome.christmas-active .card{transition:none}}
-
-
+#subjectHome.christmas-active .decor{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#subjectHome.christmas-active .ribbon{position:absolute;width:145%;height:270px;left:-20%;top:-150px;border:17px solid transparent;border-radius:50%;transform:rotate(-13deg);border-bottom-color:#bfcbd2;box-shadow:0 4px 0 #fff,0 9px 0 #d0d9de;opacity:.6}
+#subjectHome.christmas-active .ribbon.bottom{top:auto;bottom:-195px;transform:rotate(12deg);border-top-color:#c1cdd4;border-bottom-color:transparent;box-shadow:0 -4px 0 white,0 -9px 0 #d0d9de}
+#subjectHome.christmas-active .ornament{position:absolute;right:10%;top:-5px;width:1px;height:115px;background:#a9b7bf}
+#subjectHome.christmas-active .ornament:after{content:"";position:absolute;left:-26px;bottom:-50px;width:52px;height:56px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff,#d7e0e4 40%,#91a7b3);box-shadow:inset -6px -4px 8px #879ca34a,0 8px 15px #60798610}
+#subjectHome.christmas-active .snow-pendant{position:absolute;right:17%;top:0;width:1px;height:85px;background:#aebfc9}
+#subjectHome.christmas-active .snow-pendant:after{content:"❄";position:absolute;bottom:-47px;left:-23px;font-size:47px;color:#8ca8b9;text-shadow:1px 2px 0 white,0 4px 12px #6d8d9d22}
+#subjectHome.christmas-active .star{position:absolute;left:13%;top:24%;color:#8fa4ae;font-size:35px;font-weight:200}
+#subjectHome.christmas-active .star.two{left:auto;right:7%;top:62%;font-size:25px}
+#subjectHome.christmas-active .bell-chain{position:fixed;z-index:4;top:140px;left:12px;width:95px;height:235px;border:0;padding:0;background:transparent;transform-origin:50% 0;filter:drop-shadow(0 6px 7px #6e879722);color:#355a50}
+#subjectHome.christmas-active .bell-chain.right{left:auto;right:15px;top:auto;bottom:110px;transform:rotate(7deg)}
+#subjectHome.christmas-active .bell-chain svg{width:100%;height:100%;overflow:visible}
+#subjectHome.christmas-active .bell-chain .bell{transform-box:fill-box;transform-origin:50% 0}
+#subjectHome.christmas-active .bell-chain.ringing{animation:chain-swing 1.7s ease-out}
+#subjectHome.christmas-active .bell-chain.ringing .bell{animation:bell-swing 1.5s ease-out}
+#subjectHome.christmas-active .bell-chain.ringing .bell:nth-of-type(2){animation-delay:.08s}
+#subjectHome.christmas-active .bell-chain.ringing .bell:nth-of-type(3){animation-delay:.17s}
+@keyframes chain-swing{0%,100%{rotate:0deg}15%{rotate:9deg}35%{rotate:-7deg}55%{rotate:5deg}75%{rotate:-2deg}}
+@keyframes bell-swing{0%,100%{rotate:0deg}12%{rotate:23deg}30%{rotate:-19deg}48%{rotate:13deg}67%{rotate:-8deg}85%{rotate:3deg}}
+@media(max-width:1100px){#subjectHome.christmas-active .bell-chain{left:-16px;width:66px;opacity:.8}
+#subjectHome.christmas-active .bell-chain.right{right:-12px}
+}
+@media(max-width:700px){#subjectHome.christmas-active .tools{flex-wrap:wrap;justify-content:flex-end;max-width:220px;gap:6px}
+#subjectHome.christmas-active .top{align-items:flex-start}
+#subjectHome.christmas-active .bell-chain{top:150px;left:-8px;width:45px;height:140px}
+#subjectHome.christmas-active .bell-chain.right{right:-6px;bottom:170px;width:47px;height:140px}
+#subjectHome.christmas-active .snow-pendant:after{font-size:33px;bottom:-34px;left:-16px}
+}
+@media(prefers-reduced-motion:reduce){#subjectHome.christmas-active .bell-chain,#subjectHome.christmas-active .bell-chain .bell{animation:none!important}
+#subjectHome.christmas-active .card{transition:none}
+}
 /* All seasonal styles are removed by dropping christmas-active at the end date. */
 #subjectHome #christmasLayer[hidden],#subjectHome .christmas-controls[hidden]{display:none!important}
 #subjectHome #christmasLayer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:clip}
@@ -11,7 +39,7 @@
 #subjectHome.christmas-active .home-content{z-index:4}
 #subjectHome.christmas-active :is(.home-art,.home-sparkles){display:none}
 body.muji-theme #subjectHome.christmas-active:not([data-theme="night"]){--bg:#f3f7f9;--card:#fbfdfe;--text:#233e3c;--muted:#677d83;--primary:#355f51;--border:#bfced5;--link:#31574c;background:radial-gradient(ellipse at 50% 38%,#fff 10%,#f4f7f8 55%,#dbe5e9 100%)}
-body.muji-theme #subjectHome.christmas-active .home-content{width:min(1000px,calc(100% - 100px));padding-top:140px;padding-bottom:190px}
+body.muji-theme #subjectHome.christmas-active .home-content{width:min(1000px,calc(100% - 100px));padding-top:140px;padding-bottom:120px}
 body.muji-theme #subjectHome.christmas-active .home-eyebrow{font-size:12px;letter-spacing:.3em;color:#954b59}
 body.muji-theme #subjectHome.christmas-active .home-eyebrow::after{content:'CHRISTMAS EDITION';display:block;margin-top:6px}
 body.muji-theme #subjectHome.christmas-active .subject-card{align-items:flex-start;text-align:left;border-radius:15px;min-height:285px;background:var(--card);color:var(--primary);padding:32px 30px;box-shadow:0 15px 42px #5067790a}
@@ -21,11 +49,13 @@ body.muji-theme #subjectHome.christmas-active:not([data-theme="night"]) #osSubje
 body.muji-theme #subjectHome.christmas-active .subject-card:hover{border-color:#77988e;box-shadow:0 20px 45px #385b4b15}
 #subjectHome.christmas-active .christmas-controls{display:flex;gap:12px;justify-content:center;margin-top:25px}
 body.muji-theme #subjectHome.christmas-active .christmas-controls button{font:inherit;font-size:14px;min-height:44px;border-radius:24px;border:1px solid var(--border);color:var(--text);background:var(--card);padding:8px 16px}
-#subjectHome.christmas-active .snowman.easter-egg .hello{opacity:1}
-#subjectHome.christmas-active .snowman .hello{white-space:normal;width:185px;left:-115px;top:0;line-height:1.6;font-size:14px}
-#subjectHome.christmas-active .snowman{right:90px;bottom:20px}
-@media(max-width:1100px){#subjectHome.christmas-active .snowman{right:42px;width:105px;height:145px}}
-@media(max-width:700px){body.muji-theme #subjectHome.christmas-active .home-content{width:min(430px,calc(100% - 54px));padding-top:110px;padding-bottom:240px}body.muji-theme #subjectHome.christmas-active .subject-card{min-height:225px;padding:26px}#subjectHome.christmas-active .snowman{position:absolute;right:38px;bottom:22px;margin:0;width:105px;height:150px}#subjectHome.christmas-active .bell-chain{top:145px;left:-5px;width:42px;height:135px}#subjectHome.christmas-active .bell-chain.right{position:absolute;bottom:190px;top:auto}#subjectHome.christmas-active .ornament{top:45px;right:20%;height:55px;opacity:.5}#subjectHome.christmas-active .snow-pendant{top:45px;right:38%;height:35px}}
-
+@media(max-width:700px){body.muji-theme #subjectHome.christmas-active .home-content{width:min(430px,calc(100% - 54px));padding-top:110px;padding-bottom:110px}
+body.muji-theme #subjectHome.christmas-active .subject-card{min-height:225px;padding:26px}
+#subjectHome.christmas-active .bell-chain{top:145px;left:-5px;width:42px;height:135px}
+#subjectHome.christmas-active .bell-chain.right{position:absolute;bottom:190px;top:auto}
+#subjectHome.christmas-active .ornament{top:45px;right:20%;height:55px;opacity:.5}
+#subjectHome.christmas-active .snow-pendant{top:45px;right:38%;height:35px}
+}
 body.muji-theme #subjectHome.christmas-active .subject-status{background:transparent;color:var(--primary);border-bottom:1px solid var(--border);border-radius:0;width:auto;padding:4px 0;transform:none}
 body.muji-theme #subjectHome.christmas-active[data-theme="night"] .home-eyebrow{color:#d4a2ab}
+
