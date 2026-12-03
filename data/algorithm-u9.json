@@ -21,7 +21,9 @@
     "source_question_number": 1,
     "source_answer": "B",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-11",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 2,
@@ -45,7 +47,9 @@
     "source_question_number": 2,
     "source_answer": "B",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 3,
@@ -69,7 +73,9 @@
     "source_question_number": 3,
     "source_answer": "B",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-12",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 4,
@@ -93,7 +99,9 @@
     "source_question_number": 4,
     "source_answer": "C",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-10a5c455-d3b4-411e-8d5d-c96554917d48-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 5,
@@ -117,7 +125,9 @@
     "source_question_number": 8,
     "source_answer": "C",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-12",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 6,
@@ -141,7 +151,9 @@
     "source_question_number": 9,
     "source_answer": "C",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-13",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 7,
@@ -165,7 +177,9 @@
     "source_question_number": 10,
     "source_answer": "C",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-11",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 8,
@@ -189,7 +203,9 @@
     "source_question_number": 11,
     "source_answer": "B",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 9,
@@ -213,7 +229,9 @@
     "source_question_number": 16,
     "source_answer": "C",
     "topic": "負載因子與效能",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-17",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 10,
@@ -237,7 +255,9 @@
     "source_question_number": 17,
     "source_answer": "C",
     "topic": "負載因子與效能",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-20",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 11,
@@ -261,7 +281,9 @@
     "source_question_number": 22,
     "source_answer": "B",
     "topic": "碰撞處理與鏈結法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 12,
@@ -285,7 +307,9 @@
     "source_question_number": 23,
     "source_answer": "A",
     "topic": "碰撞處理與鏈結法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-10a5c455-d3b4-411e-8d5d-c96554917d48-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 13,
@@ -309,7 +333,9 @@
     "source_question_number": 26,
     "source_answer": "D",
     "topic": "開放定址法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-15",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 14,
@@ -333,7 +359,9 @@
     "source_question_number": 27,
     "source_answer": "D",
     "topic": "開放定址法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 15,
@@ -357,7 +385,9 @@
     "source_question_number": 28,
     "source_answer": "B",
     "topic": "開放定址法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-8",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 16,
@@ -381,7 +411,9 @@
     "source_question_number": 29,
     "source_answer": "A",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-10a5c455-d3b4-411e-8d5d-c96554917d48-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 17,
@@ -405,7 +437,9 @@
     "source_question_number": 36,
     "source_answer": "B",
     "topic": "二次探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 18,
@@ -429,7 +463,9 @@
     "source_question_number": 42,
     "source_answer": "D",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 19,
@@ -453,7 +489,9 @@
     "source_question_number": 51,
     "source_answer": "B",
     "topic": "全域雜湊與完全雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 20,
@@ -477,7 +515,9 @@
     "source_question_number": 5,
     "source_answer": "A、B、D",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-13",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 21,
@@ -501,7 +541,9 @@
     "source_question_number": 12,
     "source_answer": "A、C、D",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-15",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 22,
@@ -525,7 +567,9 @@
     "source_question_number": 13,
     "source_answer": "C、D",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-19",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 23,
@@ -549,7 +593,9 @@
     "source_question_number": 14,
     "source_answer": "A、B、D",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-10a5c455-d3b4-411e-8d5d-c96554917d48-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 24,
@@ -573,7 +619,9 @@
     "source_question_number": 18,
     "source_answer": "B、C、D",
     "topic": "負載因子與效能",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 25,
@@ -597,7 +645,9 @@
     "source_question_number": 19,
     "source_answer": "A、B、C、D",
     "topic": "負載因子與效能",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-10a5c455-d3b4-411e-8d5d-c96554917d48-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 26,
@@ -621,7 +671,9 @@
     "source_question_number": 24,
     "source_answer": "A、B、C",
     "topic": "碰撞處理與鏈結法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-16",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 27,
@@ -645,7 +697,9 @@
     "source_question_number": 25,
     "source_answer": "A、C、D",
     "topic": "碰撞處理與鏈結法",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 28,
@@ -669,7 +723,9 @@
     "source_question_number": 30,
     "source_answer": "A、B、C",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-14",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 29,
@@ -693,7 +749,9 @@
     "source_question_number": 31,
     "source_answer": "B、D",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 30,
@@ -717,7 +775,9 @@
     "source_question_number": 32,
     "source_answer": "A、B、C",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-10",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 31,
@@ -741,7 +801,9 @@
     "source_question_number": 37,
     "source_answer": "A、C",
     "topic": "二次探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 32,
@@ -765,7 +827,9 @@
     "source_question_number": 43,
     "source_answer": "A、C、D",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-18",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 33,
@@ -789,7 +853,9 @@
     "source_question_number": 44,
     "source_answer": "B、C、D",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-9",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 34,
@@ -813,7 +879,9 @@
     "source_question_number": 45,
     "source_answer": "C、D",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 35,
@@ -837,7 +905,9 @@
     "source_question_number": 52,
     "source_answer": "A、B、D",
     "topic": "全域雜湊與完全雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-f9039e48-7bcf-4904-8f32-47b554b961dd-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   },
   {
     "id": 36,
@@ -856,7 +926,12 @@
     "source_question_number": 6,
     "source_answer": "key",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "key"
+    ]
   },
   {
     "id": 37,
@@ -875,7 +950,12 @@
     "source_question_number": 7,
     "source_answer": "universe",
     "topic": "雜湊基本觀念與應用",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-7",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "universe"
+    ]
   },
   {
     "id": 38,
@@ -894,7 +974,12 @@
     "source_question_number": 15,
     "source_answer": "mod",
     "topic": "雜湊函數與設計",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "mod"
+    ]
   },
   {
     "id": 39,
@@ -913,7 +998,12 @@
     "source_question_number": 20,
     "source_answer": "n",
     "topic": "負載因子與效能",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-16",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "n"
+    ]
   },
   {
     "id": 40,
@@ -932,7 +1022,12 @@
     "source_question_number": 21,
     "source_answer": "O(1)",
     "topic": "負載因子與效能",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-7",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "O(1)"
+    ]
   },
   {
     "id": 41,
@@ -951,7 +1046,13 @@
     "source_question_number": 33,
     "source_answer": "88/28",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-9",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "88",
+      "28"
+    ]
   },
   {
     "id": 42,
@@ -970,7 +1071,13 @@
     "source_question_number": 34,
     "source_answer": "14/15",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-10a5c455-d3b4-411e-8d5d-c96554917d48-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "14",
+      "15"
+    ]
   },
   {
     "id": 43,
@@ -989,7 +1096,13 @@
     "source_question_number": 35,
     "source_answer": "59/31",
     "topic": "線性探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-f9039e48-7bcf-4904-8f32-47b554b961dd-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "59",
+      "31"
+    ]
   },
   {
     "id": 44,
@@ -1008,7 +1121,13 @@
     "source_question_number": 38,
     "source_answer": "88/15",
     "topic": "二次探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-21",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "88",
+      "15"
+    ]
   },
   {
     "id": 45,
@@ -1027,7 +1146,13 @@
     "source_question_number": 39,
     "source_answer": "15/31",
     "topic": "二次探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "15",
+      "31"
+    ]
   },
   {
     "id": 46,
@@ -1046,7 +1171,12 @@
     "source_question_number": 40,
     "source_answer": "quadratic",
     "topic": "二次探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-14",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "quadratic"
+    ]
   },
   {
     "id": 47,
@@ -1065,7 +1195,13 @@
     "source_question_number": 41,
     "source_answer": "59/28",
     "topic": "二次探測",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-f9039e48-7bcf-4904-8f32-47b554b961dd-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "59",
+      "28"
+    ]
   },
   {
     "id": 48,
@@ -1084,7 +1220,13 @@
     "source_question_number": 46,
     "source_answer": "59/17",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "59",
+      "17"
+    ]
   },
   {
     "id": 49,
@@ -1103,7 +1245,13 @@
     "source_question_number": 47,
     "source_answer": "28/88",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-10",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "28",
+      "88"
+    ]
   },
   {
     "id": 50,
@@ -1122,7 +1270,13 @@
     "source_question_number": 48,
     "source_answer": "14/88",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-4a23f59b-43d2-4e9c-a5d2-21da60c16391-8",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "14",
+      "88"
+    ]
   },
   {
     "id": 51,
@@ -1141,7 +1295,13 @@
     "source_question_number": 49,
     "source_answer": "15/31",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-195e73dc-491e-4a91-8c57-eb1d042735ab-7",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "15",
+      "31"
+    ]
   },
   {
     "id": 52,
@@ -1160,7 +1320,13 @@
     "source_question_number": 50,
     "source_answer": "15/31",
     "topic": "雙重雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "15",
+      "31"
+    ]
   },
   {
     "id": 53,
@@ -1179,6 +1345,177 @@
     "source_question_number": 53,
     "source_answer": "O(1)",
     "topic": "全域雜湊與完全雜湊",
-    "answer_basis": "source_site_answer_not_independently_verified"
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-276edad2-8f62-43e9-b7cc-ff7216f423c6-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "O(1)"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "開放定址法中的探測次數與什麼有關？",
+    "options": [
+      "A. 雜湊策略",
+      "B. 鍵值分布",
+      "C. 搜尋結果 (成功/失敗)",
+      "D. 負載因子 α"
+    ],
+    "options_status": "complete",
+    "correct_answer": "雜湊策略\n鍵值分布\n搜尋結果 (成功/失敗)\n負載因子 α",
+    "source_answer": "A、B、C、D",
+    "topic": "負載因子與效能",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 55,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "完全雜湊（Perfect hashing）的特點是？",
+    "options": [
+      "A. 僅適用於小資料集",
+      "B. 僅支援插入",
+      "C. 最差情況搜尋時間為 O(1)",
+      "D. 需要大量記憶體"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最差情況搜尋時間為 O(1)",
+    "source_answer": "C",
+    "topic": "全域雜湊與完全雜湊",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 56,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-3",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "考慮將鍵值 10、31、22、15、17、88、14、28、59 插入長度 m = 11 的雜湊表A中，使用開放定址法（open addressing）與輔助雜湊函數 h'(k) = k。 \n\n線性探測（Linear Probing） 請問陣列A[0] - A[10] 的內容哪些正確\n| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|   |   |   |   |   |   |   |   |   |   |    |\n\nA[6] =   ____________ \nA[10] =   ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "17/10",
+    "source_answer": "17/10",
+    "topic": "線性探測",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "17",
+      "10"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-45ee17a0-3c27-48d5-b2cf-b9d9138f85e3-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "二次探測的缺點？",
+    "options": [
+      "A. 會發生二次群聚效應 (Secondary clustering)",
+      "B. 計算成本高",
+      "C. 容易溢位",
+      "D. 探測序列選擇受限"
+    ],
+    "options_status": "complete",
+    "correct_answer": "會發生二次群聚效應 (Secondary clustering)\n探測序列選擇受限",
+    "source_answer": "A、D",
+    "topic": "二次探測",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-45ee17a0-3c27-48d5-b2cf-b9d9138f85e3-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 58,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-45ee17a0-3c27-48d5-b2cf-b9d9138f85e3-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "考慮將鍵值 10、31、22、15、17、88、14、28、59 插入長度 m = 11 的雜湊表A中，使用開放定址法（open addressing）與輔助雜湊函數 h'(k) = k。 \n\n使用 c_1 = 1 與 c_2 = 5 的二次探測（quadratic probing） 請問陣列A[0] - A[10] 的內容哪些正確\n| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|   |   |   |   |   |   |   |   |   |   |    |\n\nA[4] =   ____________ \nA[7] =   ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "15/88",
+    "source_answer": "15/88",
+    "topic": "二次探測",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-45ee17a0-3c27-48d5-b2cf-b9d9138f85e3-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "15",
+      "88"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-fa2c9987-e7e9-4786-904c-39393dd47af5-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "開放定址法的探測策略包含？",
+    "options": [
+      "A. 二次探測 (Quadratic probing)",
+      "B. 雙重雜湊 (Double hashing)",
+      "C. 線性探測 (Linear probing)",
+      "D. 鏈結探測(Linked probing)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "二次探測 (Quadratic probing)\n雙重雜湊 (Double hashing)\n線性探測 (Linear probing)",
+    "source_answer": "A、B、C",
+    "topic": "開放定址法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-fa2c9987-e7e9-4786-904c-39393dd47af5-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 60,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-fa2c9987-e7e9-4786-904c-39393dd47af5-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "考慮將鍵值 10、22、31、4、15、28、17、88、59 插入長度 m = 11 的雜湊表A中，使用開放定址法（open addressing）與輔助雜湊函數 h'(k) = k。 \n\n使用 c1 = 1 與 c2 = 3 的二次探測（quadratic probing） 請問陣列A[0] - A[10] 的內容哪些正確\n| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|   |   |   |   |   |   |   |   |   |   |    |",
+    "options": [
+      "A. A[4]=10",
+      "B. A[6]=28",
+      "C. A[2]=88",
+      "D. A[8]=15"
+    ],
+    "options_status": "complete",
+    "correct_answer": "A[6]=28\nA[2]=88\nA[8]=15",
+    "source_answer": "B、C、D",
+    "topic": "二次探測",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-fa2c9987-e7e9-4786-904c-39393dd47af5-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
   }
 ]

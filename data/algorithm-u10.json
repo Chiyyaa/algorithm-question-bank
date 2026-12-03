@@ -1,0 +1,1430 @@
+[
+  {
+    "id": 1,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列何者是動態規劃的問題特性？",
+    "options": [
+      "A. 唯一解",
+      "B. 最佳子結構",
+      "C. 必須是線性",
+      "D. 不能遞迴"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最佳子結構",
+    "source_answer": "B",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 2,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-11",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 4分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 2, 3, 1, 3, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 1, 2, 2, 1]\n各站點處理時間  (共 1 2 3 4 5 6 站點) \n線路 1：[7, 9, 3, 4, 8, 4]分\n線路 2：[8, 5, 6, 4, 5, 7]分\n\n請問到 完成組裝的最少時間是多少分",
+    "options": [
+      "A. 52",
+      "B. 38",
+      "C. 35",
+      "D. 40"
+    ],
+    "options_status": "complete",
+    "correct_answer": "38",
+    "source_answer": "B",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-11",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 3,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-16",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 4分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 2, 3, 1, 3, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 1, 2, 2, 1]\n各站點處理時間  (共 1 2 3 4 5 6 站點) \n線路 1：[7, 9, 3, 4, 8, 4]分\n線路 2：[8, 5, 6, 4, 5, 7]分\n\n請問到 站點 6 的最少時間是多少",
+    "options": [
+      "A. 30",
+      "B. 38",
+      "C. 35",
+      "D. 37"
+    ],
+    "options_status": "complete",
+    "correct_answer": "35",
+    "source_answer": "C",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-16",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 4,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-3",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃的核心精神是將問題分解為？",
+    "options": [
+      "A. 隨機問題",
+      "B. 獨立問題",
+      "C. 無限問題",
+      "D. 重疊子問題"
+    ],
+    "options_status": "complete",
+    "correct_answer": "重疊子問題",
+    "source_answer": "D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 5,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-5",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃的計算方式通常可以分為？",
+    "options": [
+      "A. 只由上而下",
+      "B. 只由下而上",
+      "C. 隨機計算",
+      "D. 由下而上與由上而下"
+    ],
+    "options_status": "complete",
+    "correct_answer": "由下而上與由上而下",
+    "source_answer": "D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 6,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-6",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃中的 '表格填寫'（filling a table）屬於哪個步驟？",
+    "options": [
+      "A. 定義遞迴",
+      "B. 計算最佳解數值",
+      "C. 建構解",
+      "D. 刻畫結構"
+    ],
+    "options_status": "complete",
+    "correct_answer": "計算最佳解數值",
+    "source_answer": "B",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 7,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-8",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃的自底向上（bottom-up）策略是指？",
+    "options": [
+      "A. 遞迴解題",
+      "B. 隨機解題",
+      "C. 先解大問題",
+      "D. 先解出小問題再合併"
+    ],
+    "options_status": "complete",
+    "correct_answer": "先解出小問題再合併",
+    "source_answer": "D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-8",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 8,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-11",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "課本的裝配線排程問題中，每個裝配線有幾裝配線跟幾個工作站？",
+    "options": [
+      "A. n線2站",
+      "B. 2線n站",
+      "C. n線n站",
+      "D. 2線2站"
+    ],
+    "options_status": "complete",
+    "correct_answer": "2線n站",
+    "source_answer": "B",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-11",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 9,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-12",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃與貪婪演算法（Greedy Algorithm）的差異？",
+    "options": [
+      "A. 貪婪演算法考慮所有選項",
+      "B. 動態規劃考慮所有選項",
+      "C. 動態規劃不可遞迴",
+      "D. 兩者完全相同"
+    ],
+    "options_status": "complete",
+    "correct_answer": "動態規劃考慮所有選項",
+    "source_answer": "B",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-12",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 10,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-15",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃求解過程的最後一個步驟通常是？",
+    "options": [
+      "A. 初始化變數",
+      "B. 刪除子問題",
+      "C. 定義遞迴關係",
+      "D. 建構最佳解"
+    ],
+    "options_status": "complete",
+    "correct_answer": "建構最佳解",
+    "source_answer": "D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-15",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 11,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃與分治法（Divide and Conquer）的主要差異在於？",
+    "options": [
+      "A. 子問題是否重疊",
+      "B. 編碼難度",
+      "C. 執行速度",
+      "D. 空間需求"
+    ],
+    "options_status": "complete",
+    "correct_answer": "子問題是否重疊",
+    "source_answer": "A",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 12,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-4",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "若一個問題不具備最佳子結構，則？",
+    "options": [
+      "A. 可以用動態規劃",
+      "B. 必須使用雜湊",
+      "C. 需要改用圖論",
+      "D. 無法用動態規劃"
+    ],
+    "options_status": "complete",
+    "correct_answer": "無法用動態規劃",
+    "source_answer": "D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 13,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-8",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃（Dynamic Programming）通常應用於哪類問題？",
+    "options": [
+      "A. 圖形掃描",
+      "B. 排序問題",
+      "C. 最佳化問題",
+      "D. 線性搜尋"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最佳化問題",
+    "source_answer": "C",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-8",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 14,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 4分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 2, 3, 1, 3, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 1, 2, 2, 1]\n\n各站點處理時間  (共 1 2 3 4 5 6 站點) \n線路 1：[7, 9, 3, 4, 8, 4]分\n線路 2：[8, 5, 6, 4, 5, 7]分\n\n請問到 站點 2 的最少時間是多少",
+    "options": [
+      "A. 18",
+      "B. 16",
+      "C. 20",
+      "D. 12"
+    ],
+    "options_status": "complete",
+    "correct_answer": "16",
+    "source_answer": "B",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 15,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-3",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 3分  離開時間：x1 = 2,\n進入裝配線 2 需時間 e2 = 2分  離開時間：x2 = 4,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 4, 2, 3]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 5, 1]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[5, 8, 4, 7]分\n線路 2：[7, 3, 9, 4]分\n\n請問到 站點 4 的最少時間是多少",
+    "options": [
+      "A. 29",
+      "B. 30",
+      "C. 27",
+      "D. 25"
+    ],
+    "options_status": "complete",
+    "correct_answer": "25",
+    "source_answer": "D",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 16,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-7",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃演算法開發的第一步是？",
+    "options": [
+      "A. 刻畫最佳解結構",
+      "B. 輸出結果",
+      "C. 定義遞迴值",
+      "D. 計算數值"
+    ],
+    "options_status": "complete",
+    "correct_answer": "刻畫最佳解結構",
+    "source_answer": "A",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-7",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 17,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在動態規劃中，通常透過什麼方式儲存子問題的解以提升效能？",
+    "options": [
+      "A. 記憶化",
+      "B. 網路傳輸",
+      "C. 硬碟儲存",
+      "D. 立即丟棄"
+    ],
+    "options_status": "complete",
+    "correct_answer": "記憶化",
+    "source_answer": "A",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 18,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-112c8eca-c416-42c6-b7e0-e7ff5f246c01-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 3分  離開時間：x1 = 2,\n進入裝配線 2 需時間 e2 = 2分  離開時間：x2 = 4,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 4, 2, 3]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 5, 1]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[5, 8, 4, 7]分\n線路 2：[7, 3, 9, 4]分\n\n請問到 站點 2 的最少時間是多少",
+    "options": [
+      "A. 20",
+      "B. 15",
+      "C. 12",
+      "D. 21"
+    ],
+    "options_status": "complete",
+    "correct_answer": "12",
+    "source_answer": "C",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-112c8eca-c416-42c6-b7e0-e7ff5f246c01-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 19,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-d2c1f4b3-8d56-47e6-8797-6a55631c4c5e-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "裝配線排程問題中，移動到另一條線的時間稱為？",
+    "options": [
+      "A. 站點時間",
+      "B. 組裝時間",
+      "C. 固定開銷",
+      "D. 轉換成本"
+    ],
+    "options_status": "complete",
+    "correct_answer": "轉換成本",
+    "source_answer": "D",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-d2c1f4b3-8d56-47e6-8797-6a55631c4c5e-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 20,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-17ae29c9-8137-4dfa-a3df-b9f177bc0554-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 4分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 2, 3, 1, 3, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 1, 2, 2, 1]\n各站點處理時間  (共 1 2 3 4 5 6 站點) \n線路 1：[7, 9, 3, 4, 8, 4]分\n線路 2：[8, 5, 6, 4, 5, 7]分\n\n請問到 站點 4 的最少時間是多少",
+    "options": [
+      "A. 24分",
+      "B. 22分",
+      "C. 20分",
+      "D. 25分"
+    ],
+    "options_status": "complete",
+    "correct_answer": "24分",
+    "source_answer": "A",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-17ae29c9-8137-4dfa-a3df-b9f177bc0554-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 21,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-12",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "裝配線排程的輸出結果通常為？",
+    "options": [
+      "A. 最小總花費",
+      "B. 各階段的處理時間",
+      "C. 各站點的最佳路線",
+      "D. 最終產品品質"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最小總花費\n各站點的最佳路線",
+    "source_answer": "A、C",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-12",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 22,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-13",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 3x3 Matrix, \nB is a 3x2 Matrix, \nC is a 2x2 Matrix, \nD is a 2x3 Matrix, \nE is a 3x4 Matrix, \n\nm 矩陣\n\n|(1)|(2)|(3)|(4)|(5)|\n|(6)|(7)|(8)|(9)|\n|(10)|(11)|(12)|\n|(13)|(14)|\n|(15)|\n\n\ns 矩陣\n\n|(a)|(b)|(c)|(d)|\n|(e)|(f)|(g)|\n|(h)|(i)|\n|(j)|",
+    "options": [
+      "A. 最佳括號化順序((AB)C)(DE)",
+      "B. 最佳括號化順序(AB)((CD)E)",
+      "C. 計算 ABCDE 的最少乘法次數為 87",
+      "D. 計算 ABCDE 的最少乘法次數為 78"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最佳括號化順序((AB)C)(DE)\n最佳括號化順序(AB)((CD)E)\n計算 ABCDE 的最少乘法次數為 78",
+    "source_answer": "A、B、D",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-13",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 23,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-15",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列有關最佳子結構，正確的是？",
+    "options": [
+      "A. 問題的最優解包含子問題的最優解",
+      "B. 所有問題都具備此特性",
+      "C. 是動態規劃的基本前提",
+      "D. 可透過局部優化達到全局最優"
+    ],
+    "options_status": "complete",
+    "correct_answer": "問題的最優解包含子問題的最優解\n是動態規劃的基本前提\n可透過局部優化達到全局最優",
+    "source_answer": "A、C、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-15",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 24,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-17",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 3x3 Matrix, \nB is a 3x2 Matrix, \nC is a 2x2 Matrix, \nD is a 2x3 Matrix, \nE is a 3x4 Matrix, \n\nm 矩陣\n\n|(1)|(2)|(3)|(4)|(5)|\n|(6)|(7)|(8)|(9)|\n|(10)|(11)|(12)|\n|(13)|(14)|\n|(15)|\n\n\ns 矩陣\n\n|(a)|(b)|(c)|(d)|\n|(e)|(f)|(g)|\n|(h)|(i)|\n|(j)|",
+    "options": [
+      "A. BCD最少乘法次數36",
+      "B. ABC最少乘法次數30",
+      "C. BCDE最少乘法次數60",
+      "D. CDE最少乘法次數36"
+    ],
+    "options_status": "complete",
+    "correct_answer": "ABC最少乘法次數30\nBCDE最少乘法次數60\nCDE最少乘法次數36",
+    "source_answer": "B、C、D",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-17",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 25,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-21",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列哪些問題適用動態規劃求解？",
+    "options": [
+      "A. 0/1 背包問題",
+      "B. 快速排序",
+      "C. 矩陣鏈乘法",
+      "D. 最長共同子序列"
+    ],
+    "options_status": "complete",
+    "correct_answer": "0/1 背包問題\n矩陣鏈乘法\n最長共同子序列",
+    "source_answer": "A、C、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-21",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 26,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-7",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "裝配線排程問題的關鍵輸入包含？",
+    "options": [
+      "A. 每站組裝時間",
+      "B. 線間轉換時間",
+      "C. 首站進入時間",
+      "D. 末站離開時間"
+    ],
+    "options_status": "complete",
+    "correct_answer": "每站組裝時間\n線間轉換時間\n首站進入時間\n末站離開時間",
+    "source_answer": "A、B、C、D",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-7",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 27,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-9",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "最長共同子序列（LCS）結果的回溯路徑（PRINT_LCS）虛擬碼 \n\nPRINT_LCS(b, X, i, j)\n1  if i = 0 or j = 0\n2       then return\n3  if b[i, j] = \"↖\"\n4       then PRINT_LCS(b, X, i-1, j-1)\n5            _____C_____\n6  else if b[i, j] = \"↑\"\n7       then _____B_____\n8  else PRINT_LCS(b, X, i, j-1)\n\n 選出正確的",
+    "options": [
+      "A. C 處 PRINT_LCS(b, X, i-1, j)",
+      "B. C 處 print xi",
+      "C. B 處 PRINT_LCS(b, X, i+1, j-1)",
+      "D. B 處 PRINT_LCS(b, X, i-1, j)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "C 處 print xi\nB 處 PRINT_LCS(b, X, i-1, j)",
+    "source_answer": "B、D",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-9",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 28,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-10",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 3x3 Matrix, \nB is a 3x2 Matrix, \nC is a 2x2 Matrix, \nD is a 2x3 Matrix, \nE is a 3x4 Matrix, \n\nm 矩陣\n\n|(1)|(2)|(3)|(4)|(5)|\n|(6)|(7)|(8)|(9)|\n|(10)|(11)|(12)|\n|(13)|(14)|\n|(15)|\n\n\ns 矩陣\n\n|(a)|(b)|(c)|(d)|\n|(e)|(f)|(g)|\n|(h)|(i)|\n|(j)|",
+    "options": [
+      "A. 切割成((BC)(DE))：最少乘法次數66",
+      "B. 切割成 (A(BCD))最少乘法次數57",
+      "C. 切割成 ((AB)(CD))最少乘法次數48",
+      "D. 切割成(B(CDE))最少乘法次數60"
+    ],
+    "options_status": "complete",
+    "correct_answer": "切割成 (A(BCD))最少乘法次數57\n切割成 ((AB)(CD))最少乘法次數48\n切割成(B(CDE))最少乘法次數60",
+    "source_answer": "B、C、D",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-10",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 29,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-14",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃中的 '記憶化'（Memoization）優點？",
+    "options": [
+      "A. 完全取消遞迴",
+      "B. 避免重複計算",
+      "C. 提高程式執行效率",
+      "D. 簡化遞迴邏輯"
+    ],
+    "options_status": "complete",
+    "correct_answer": "避免重複計算\n提高程式執行效率\n簡化遞迴邏輯",
+    "source_answer": "B、C、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-14",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 30,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-16",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃演算法設計時，表格的順序應？",
+    "options": [
+      "A. 滿足遞迴依賴關係",
+      "B. 可由使用者任意決定",
+      "C. 無強制規定",
+      "D. 由小規模問題到大規模問題"
+    ],
+    "options_status": "complete",
+    "correct_answer": "滿足遞迴依賴關係\n由小規模問題到大規模問題",
+    "source_answer": "A、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-16",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 31,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-5",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃中，'由下而上' 計算的優點？",
+    "options": [
+      "A. 避免遞迴函數呼叫的 Overhead",
+      "B. 適用於所有問題",
+      "C. 執行順序較明確",
+      "D. 容易實現為迭代形式"
+    ],
+    "options_status": "complete",
+    "correct_answer": "避免遞迴函數呼叫的 Overhead\n執行順序較明確\n容易實現為迭代形式",
+    "source_answer": "A、C、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 32,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-6",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃解決問題的條件是？",
+    "options": [
+      "A. 具有最佳子結構",
+      "B. 子問題獨立",
+      "C. 子問題重疊",
+      "D. 問題可無限遞迴"
+    ],
+    "options_status": "complete",
+    "correct_answer": "具有最佳子結構\n子問題重疊",
+    "source_answer": "A、C",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 33,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-7",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 3x3 Matrix, \nB is a 3x2 Matrix, \nC is a 2x2 Matrix, \nD is a 2x3 Matrix, \nE is a 3x4 Matrix, \n\nm 矩陣\n\n|(1)|(2)|(3)|(4)|(5)|\n|(6)|(7)|(8)|(9)|\n|(10)|(11)|(12)|\n|(13)|(14)|\n|(15)|\n\n\ns 矩陣\n\n|(a)|(b)|(c)|(d)|\n|(e)|(f)|(g)|\n|(h)|(i)|\n|(j)|",
+    "options": [
+      "A. 切割成 ((ABCD)E)最少乘法次數為96",
+      "B. 切割成 ((ABC)(DE))最少乘法次數為89",
+      "C. 切割成 ((ABCD)E)最少乘法次數為84",
+      "D. 切割成 ((AB)(CDE))最少乘法次數為87"
+    ],
+    "options_status": "complete",
+    "correct_answer": "切割成 ((ABCD)E)最少乘法次數為96\n切割成 ((ABCD)E)最少乘法次數為84",
+    "source_answer": "A、C",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-7",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 34,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "MATRIX_CHAIN_ORDER(p)\n1  n <- length[p] - 1\n2  for i <- 1 to n\n3       do m[i, i] <- 0\n4  for ____1____\n5       do for ____2____\n6            do j <- i + l - 1\n7               m[i, j] <- ∞\n8               for ____3____\n9                    do q <- m[i, k] + m[k + 1, j] + p_{i-1} * p_k * p_j\n10                       if q < m[i, j]\n11                            then m[i, j] <- q\n12                                 s[i, j] <- k\n13 return m and s\n\n 選出正確的",
+    "options": [
+      "A. 2 處 i <- 1 to n - l + 1",
+      "B. 時間複雜度 O(n^3)",
+      "C. 3 處 k <- i to j - 1",
+      "D. 1 處 l <- 2 to n"
+    ],
+    "options_status": "complete",
+    "correct_answer": "2 處 i <- 1 to n - l + 1\n時間複雜度 O(n^3)\n3 處 k <- i to j - 1\n1 處 l <- 2 to n",
+    "source_answer": "A、B、C、D",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 35,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-3",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS）虛擬碼 \n\nLCS_LENGTH(X, Y)\n1  m <- length[X]\n2  n <- length[Y]\n3  for i <- 1 to m\n4       do c[i, 0] <- 0\n5  for j <- 1 to n\n6       do c[0, j] <- 0\n7  for i <- 1 to m\n8       do for j <- 1 to n\n9            do if x_i = y_j\n10                 then c[i, j] <- __AAA__\n11                      b[i, j] <- \"↖\"\n12                 else if c[i-1, j] >= __BBB__\n13                      then c[i, j] <- c[i-1, j]\n14                           b[i, j] <- \"↑\"\n15                      else c[i, j] <- __CCC__\n16                           b[i, j] <- \"←\"\n17 return __DDD__\n\n 選出正確的",
+    "options": [
+      "A. AAA 是 c[i, j-1]",
+      "B. DDD 是 c[i-1, j-1] + 1",
+      "C. BBB 是 c[i-1, j]",
+      "D. CCC 是 c[i, j-1]"
+    ],
+    "options_status": "complete",
+    "correct_answer": "BBB 是 c[i-1, j]\nCCC 是 c[i, j-1]",
+    "source_answer": "C、D",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 36,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-5",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS）虛擬碼 \n\nLCS_LENGTH(X, Y)\n1  m <- length[X]\n2  n <- length[Y]\n3  for i <- 1 to m\n4       do c[i, 0] <- 0\n5  for j <- 1 to n\n6       do c[0, j] <- 0\n7  for i <- 1 to m\n8       do for j <- 1 to n\n9            do if x_i = y_j\n10                 then c[i, j] <- __AAA__\n11                      b[i, j] <- \"↖\"\n12                 else if c[i-1, j] >= __BBB__\n13                      then c[i, j] <- c[i-1, j]\n14                           b[i, j] <- \"↑\"\n15                      else c[i, j] <- __CCC__\n16                           b[i, j] <- \"←\"\n17 return __DDD__\n\n 選出正確的",
+    "options": [
+      "A. AAA 是 c[i-1, j-1] + 1",
+      "B. CCC 是 c[i, j-1]",
+      "C. DDD 是 b",
+      "D. BBB 是 c[i, j-1]"
+    ],
+    "options_status": "complete",
+    "correct_answer": "AAA 是 c[i-1, j-1] + 1\nCCC 是 c[i, j-1]\nBBB 是 c[i, j-1]",
+    "source_answer": "A、B、D",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 37,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "動態規劃中，儲存表格的方式有？",
+    "options": [
+      "A. 鏈結串列",
+      "B. 雜湊表",
+      "C. 樹",
+      "D. 陣列"
+    ],
+    "options_status": "complete",
+    "correct_answer": "雜湊表\n陣列",
+    "source_answer": "B、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 38,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-3",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "選出那些包括在動態規劃演算法開發的四個步驟裡的項目",
+    "options": [
+      "A. 建構最佳解",
+      "B. 刻畫最佳解結構",
+      "C. 遞迴定義最佳解值",
+      "D. 由下而上計算數值"
+    ],
+    "options_status": "complete",
+    "correct_answer": "建構最佳解\n刻畫最佳解結構\n遞迴定義最佳解值\n由下而上計算數值",
+    "source_answer": "A、B、C、D",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 39,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-112c8eca-c416-42c6-b7e0-e7ff5f246c01-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "MATRIX_CHAIN_ORDER(p)\n1  n <- length[p] - 1\n2  for i <- 1 to n\n3       do m[i, i] <- 0\n4  for ____1____\n5       do for ____2____\n6            do j <- i + l - 1\n7               m[i, j] <- ∞\n8               for ____3____\n9                    do q <- m[i, k] + m[k + 1, j] + p_{i-1} * p_k * p_j\n10                       if q < m[i, j]\n11                            then m[i, j] <- q\n12                                 s[i, j] <- k\n13 return m and s\n\n 選出正確的",
+    "options": [
+      "A. 3 處 k <- i to j + 1",
+      "B. 時間複雜度 O(n^3)",
+      "C. 1 處 l <- 2 to n",
+      "D. 2 處 i <- 1 to n - l - 1"
+    ],
+    "options_status": "complete",
+    "correct_answer": "時間複雜度 O(n^3)\n1 處 l <- 2 to n",
+    "source_answer": "B、C",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-112c8eca-c416-42c6-b7e0-e7ff5f246c01-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 40,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-d2c1f4b3-8d56-47e6-8797-6a55631c4c5e-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "最長共同子序列（LCS）結果的回溯路徑（PRINT_LCS）虛擬碼 \n\nPRINT_LCS(b, X, i, j)\n1  if i = 0 or j = 0\n2       then return\n3  if b[i, j] = \"↖\"\n4       then PRINT_LCS(b, X, i-1, j-1)\n5            _____C_____\n6  else if b[i, j] = \"↑\"\n7       then _____B_____\n8  else PRINT_LCS(b, X, i, j-1)\n\n 選出正確的",
+    "options": [
+      "A. B 處 PRINT_LCS(b, X, i-1, j)",
+      "B. 時間複雜度 O(m+n)",
+      "C. 時間複雜度 O(mn)",
+      "D. C 處 PRINT_LCS(b, X, i+1, j)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "B 處 PRINT_LCS(b, X, i-1, j)\n時間複雜度 O(m+n)\nC 處 PRINT_LCS(b, X, i+1, j)",
+    "source_answer": "A、B、D",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-d2c1f4b3-8d56-47e6-8797-6a55631c4c5e-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z"
+  },
+  {
+    "id": 41,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-10",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS） \n\n已知S1 = ABCBDAB S2 = BDCABA,請用可課本教的動態規劃演算法技巧找出S1、S2的最長共同子字串\n\n\n  j   0   1   2   3   4   5   6\ni         B   D   C   A   B   A\n0   |   |   |   |   |   |   |   | \n1A  |   |   |   |   |   |   |   | \n2B  |   |   |   |   |   |   |   | \n3C  |   |   |   |   |   |   |   | \n4B  |   |   |   |   |   |   |   | \n5D  |   |   |   |   |   |   |   | \n6A  |   |   |   |   |   |   |   | \n7B  |   |   |   |   |   |   |   | \n\n請完成 LCS 計算並回答\n\n根據課本的 回溯矩陣 最後輸出的 字串是 ____________    格式 : ABCD",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "BCBA",
+    "source_answer": "BCBA",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-10",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "BCBA"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-14",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 3x2 Matrix, \nB is a 2x2 Matrix, \nC is a 2x3 Matrix, \nD is a 3x4 Matrix, \n\nm 矩陣\n|(1)|(2)|(3)|\n|(6)|(7)|\n|(10)|\n\ns 矩陣\n|(a)|(b)|(c)|\n|(e)|(f)|\n|(h)|\n\n請回答 \n(1)  ____________   \n(2)  ____________   \n(10)  ____________   \n(請用數字回答)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "60/36/12",
+    "source_answer": "60/36/12",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-14",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "60",
+      "36",
+      "12"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-18",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 3分  離開時間：x1 = 2,\n進入裝配線 2 需時間 e2 = 2分  離開時間：x2 = 4,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 4, 2, 3]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 5, 1]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[5, 8, 4, 7]分\n線路 2：[7, 3, 9, 4]分\n\n請問到 最終出廠總時間最少是多少 ____________  (請用數字回答)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "29",
+    "source_answer": "29",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-18",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "29"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-19",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS） \n\n已知S1 = ABCBDAB S2 = BDCABA,請用可課本教的動態規劃演算法技巧找出S1、S2的最長共同子字串\n\n\n  j   0   1   2   3   4   5   6\ni         B   D   C   A   B   A\n0   |   |   |   |   |   |   |   | \n1A  |   |   |   |   |   |   |   | \n2B  |   |   |   |   |   |   |   | \n3C  |   |   |   |   |   |   |   | \n4B  |   |   |   |   |   |   |   | \n5D  |   |   |   |   |   |   |   | \n6A  |   |   |   |   |   |   |   | \n7B  |   |   |   |   |   |   |   | \n\n請完成 LCS 計算並回答\n\n[3,4]    ____________  (請用數字)  箭頭   ____________       左上 請填 LU  上 請填 U 左請填 L\n[4,6]    ____________  (請用數字)  箭頭   ____________  \n[7,6]    ____________  (請用數字)  箭頭   ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "2/L/3/L/4/U",
+    "source_answer": "2/L/3/L/4/U",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-19",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "2",
+      "L",
+      "3",
+      "L",
+      "4",
+      "U"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 4,\n進入裝配線 2 需時間 e2 = 3分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 2, 4, 3]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 3, 1, 5]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[6, 3, 8, 2]分\n線路 2：[4, 7, 2, 6]分\n\n請問到 最終出廠總時間最少是多少 ____________  (請用數字回答)\n最佳路徑為 ____________  (格式 1,S11,S22,S13,S24)    \n第一個1表示先進線路1若是進線路2請寫2, sxy 表示 X線的y站點 S11 表示1線的1站點",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "22/1,S11,S12,S13,S14",
+    "source_answer": "22/1,S11,S12,S13,S14",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "22",
+      "1,S11,S12,S13,S14"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-20",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS） \n\n已知S1 = ABCBDAB S2 = BDCABA,請用可課本教的動態規劃演算法技巧找出S1、S2的最長共同子字串\n\n\n  j   0   1   2   3   4   5   6\ni         B   D   C   A   B   A\n0   |   |   |   |   |   |   |   | \n1A  |   |   |   |   |   |   |   | \n2B  |   |   |   |   |   |   |   | \n3C  |   |   |   |   |   |   |   | \n4B  |   |   |   |   |   |   |   | \n5D  |   |   |   |   |   |   |   | \n6A  |   |   |   |   |   |   |   | \n7B  |   |   |   |   |   |   |   | \n\n請完成 LCS 計算並回答\n\n請完成 LCS 計算並回答\n\n[3,3]    ____________  (請用數字)  箭頭   ____________       左上 請填 LU  上 請填 U 左請填 L\n[4,4]    ____________  (請用數字)  箭頭   ____________  \n[6,6]    ____________  (請用數字)  箭頭   ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "2/LU/2/U/4/LU",
+    "source_answer": "2/LU/2/U/4/LU",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-20",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "2",
+      "LU",
+      "2",
+      "U",
+      "4",
+      "LU"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-4",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 2x4 Matrix, \nB is a 4x3 Matrix, \nC is a 3x2 Matrix, \nD is a 2x5 Matrix, \n\nm 矩陣\n|(1)|(2)|(3)|\n|(4)|(5)|\n|(6)|\n\ns 矩陣\n|(a)|(b)|(c)|\n|(d)|(e)|\n|(f)|\n\n請回答 \n(ABC)結合方式  ____________   格式 EX (A(BC))\n(ABCD)結合方式  ____________   格式 EX (A(B(CD))",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "((AB)C)/(((AB)C)D)",
+    "source_answer": "((AB)C)/(((AB)C)D)",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-5a05cd8b-4425-4743-a483-f74d60393be1-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "((AB)C)",
+      "(((AB)C)D)"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "以下水果編號、單價與重量 \n\nNO\tNAME\tWEIGHT\tVALUE\n0\t李子\t4KG\tNT4500\n1\t蘋果\t5KG\tNT5700\n2\t橘子\t2KG\tNT2250\n3\t草莓\t1KG\tNT1100\n4\t甜瓜\t6KG\tNT6700\n\n有一個小偷的背包負重最多可達8公斤，小偷希望在背包中裝入負重範圍內最高總價之物品。注意，水果不能切割。  ____________  (請用數字回答)\n最後取的水果是那些 ____________   填編號 由小到大 格式  : 012",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "9050/123",
+    "source_answer": "9050/123",
+    "topic": "0/1 背包問題",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "9050",
+      "123"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-13",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "動態規劃求解步驟的第一步是刻畫最佳解 ____________ (請用小寫英文回答)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "structure",
+    "source_answer": "structure",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-13",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "structure"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-3",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 3分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 3, 1, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 5, 2]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[4, 2, 6, 3]分\n線路 2：[2, 7, 1, 5]分\n\n請問到 用正常的算法找到最終最少出廠路線 若是選這個算法算完的另一個 時機是多少  ____________  (請用數字回答)\n(例如 算完後最少時間是由1線 離開 那此時你算完的線2 離開是多少時間)\n算到站點4的最小值為 ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "18/15",
+    "source_answer": "18/15",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-3",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "18",
+      "15"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-9",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 3x2 Matrix, \nB is a 2x2 Matrix, \nC is a 2x3 Matrix, \nD is a 3x4 Matrix, \n\nm 矩陣\n|(1)|(2)|(3)|\n|(6)|(7)|\n|(10)|\n\ns 矩陣\n|(a)|(b)|(c)|\n|(e)|(f)|\n|(h)|\n\n請回答 \n(6)  ____________   (請用數字回答)\n(7)  ____________   (請用數字回答)\n已知最少次數的相乘 之矩陣 結合 (AB) 一定要先做  ____________    寫出相乘的結合式子\nEX ((A((BC)D)))",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "30/12/((AB)(CD))",
+    "source_answer": "30/12/((AB)(CD))",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-9",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "30",
+      "12",
+      "((AB)(CD))"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 3分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 3, 1, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 5, 2]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[4, 2, 6, 3]分\n線路 2：[2, 7, 1, 5]分\n\n請問到 算到站點2時間最少是多少 ____________  (請用數字回答)\n請問到 算到站點3時間最少是多少 ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "8/10",
+    "source_answer": "8/10",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "8",
+      "10"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-4",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "動態規劃的核心是將問題分解為 ____________ 子問題 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "overlapping",
+    "source_answer": "overlapping",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "overlapping"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-5",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "矩陣相乘 的動態規劃計算 選出正確的項目 \n\nA is a 2x4 Matrix, \nB is a 4x3 Matrix, \nC is a 3x2 Matrix, \nD is a 2x5 Matrix, \n\nm 矩陣\n|(1)|(2)|(3)|\n|(4)|(5)|\n|(6)|\n\ns 矩陣\n|(a)|(b)|(c)|\n|(d)|(e)|\n|(f)|\n\n請回答 \n(1)  ____________   \n(2)  ____________   \n(3)  ____________   \n(請用數字回答)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "56/64/30",
+    "source_answer": "56/64/30",
+    "topic": "矩陣鏈乘法",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-5",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "56",
+      "64",
+      "30"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS） \n\n已知S1 = ABAZDC S2 = BACZDBA,請用可課本教的動態規劃演算法技巧找出S1、S2的最長共同子字串\n\n\n  j   0   1   2   3   4   5   6   7\ni         B   A   C   Z   D   B   A\n0   |   |   |   |   |   |   |   |   | \n1A  |   |   |   |   |   |   |   |   | \n2B  |   |   |   |   |   |   |   |   | \n3A  |   |   |   |   |   |   |   |   | \n4Z  |   |   |   |   |   |   |   |   | \n5D  |   |   |   |   |   |   |   |   | \n6C  |   |   |   |   |   |   |   |   | \n\n請完成 LCS 計算並回答\n\n根據課本的 回溯矩陣 最後輸出的 字串是 ____________    格式 : ABCD",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "ABZD",
+    "source_answer": "ABZD",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "ABZD"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-4",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "動態規劃通常應用於 ____________ 問題 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "optimization",
+    "source_answer": "optimization",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-4",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "optimization"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-6",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "完成 最長共同子序列（Longest Common Subsequence, LCS）虛擬碼 \n\nLCS_LENGTH(X, Y)\n1  m <- length[X]\n2  n <- length[Y]\n3  for i <- 1 to m\n4       do c[i, 0] <- 0\n5  for j <- 1 to n\n6       do c[0, j] <- 0\n7  for i <- 1 to m\n8       do for j <- 1 to n\n9            do if x_i = y_j\n10                 then c[i, j] <-  ____________ \n11                      b[i, j] <- \"↖\"\n12                 else if c[i-1, j] >= c[i, j-1]\n13                      then c[i, j] <- c[i-1, j]\n14                           b[i, j] <- \"↑\"\n15                      else c[i, j] <-  ____________ \n16                           b[i, j] <- \"←\"\n17 return c and b\n\n 答案中都不留空白",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "c[i-1,j-1]+1/c[i,j-1]",
+    "source_answer": "c[i-1,j-1]+1/c[i,j-1]",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-6",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "c[i-1,j-1]+1",
+      "c[i,j-1]"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-1ca3ea75-24e6-406c-baab-2a7223fe1656-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "最長共同子序列（Longest Common Subsequence, LCS） \n\n已知S1 = ABAZDC S2 = BACZDBA,請用可課本教的動態規劃演算法技巧找出S1、S2的最長共同子字串\n\n\n  j   0   1   2   3   4   5   6   7\ni         B   A   C   Z   D   B   A\n0   |   |   |   |   |   |   |   |   | \n1A  |   |   |   |   |   |   |   |   | \n2B  |   |   |   |   |   |   |   |   | \n3A  |   |   |   |   |   |   |   |   | \n4Z  |   |   |   |   |   |   |   |   | \n5D  |   |   |   |   |   |   |   |   | \n6C  |   |   |   |   |   |   |   |   | \n\n請完成 LCS 計算並回答\n\n[3,4]    ____________  (請用數字)  箭頭   ____________       左上 請填 LU  上 請填 U 左請填 L\n[4,6]    ____________  (請用數字)  箭頭   ____________  \n[6,3]    ____________  (請用數字)  箭頭   ____________",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "2/L/3/L/3/LU",
+    "source_answer": "2/L/3/L/3/LU",
+    "topic": "最長共同子序列",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-1ca3ea75-24e6-406c-baab-2a7223fe1656-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "2",
+      "L",
+      "3",
+      "L",
+      "3",
+      "LU"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-17ae29c9-8137-4dfa-a3df-b9f177bc0554-2",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "動態規劃不適用於沒有 ____________ 的問題 (請用英文小寫回答，單字間留一空白)",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "optimal substructure",
+    "source_answer": "optimal substructure",
+    "topic": "動態規劃基礎",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-17ae29c9-8137-4dfa-a3df-b9f177bc0554-2",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "optimal substructure"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-21c6ff20-a210-4f58-b3e9-ec6229f8575a-1",
+    "sources": [
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "在課本裝配線排程（Assembly-line scheduling）中， \n\n進入裝配線 1 需時間 e1 = 2分  離開時間：x1 = 3,\n進入裝配線 2 需時間 e2 = 3分  離開時間：x2 = 2,\n從線路 1 換到線路 2 的時間（t1 代表從線路 1 的 j-1 站換到線路 2 的 j 站：t1 = [-, 3, 1, 4]\n從線路 2 換到線路 1 的時間（t2 代表從線路 2 的 j-1 站換到線路 1 的 j 站：t2 = [-, 2, 5, 2]\n\n\n各站點處理時間  (共 1 2 3 4 站點) \n線路 1：[4, 2, 6, 3]分\n線路 2：[2, 7, 1, 5]分\n\n請問到 最終出廠總時間最少是多少 ____________  (請用數字回答)\n最佳路徑為 ____________  (格式 1,S11,S22,S13,S24)    \n第一個1表示先進線路1若是進線路2請寫2, sxy 表示 X線的y站點 S11 表示1線的1站點",
+    "options": [],
+    "options_status": "complete",
+    "correct_answer": "17/2,S21,S12,S23,S24",
+    "source_answer": "17/2,S21,S12,S23,S24",
+    "topic": "裝配線排程",
+    "answer_basis": "source_site_answer_not_independently_verified",
+    "source_site_question_id": "community-21c6ff20-a210-4f58-b3e9-ec6229f8575a-1",
+    "source_snapshot_generated_at": "2026-12-03T04:34:47.074Z",
+    "fill_answers": [
+      "17",
+      "2,S21,S12,S23,S24"
+    ]
+  }
+]
