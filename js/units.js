@@ -10,7 +10,8 @@ export const SUBJECTS = [
             { id: "u6", name: "U6", questionCount: 74, dataUrl: "../data/algorithm-u6.json" },
             { id: "u7", name: "U7", topic: "選擇問題與順序統計", questionCount: 60, dataUrl: "../data/algorithm-u7.json" },
             { id: "u8", name: "U8", topic: "基本資料結構", questionCount: 60, dataUrl: "../data/algorithm-u8.json" },
-            { id: "u9", name: "U9", topic: "雜湊表", questionCount: 53, dataUrl: "../data/algorithm-u9.json" }
+            { id: "u9", name: "U9", topic: "雜湊表", questionCount: 60, dataUrl: "../data/algorithm-u9.json" },
+            { id: "u10", name: "U10", topic: "動態規劃", questionCount: 60, dataUrl: "../data/algorithm-u10.json" }
         ]
     },
     { id: "os", name: "作業系統", available: true, defaultUnit: "u8", units: [
