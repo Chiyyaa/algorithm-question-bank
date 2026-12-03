@@ -182,3 +182,5 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 開放 U9／U10 搜尋、批次查題、單元入口及測驗；預設仍為 U8。填空使用經格數及原始答案驗證的 fill_answers，原始題幹及 slash 分隔答案保留。來源的標準答案沒有自行校訂；目前無法直接連線正式來源 API，使用其官方最新公開快照，不宣稱已驗證快照後的即時投稿。
 
 驗證：node tests/algorithm-u9-u10-sync.cjs。上線前仍須依「訪客題庫投稿」說明同步去重索引；不以新版本直接覆蓋未同步的正式站。
+
+本次可先執行 backend/migrations/20261204-algorithm-u9-u10-catalog.sql，再合併題庫更新。此檔只更新 algorithm U9／U10 的去重索引，並核對舊版 revision；版本不符會整筆中止，不修改題目、投稿歷史或帳號。
