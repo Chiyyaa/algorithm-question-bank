@@ -456,6 +456,29 @@
     "answer_basis": "source_site_answer_not_independently_verified"
   },
   {
+    "id": 54,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-2",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "choice",
+    "question": "完全雜湊（Perfect hashing）的特點是？",
+    "options": [
+      "A. 僅適用於小資料集",
+      "B. 僅支援插入",
+      "C. 最差情況搜尋時間為 O(1)",
+      "D. 需要大量記憶體"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最差情況搜尋時間為 O(1)",
+    "source_question_number": 55,
+    "source_answer": "C",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
+  },
+  {
     "id": 20,
     "title": "",
     "source_type": "複選",
@@ -840,6 +863,98 @@
     "answer_basis": "source_site_answer_not_independently_verified"
   },
   {
+    "id": 55,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-1",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "choice",
+    "question": "開放定址法中的探測次數與什麼有關？",
+    "options": [
+      "A. 雜湊策略",
+      "B. 鍵值分布",
+      "C. 搜尋結果 (成功/失敗)",
+      "D. 負載因子 α"
+    ],
+    "options_status": "complete",
+    "correct_answer": "雜湊策略\n鍵值分布\n搜尋結果 (成功/失敗)\n負載因子 α",
+    "source_question_number": 54,
+    "source_answer": "A、B、C、D",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
+  },
+  {
+    "id": 56,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-45ee17a0-3c27-48d5-b2cf-b9d9138f85e3-1",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "choice",
+    "question": "二次探測的缺點？",
+    "options": [
+      "A. 會發生二次群聚效應 (Secondary clustering)",
+      "B. 計算成本高",
+      "C. 容易溢位",
+      "D. 探測序列選擇受限"
+    ],
+    "options_status": "complete",
+    "correct_answer": "會發生二次群聚效應 (Secondary clustering)\n探測序列選擇受限",
+    "source_question_number": 57,
+    "source_answer": "A、D",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
+  },
+  {
+    "id": 57,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-fa2c9987-e7e9-4786-904c-39393dd47af5-1",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "choice",
+    "question": "開放定址法的探測策略包含？",
+    "options": [
+      "A. 二次探測 (Quadratic probing)",
+      "B. 雙重雜湊 (Double hashing)",
+      "C. 線性探測 (Linear probing)",
+      "D. 鏈結探測(Linked probing)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "二次探測 (Quadratic probing)\n雙重雜湊 (Double hashing)\n線性探測 (Linear probing)",
+    "source_question_number": 59,
+    "source_answer": "A、B、C",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
+  },
+  {
+    "id": 58,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-fa2c9987-e7e9-4786-904c-39393dd47af5-2",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "choice",
+    "question": "考慮將鍵值 10、22、31、4、15、28、17、88、59 插入長度 m = 11 的雜湊表A中，使用開放定址法（open addressing）與輔助雜湊函數 h'(k) = k。 \n\n使用 c1 = 1 與 c2 = 3 的二次探測（quadratic probing） 請問陣列A[0] - A[10] 的內容哪些正確\n| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|   |   |   |   |   |   |   |   |   |   |    |",
+    "options": [
+      "A. A[4]=10",
+      "B. A[6]=28",
+      "C. A[2]=88",
+      "D. A[8]=15"
+    ],
+    "options_status": "complete",
+    "correct_answer": "A[6]=28\nA[2]=88\nA[8]=15",
+    "source_question_number": 60,
+    "source_answer": "B、C、D",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
+  },
+  {
     "id": 36,
     "title": "",
     "source_type": "填空",
@@ -1180,5 +1295,41 @@
     "source_answer": "O(1)",
     "topic": "全域雜湊與完全雜湊",
     "answer_basis": "source_site_answer_not_independently_verified"
+  },
+  {
+    "id": 59,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-a3c24007-5c27-440b-b552-4003d112f19e-3",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "fill_blank",
+    "question": "考慮將鍵值 10、31、22、15、17、88、14、28、59 插入長度 m = 11 的雜湊表A中，使用開放定址法（open addressing）與輔助雜湊函數 h'(k) = k。 \n\n線性探測（Linear Probing） 請問陣列A[0] - A[10] 的內容哪些正確\n| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|   |   |   |   |   |   |   |   |   |   |    |\n\nA[6] =   ____________ \nA[10] =   ____________",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "17/10",
+    "source_question_number": 56,
+    "source_answer": "17/10",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
+  },
+  {
+    "id": 60,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-45ee17a0-3c27-48d5-b2cf-b9d9138f85e3-2",
+    "sources": [
+      "Algorithms_U9-U10_Question_Bank.txt"
+    ],
+    "type": "fill_blank",
+    "question": "考慮將鍵值 10、31、22、15、17、88、14、28、59 插入長度 m = 11 的雜湊表A中，使用開放定址法（open addressing）與輔助雜湊函數 h'(k) = k。 \n\n使用 c_1 = 1 與 c_2 = 5 的二次探測（quadratic probing） 請問陣列A[0] - A[10] 的內容哪些正確\n| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|   |   |   |   |   |   |   |   |   |   |    |\n\nA[4] =   ____________ \nA[7] =   ____________",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "15/88",
+    "source_question_number": 58,
+    "source_answer": "15/88",
+    "topic": "雜湊表",
+    "answer_basis": "user_supplied_source_answer_not_independently_verified_20261204"
   }
 ]
