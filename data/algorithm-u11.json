@@ -1,0 +1,1415 @@
+[
+  {
+    "id": 1,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-15",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法通常不保證能找到什麼？",
+    "options": [
+      "A. 正確解",
+      "B. 全局最佳解",
+      "C. 局部最佳解",
+      "D. 可行解"
+    ],
+    "options_status": "complete",
+    "correct_answer": "全局最佳解",
+    "source_question_number": 1,
+    "source_question_text": "貪婪演算法通常不保證能找到什麼？",
+    "source_answer": "B",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 2,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-20",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法通常需要進行多少次選擇來構建解？",
+    "options": [
+      "A. 1 次",
+      "B. log n 次",
+      "C. 無窮次",
+      "D. n 次"
+    ],
+    "options_status": "complete",
+    "correct_answer": "n 次",
+    "source_question_number": 2,
+    "source_question_text": "貪婪演算法通常需要進行多少次選擇來構建解？",
+    "source_answer": "D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 3,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-3",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法在每一步選擇中追求什麼？",
+    "options": [
+      "A. 全局最佳解",
+      "B. 當前的局部最佳解",
+      "C. 隨機解",
+      "D. 最差解"
+    ],
+    "options_status": "complete",
+    "correct_answer": "當前的局部最佳解",
+    "source_question_number": 3,
+    "source_question_text": "貪婪演算法在每一步選擇中追求什麼？",
+    "source_answer": "B",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 4,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-3",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪策略中，一旦做出決定就？",
+    "options": [
+      "A. 隨機調整",
+      "B. 不再改變",
+      "C. 必須等待",
+      "D. 可以回溯"
+    ],
+    "options_status": "complete",
+    "correct_answer": "不再改變",
+    "source_question_number": 4,
+    "source_question_text": "貪婪策略中，一旦做出決定就？",
+    "source_answer": "B",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 5,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-8",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪選擇屬性（Greedy-choice property）是指？",
+    "options": [
+      "A. 局部最佳選擇能導致全局最佳",
+      "B. 全局最佳一定包含局部最佳",
+      "C. 每步必須選擇最小",
+      "D. 隨機選擇也是好的"
+    ],
+    "options_status": "complete",
+    "correct_answer": "局部最佳選擇能導致全局最佳",
+    "source_question_number": 5,
+    "source_question_text": "貪婪選擇屬性（Greedy-choice property）是指？",
+    "source_answer": "A",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 6,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-9",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法的解通常比動態規劃？",
+    "options": [
+      "A. 更簡單快速",
+      "B. 空間需求更大",
+      "C. 更精確",
+      "D. 邏輯更複雜"
+    ],
+    "options_status": "complete",
+    "correct_answer": "更簡單快速",
+    "source_question_number": 6,
+    "source_question_text": "貪婪演算法的解通常比動態規劃？",
+    "source_answer": "A",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 7,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列何者不是貪婪演算法的特性？",
+    "options": [
+      "A. 總是做出局部最佳選擇",
+      "B. 直接構建解",
+      "C. 回溯搜尋 (Backtracking)",
+      "D. 每一步不再改變"
+    ],
+    "options_status": "complete",
+    "correct_answer": "回溯搜尋 (Backtracking)",
+    "source_question_number": 7,
+    "source_question_text": "下列何者不是貪婪演算法的特性？",
+    "source_answer": "C",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 8,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-e399109b-4d28-428c-be34-25ac29ad69c3-4",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列哪種問題通常可用貪婪演算法求解？",
+    "options": [
+      "A. 最小生成樹問題",
+      "B. 圖的顏色問題",
+      "C. 最長共同子序列問題",
+      "D. 旅行推銷員問題"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最小生成樹問題",
+    "source_question_number": 8,
+    "source_question_text": "下列哪種問題通常可用貪婪演算法求解？",
+    "source_answer": "A",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 9,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-e399109b-4d28-428c-be34-25ac29ad69c3-6",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法的時間複雜度通常比動態規劃？",
+    "options": [
+      "A. 較高",
+      "B. 較低",
+      "C. 相同",
+      "D. 無法比較"
+    ],
+    "options_status": "complete",
+    "correct_answer": "較低",
+    "source_question_number": 9,
+    "source_question_text": "貪婪演算法的時間複雜度通常比動態規劃？",
+    "source_answer": "B",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 10,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-a9680a12-e635-4440-b898-68a1bf441135-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法是一種什麼樣的策略？",
+    "options": [
+      "A. 無序搜尋",
+      "B. 自底向上",
+      "C. 全域搜尋",
+      "D. 自頂向下"
+    ],
+    "options_status": "complete",
+    "correct_answer": "自頂向下",
+    "source_question_number": 10,
+    "source_question_text": "貪婪演算法是一種什麼樣的策略？",
+    "source_answer": "D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 11,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-6cfa866f-dec2-4870-8fea-fa3cb0ee2efb-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "若貪婪演算法適用，則該問題通常具有什麼特性？",
+    "options": [
+      "A. 子問題重疊",
+      "B. 沒有結構",
+      "C. 最佳子結構與貪婪選擇性質",
+      "D. 必須是 NP 問題"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最佳子結構與貪婪選擇性質",
+    "source_question_number": 11,
+    "source_question_text": "若貪婪演算法適用，則該問題通常具有什麼特性？",
+    "source_answer": "C",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 12,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-10",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在活動選擇問題中，為了達到最佳解，通常應優先選擇？",
+    "options": [
+      "A. 持續時間最短的活動",
+      "B. 持續時間最長的活動",
+      "C. 結束時間最早的活動",
+      "D. 開始時間最早的活動"
+    ],
+    "options_status": "complete",
+    "correct_answer": "結束時間最早的活動",
+    "source_question_number": 12,
+    "source_question_text": "在活動選擇問題中，為了達到最佳解，通常應優先選擇？",
+    "source_answer": "C",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 13,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-13",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "兩個活動 ai 和 aj 若相容，代表它們的時間區間？",
+    "options": [
+      "A. 完全重疊",
+      "B. 相同",
+      "C. 部分重疊",
+      "D. 不重疊"
+    ],
+    "options_status": "complete",
+    "correct_answer": "不重疊",
+    "source_question_number": 13,
+    "source_question_text": "兩個活動 ai 和 aj 若相容，代表它們的時間區間？",
+    "source_answer": "D",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 14,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-a9680a12-e635-4440-b898-68a1bf441135-3",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "活動選擇問題（Activity-selection problem）的目標是？",
+    "options": [
+      "A. 選出時間最長的活動",
+      "B. 選出開始最早的活動",
+      "C. 選出結束最晚的活動",
+      "D. 選出最大數量的互不重疊活動"
+    ],
+    "options_status": "complete",
+    "correct_answer": "選出最大數量的互不重疊活動",
+    "source_question_number": 14,
+    "source_question_text": "活動選擇問題（Activity-selection problem）的目標是？",
+    "source_answer": "D",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 15,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-12",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼編碼生成的樹是什麼類型的樹？",
+    "options": [
+      "A. 圖",
+      "B. 二元樹",
+      "C. 雜湊表",
+      "D. B-Tree"
+    ],
+    "options_status": "complete",
+    "correct_answer": "二元樹",
+    "source_question_number": 15,
+    "source_question_text": "哈夫曼編碼生成的樹是什麼類型的樹？",
+    "source_answer": "B",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 16,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-5",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼編碼（Huffman code）的主要應用是？",
+    "options": [
+      "A. 資料壓縮",
+      "B. 加密",
+      "C. 排序",
+      "D. 搜尋"
+    ],
+    "options_status": "complete",
+    "correct_answer": "資料壓縮",
+    "source_question_number": 16,
+    "source_question_text": "哈夫曼編碼（Huffman code）的主要應用是？",
+    "source_answer": "A",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 17,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-11",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼演算法構建的是什麼類型的編碼？",
+    "options": [
+      "A. 後綴編碼",
+      "B. 不可解碼",
+      "C. 固定長度編碼",
+      "D. 前綴編碼 (Prefix code)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "前綴編碼 (Prefix code)",
+    "source_question_number": 17,
+    "source_question_text": "哈夫曼演算法構建的是什麼類型的編碼？",
+    "source_answer": "D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 18,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-8",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼編碼中，編碼長度與什麼成反比？",
+    "options": [
+      "A. 編碼字典大小",
+      "B. 字元出現頻率",
+      "C. 樹的深度",
+      "D. 字元集大小"
+    ],
+    "options_status": "complete",
+    "correct_answer": "字元出現頻率",
+    "source_question_number": 18,
+    "source_question_text": "哈夫曼編碼中，編碼長度與什麼成反比？",
+    "source_answer": "B",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 19,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-e399109b-4d28-428c-be34-25ac29ad69c3-3",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼樹中，出現頻率最高的字元位於樹的？",
+    "options": [
+      "A. 靠近葉節點",
+      "B. 靠近根節點",
+      "C. 隨機位置",
+      "D. 樹的最底層"
+    ],
+    "options_status": "complete",
+    "correct_answer": "靠近根節點",
+    "source_question_number": 19,
+    "source_question_text": "哈夫曼樹中，出現頻率最高的字元位於樹的？",
+    "source_answer": "B",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 20,
+    "title": "",
+    "source_type": "單選",
+    "source_id": "community-b778ae20-3587-44bf-a76d-0c8614d32018-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "在哈夫曼編碼中，字元集 C 中頻率最低的兩個字元將會？",
+    "options": [
+      "A. 被丟棄",
+      "B. 作為根節點",
+      "C. 結合成一個新節點",
+      "D. 分別放在兩棵樹的根"
+    ],
+    "options_status": "complete",
+    "correct_answer": "結合成一個新節點",
+    "source_question_number": 20,
+    "source_question_text": "在哈夫曼編碼中，字元集 C 中頻率最低的兩個字元將會？",
+    "source_answer": "C",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 21,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "關於貪婪選擇性質，正確的有？",
+    "options": [
+      "A. 不需要回溯",
+      "B. 進行局部最佳選擇",
+      "C. 一旦決定，不再後悔",
+      "D. 只考慮下一步"
+    ],
+    "options_status": "complete",
+    "correct_answer": "不需要回溯\n進行局部最佳選擇\n一旦決定，不再後悔\n只考慮下一步",
+    "source_question_number": 21,
+    "source_question_text": "關於貪婪選擇性質，正確的有？",
+    "source_answer": "A、B、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 22,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-21",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法適用的場景？",
+    "options": [
+      "A. 棋盤遊戲尋解",
+      "B. 路徑規劃",
+      "C. 資源分配",
+      "D. 編碼壓縮"
+    ],
+    "options_status": "complete",
+    "correct_answer": "路徑規劃\n資源分配\n編碼壓縮",
+    "source_question_number": 22,
+    "source_question_text": "貪婪演算法適用的場景？",
+    "source_answer": "B、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 23,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-4",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法可能失敗的原因？",
+    "options": [
+      "A. 不能保證包含所有可能",
+      "B. 輸入資料太大",
+      "C. 過度依賴局部特徵",
+      "D. 無法進行回溯"
+    ],
+    "options_status": "complete",
+    "correct_answer": "不能保證包含所有可能\n過度依賴局部特徵\n無法進行回溯",
+    "source_question_number": 23,
+    "source_question_text": "貪婪演算法可能失敗的原因？",
+    "source_answer": "A、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 24,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-5",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法的核心要素包含？",
+    "options": [
+      "A. 動態規劃",
+      "B. 最佳子結構",
+      "C. 回溯",
+      "D. 貪婪選擇性質"
+    ],
+    "options_status": "complete",
+    "correct_answer": "最佳子結構\n貪婪選擇性質",
+    "source_question_number": 24,
+    "source_question_text": "貪婪演算法的核心要素包含？",
+    "source_answer": "B、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 25,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-e399109b-4d28-428c-be34-25ac29ad69c3-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪演算法設計的步驟包括？",
+    "options": [
+      "A. 進行窮舉搜尋",
+      "B. 證明貪婪選擇導致全局最佳",
+      "C. 將問題轉化為選擇過程",
+      "D. 證明存在最佳子結構"
+    ],
+    "options_status": "complete",
+    "correct_answer": "證明貪婪選擇導致全局最佳\n將問題轉化為選擇過程\n證明存在最佳子結構",
+    "source_question_number": 25,
+    "source_question_text": "貪婪演算法設計的步驟包括？",
+    "source_answer": "B、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 26,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-820c3c5e-37aa-4654-8a83-4f45ec03ed1d-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列哪些問題通常具有最佳子結構？",
+    "options": [
+      "A. 活動選擇問題",
+      "B. 哈夫曼編碼",
+      "C. 最小生成樹問題",
+      "D. 背包問題 (部分)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "活動選擇問題\n哈夫曼編碼\n最小生成樹問題\n背包問題 (部分)",
+    "source_question_number": 26,
+    "source_question_text": "下列哪些問題通常具有最佳子結構？",
+    "source_answer": "A、B、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 27,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ed59f0d6-638a-4264-98ec-563824b2082b-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "貪婪策略與動態規劃的比較，正確的有？",
+    "options": [
+      "A. 貪婪策略通常更快",
+      "B. 貪婪不總是保證全局最佳",
+      "C. 動態規劃保證全局最佳",
+      "D. 動態規劃使用重疊子問題"
+    ],
+    "options_status": "complete",
+    "correct_answer": "貪婪策略通常更快\n貪婪不總是保證全局最佳\n動態規劃保證全局最佳\n動態規劃使用重疊子問題",
+    "source_question_number": 27,
+    "source_question_text": "貪婪策略與動態規劃的比較，正確的有？",
+    "source_answer": "A、B、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 28,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-ed59f0d6-638a-4264-98ec-563824b2082b-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列關於貪婪演算法的敘述，正確的有？",
+    "options": [
+      "A. 對於某些問題是最佳解",
+      "B. 通常比窮舉法快",
+      "C. 不適用於所有最佳化問題",
+      "D. 設計較為直觀"
+    ],
+    "options_status": "complete",
+    "correct_answer": "對於某些問題是最佳解\n通常比窮舉法快\n不適用於所有最佳化問題\n設計較為直觀",
+    "source_question_number": 28,
+    "source_question_text": "下列關於貪婪演算法的敘述，正確的有？",
+    "source_answer": "A、B、C、D",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 29,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-6cfa866f-dec2-4870-8fea-fa3cb0ee2efb-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "關於貪婪算法的設計，下列敘述正確的是？",
+    "options": [
+      "A. 需證明貪婪選擇的安全性",
+      "B. 通常需要預先排序",
+      "C. 貪婪選擇後原問題規模縮小",
+      "D. 必須考慮所有可能性"
+    ],
+    "options_status": "complete",
+    "correct_answer": "需證明貪婪選擇的安全性\n通常需要預先排序\n貪婪選擇後原問題規模縮小",
+    "source_question_number": 29,
+    "source_question_text": "關於貪婪算法的設計，下列敘述正確的是？",
+    "source_answer": "A、B、C",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 30,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "活動選擇問題中，若不採取貪婪策略？",
+    "options": [
+      "A. 可以使用窮舉法",
+      "B. 無法求解",
+      "C. 可能會產生次優解",
+      "D. 可以使用動態規劃"
+    ],
+    "options_status": "complete",
+    "correct_answer": "可以使用窮舉法\n可能會產生次優解\n可以使用動態規劃",
+    "source_question_number": 30,
+    "source_question_text": "活動選擇問題中，若不採取貪婪策略？",
+    "source_answer": "A、C、D",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 31,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-19",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "活動選擇問題中，活動相容的條件是？",
+    "options": [
+      "A. [si, fi) 與 [sj, fj) 不重疊",
+      "B. si = sj",
+      "C. sj >= fi",
+      "D. si >= fj"
+    ],
+    "options_status": "complete",
+    "correct_answer": "[si, fi) 與 [sj, fj) 不重疊\nsj >= fi\nsi >= fj",
+    "source_question_number": 31,
+    "source_question_text": "活動選擇問題中，活動相容的條件是？",
+    "source_answer": "A、C、D",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 32,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-6",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "活動選擇問題若使用動態規劃？",
+    "options": [
+      "A. 效率可能低於貪婪",
+      "B. 具有最佳子結構",
+      "C. 可以使用",
+      "D. 結果與貪婪相同"
+    ],
+    "options_status": "complete",
+    "correct_answer": "效率可能低於貪婪\n具有最佳子結構\n可以使用\n結果與貪婪相同",
+    "source_question_number": 32,
+    "source_question_text": "活動選擇問題若使用動態規劃？",
+    "source_answer": "A、B、C、D",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 33,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-820c3c5e-37aa-4654-8a83-4f45ec03ed1d-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "活動選擇問題的貪婪策略，若選擇結束時間最早的活動，則？",
+    "options": [
+      "A. 能確保最大化數量",
+      "B. 留下最多的空間給後續活動",
+      "C. 需要回溯",
+      "D. 時間複雜度為 O(n log n)"
+    ],
+    "options_status": "complete",
+    "correct_answer": "能確保最大化數量\n留下最多的空間給後續活動\n時間複雜度為 O(n log n)",
+    "source_question_number": 33,
+    "source_question_text": "活動選擇問題的貪婪策略，若選擇結束時間最早的活動，則？",
+    "source_answer": "A、B、D",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 34,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-6",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "關於哈夫曼樹的敘述，正確的有？",
+    "options": [
+      "A. 用於資料壓縮",
+      "B. 葉節點包含原字元",
+      "C. 是一個滿二元樹 (Full binary tree)",
+      "D. 頻率資訊儲存在葉節點"
+    ],
+    "options_status": "complete",
+    "correct_answer": "用於資料壓縮\n葉節點包含原字元\n是一個滿二元樹 (Full binary tree)\n頻率資訊儲存在葉節點",
+    "source_question_number": 34,
+    "source_question_text": "關於哈夫曼樹的敘述，正確的有？",
+    "source_answer": "A、B、C、D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 35,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-8",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼演算法的步驟包含？",
+    "options": [
+      "A. 計算字元頻率",
+      "B. 合併最低頻率節點",
+      "C. 隨機分配編碼",
+      "D. 構建優先級佇列"
+    ],
+    "options_status": "complete",
+    "correct_answer": "計算字元頻率\n合併最低頻率節點\n構建優先級佇列",
+    "source_question_number": 35,
+    "source_question_text": "哈夫曼演算法的步驟包含？",
+    "source_answer": "A、B、D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 36,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-10",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "下列哪些編碼方式利用了字元頻率？",
+    "options": [
+      "A. ASCII",
+      "B. 哈夫曼編碼",
+      "C. Morse Code",
+      "D. Unicode"
+    ],
+    "options_status": "complete",
+    "correct_answer": "哈夫曼編碼\nMorse Code",
+    "source_question_number": 36,
+    "source_question_text": "下列哪些編碼方式利用了字元頻率？",
+    "source_answer": "B、C",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 37,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼演算法的時間複雜度取決於？",
+    "options": [
+      "A. 系統記憶體",
+      "B. 優先佇列的操作",
+      "C. 字元數量 n",
+      "D. 樹的構建"
+    ],
+    "options_status": "complete",
+    "correct_answer": "優先佇列的操作\n字元數量 n\n樹的構建",
+    "source_question_number": 37,
+    "source_question_text": "哈夫曼演算法的時間複雜度取決於？",
+    "source_answer": "B、C、D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 38,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-7",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼編碼生成的碼字特性？",
+    "options": [
+      "A. 頻率越低編碼越短",
+      "B. 沒有一個碼字是另一個的前綴",
+      "C. 頻率越高編碼越短",
+      "D. 總長度為最小"
+    ],
+    "options_status": "complete",
+    "correct_answer": "沒有一個碼字是另一個的前綴\n頻率越高編碼越短\n總長度為最小",
+    "source_question_number": 38,
+    "source_question_text": "哈夫曼編碼生成的碼字特性？",
+    "source_answer": "B、C、D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 39,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-820c3c5e-37aa-4654-8a83-4f45ec03ed1d-3",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼碼生成的編碼字典，正確的有？",
+    "options": [
+      "A. 前綴碼",
+      "B. 長度不定",
+      "C. 用於加密",
+      "D. 頻率與編碼長度相關"
+    ],
+    "options_status": "complete",
+    "correct_answer": "前綴碼\n長度不定\n頻率與編碼長度相關",
+    "source_question_number": 39,
+    "source_question_text": "哈夫曼碼生成的編碼字典，正確的有？",
+    "source_answer": "A、B、D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 40,
+    "title": "",
+    "source_type": "複選",
+    "source_id": "community-233b3d46-93a2-447d-8c08-33c30731ae94-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "choice",
+    "question": "哈夫曼演算法使用哪些資料結構？",
+    "options": [
+      "A. 堆疊",
+      "B. 二元樹",
+      "C. 優先級佇列 (Priority Queue)",
+      "D. 陣列"
+    ],
+    "options_status": "complete",
+    "correct_answer": "二元樹\n優先級佇列 (Priority Queue)\n陣列",
+    "source_question_number": 40,
+    "source_question_text": "哈夫曼演算法使用哪些資料結構？",
+    "source_answer": "B、C、D",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 41,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-4",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "disputed",
+    "question": "貪婪演算法通常能達到 [__1__] 時間複雜度 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "optimal",
+    "source_question_number": 41,
+    "source_question_text": "貪婪演算法通常能達到 ____________ 時間複雜度 (請用小寫英文回答)",
+    "source_answer": "optimal",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205",
+    "answer_note": "原站解析指出，optimal 表示「最佳」，不是完整的時間複雜度表示式；本題題幹措辭不精確，原答案保留。",
+    "question_aliases": [
+      "貪婪演算法通常能達到 ____________ 時間複雜度 (請用小寫英文回答)"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-233b3d46-93a2-447d-8c08-33c30731ae94-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "貪婪演算法每一步做出 ____________ 最佳選擇 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "local",
+    "source_question_number": 42,
+    "source_question_text": "貪婪演算法每一步做出 ____________ 最佳選擇 (請用小寫英文回答)",
+    "source_answer": "local",
+    "topic": "貪婪策略與正確性",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 43,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-7",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "活動選擇問題中，選擇結束時間最早的活動稱為 ____________ 選擇 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "greedy",
+    "source_question_number": 43,
+    "source_question_text": "活動選擇問題中，選擇結束時間最早的活動稱為 ____________ 選擇 (請用小寫英文回答)",
+    "source_answer": "greedy",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 44,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-e399109b-4d28-428c-be34-25ac29ad69c3-5",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "活動選擇問題目標是選出最大數量的 ____________ 活動 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "compatible",
+    "source_question_number": 44,
+    "source_question_text": "活動選擇問題目標是選出最大數量的 ____________ 活動 (請用小寫英文回答)",
+    "source_answer": "compatible",
+    "topic": "活動選擇基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 45,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-e399109b-4d28-428c-be34-25ac29ad69c3-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "請完成 活動選擇問題（Activity-Selection Problem）虛擬碼 \n\nGREEDY-ACTIVITY-SELECTOR(s, f)\n1  n <- length[s]\n2  A <- {a_1}\n3  i <- 1\n4  for m <- 2 to n\n5       do if  ____________  >= f_i\n6            then A <- A U { ____________ }\n7                 i <- m\n8  return A\n\n下標請用  _",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "s_m/a_m",
+    "source_question_number": 45,
+    "source_question_text": "請完成 活動選擇問題（Activity-Selection Problem）虛擬碼 \n\nGREEDY-ACTIVITY-SELECTOR(s, f)\n1  n <- length[s]\n2  A <- {a_1}\n3  i <- 1\n4  for m <- 2 to n\n5       do if  ____________  >= f_i\n6            then A <- A U { ____________ }\n7                 i <- m\n8  return A\n\n下標請用  _",
+    "source_answer": "s_m/a_m",
+    "topic": "活動選擇虛擬碼",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 46,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-5",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "活動選擇問題（Activity-Selection Problem） \n\n項目 / 活動 (i) a1 a2 a3 a4 a5 a6  a7  a8  a9 a10 a11  \n開始時間    (si) 1  3  0  5  3  5   6   8   8   2  12\n結束時間    (fi) 4  5  6  7  8  9  10  11  12  13  14\n\n寫出最終最優解集合 ____________  (請由編號小的寫到大的  EX a1a2a3a10a11)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "a1a4a8a11",
+    "source_question_number": 46,
+    "source_question_text": "活動選擇問題（Activity-Selection Problem） \n\n項目 / 活動 (i) a1 a2 a3 a4 a5 a6  a7  a8  a9 a10 a11  \n開始時間    (si) 1  3  0  5  3  5   6   8   8   2  12\n結束時間    (fi) 4  5  6  7  8  9  10  11  12  13  14\n\n寫出最終最優解集合 ____________  (請由編號小的寫到大的  EX a1a2a3a10a11)",
+    "source_answer": "a1a4a8a11",
+    "topic": "活動選擇逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 47,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-9",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "活動選擇問題（Activity-Selection Problem） \n\n項目 / 活動 (i) a1 a2 a3 a4 a5 a6  a7  a8  a9 a10 a11  \n開始時間    (si) 2  1  4  3  6  5   7   9   8  11  13\n結束時間    (fi) 4  5  6  7  8  9  11  12  13  14  16\n\n寫出最終最優解集合 ____________  (請由編號小的寫到大的  EX a1a2a3a10a11)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "a1a3a5a8a11",
+    "source_question_number": 47,
+    "source_question_text": "活動選擇問題（Activity-Selection Problem） \n\n項目 / 活動 (i) a1 a2 a3 a4 a5 a6  a7  a8  a9 a10 a11  \n開始時間    (si) 2  1  4  3  6  5   7   9   8  11  13\n結束時間    (fi) 4  5  6  7  8  9  11  12  13  14  16\n\n寫出最終最優解集合 ____________  (請由編號小的寫到大的  EX a1a2a3a10a11)",
+    "source_answer": "a1a3a5a8a11",
+    "topic": "活動選擇逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 48,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-4",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "活動選擇問題（Activity-Selection Problem） \n\n項目 / 活動 (i) a1 a2 a3 a4 a5 a6  a7  a8  a9 a10 a11  \n開始時間    (si) 2  1  4  3  6  5   7   9   8  11  13\n結束時間    (fi) 4  5  6  7  8  9  11  12  13  14  16\n\n寫出最終最優解集合中 沒有被選中的項目 ____________  (請由編號小的寫到大的  EX a1a2a3a10a11)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "a2a4a6a7a9a10",
+    "source_question_number": 48,
+    "source_question_text": "活動選擇問題（Activity-Selection Problem） \n\n項目 / 活動 (i) a1 a2 a3 a4 a5 a6  a7  a8  a9 a10 a11  \n開始時間    (si) 2  1  4  3  6  5   7   9   8  11  13\n結束時間    (fi) 4  5  6  7  8  9  11  12  13  14  16\n\n寫出最終最優解集合中 沒有被選中的項目 ____________  (請由編號小的寫到大的  EX a1a2a3a10a11)",
+    "source_answer": "a2a4a6a7a9a10",
+    "topic": "活動選擇逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 49,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-16",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "哈夫曼樹是一個 ____________ 二元樹 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "full",
+    "source_question_number": 49,
+    "source_question_text": "哈夫曼樹是一個 ____________ 二元樹 (請用小寫英文回答)",
+    "source_answer": "full",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 50,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-17",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "哈夫曼編碼中，頻率最低的字元位於 ____________ (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "leaves",
+    "source_question_number": 50,
+    "source_question_text": "哈夫曼編碼中，頻率最低的字元位於 ____________ (請用小寫英文回答)",
+    "source_answer": "leaves",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 51,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-12",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "哈夫曼編碼利用字元的 ____________ 來進行編碼優化 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "frequency",
+    "source_question_number": 51,
+    "source_question_text": "哈夫曼編碼利用字元的 ____________ 來進行編碼優化 (請用小寫英文回答)",
+    "source_answer": "frequency",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 52,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-6",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "哈夫曼編碼生成的編碼稱為 ____________ 編碼 (請用小寫英文回答)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "prefix",
+    "source_question_number": 52,
+    "source_question_text": "哈夫曼編碼生成的編碼稱為 ____________ 編碼 (請用小寫英文回答)",
+    "source_answer": "prefix",
+    "topic": "霍夫曼編碼基本觀念",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 53,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-11",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "disputed",
+    "question": "完成 以下的 HUFFMAN 演算法虛擬碼 依照課本合併時頻率小的在左、大的在右 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             [__1__]  <- x <- EXTRACT-MIN(Q)\n6             [__2__]  <- y <- EXTRACT-MIN(Q)\n7             [__3__]  <- f[x] +  [__4__] \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "f[z]/f[y]/left[z]/right[z]",
+    "source_question_number": 53,
+    "source_question_text": "完成 以下的 HUFFMAN 演算法虛擬碼 依照課本合併時頻率小的在左、大的在右 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             ____________  <- x <- EXTRACT-MIN(Q)\n6             ____________  <- y <- EXTRACT-MIN(Q)\n7             ____________  <- f[x] +  ____________ \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)",
+    "source_answer": "f[z]/f[y]/left[z]/right[z]",
+    "topic": "霍夫曼演算法虛擬碼",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205",
+    "answer_note": "原站解析指出，題庫答案的順序與題面四個空格順序不同。依題面由上而下，解析列出的順序為 left[z]/right[z]/f[z]/f[y]；上方正確答案欄保留原站題庫值。",
+    "question_aliases": [
+      "完成 以下的 HUFFMAN 演算法虛擬碼 依照課本合併時頻率小的在左、大的在右 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             ____________  <- x <- EXTRACT-MIN(Q)\n6             ____________  <- y <- EXTRACT-MIN(Q)\n7             ____________  <- f[x] +  ____________ \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "disputed",
+    "question": "完成 以下的 HUFFMAN 演算法虛擬碼 合併時頻率小的在右、大的在左 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             [__1__]  <- x <- EXTRACT-MIN(Q)\n6             [__2__]  <- y <- EXTRACT-MIN(Q)\n7             [__3__]  <- f[x] +  [__4__] \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "f[z]/f[y]/right[z]/left[z]",
+    "source_question_number": 54,
+    "source_question_text": "完成 以下的 HUFFMAN 演算法虛擬碼 合併時頻率小的在右、大的在左 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             ____________  <- x <- EXTRACT-MIN(Q)\n6             ____________  <- y <- EXTRACT-MIN(Q)\n7             ____________  <- f[x] +  ____________ \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)",
+    "source_answer": "f[z]/f[y]/right[z]/left[z]",
+    "topic": "霍夫曼演算法虛擬碼",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205",
+    "answer_note": "原站解析指出，題庫答案的順序與題面四個空格順序不同。依題面由上而下，解析列出的順序為 right[z]/left[z]/f[z]/f[y]；上方正確答案欄保留原站題庫值。",
+    "question_aliases": [
+      "完成 以下的 HUFFMAN 演算法虛擬碼 合併時頻率小的在右、大的在左 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             ____________  <- x <- EXTRACT-MIN(Q)\n6             ____________  <- y <- EXTRACT-MIN(Q)\n7             ____________  <- f[x] +  ____________ \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-14",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t35\t20\t18\t12     10\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 bad 最終霍夫曼編碼 ____________ \n字元 face 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "011101/101011001011",
+    "source_question_number": 55,
+    "source_question_text": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t35\t20\t18\t12     10\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 bad 最終霍夫曼編碼 ____________ \n字元 face 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "source_answer": "011101/101011001011",
+    "topic": "霍夫曼編碼逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 56,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-8b4a7dad-a5a5-412c-b419-cf38e46a4e3d-18",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t35\t20\t18\t12     10\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 eaf 最終霍夫曼編碼 ____________ \n字元 bed 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "1011111010/0111100",
+    "source_question_number": 56,
+    "source_question_text": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t35\t20\t18\t12     10\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 eaf 最終霍夫曼編碼 ____________ \n字元 bed 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "source_answer": "1011111010/0111100",
+    "topic": "霍夫曼編碼逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 57,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-c097894e-29fe-4dc6-9675-ca02f015ea43-7",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t45\t13\t12\t16\t9\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 b 最終霍夫曼編碼 ____________ \n字元 d 最終霍夫曼編碼 ____________ \n字元 f 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "101/111/1100",
+    "source_question_number": 57,
+    "source_question_text": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t45\t13\t12\t16\t9\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 b 最終霍夫曼編碼 ____________ \n字元 d 最終霍夫曼編碼 ____________ \n字元 f 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "source_answer": "101/111/1100",
+    "topic": "霍夫曼編碼逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 58,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-3b750182-e89b-4ec8-867a-31b49b74792b-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t45\t13\t12\t16\t9\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 a 最終霍夫曼編碼 ____________ \n字元 c 最終霍夫曼編碼 ____________ \n字元 e 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "0/100/1101",
+    "source_question_number": 58,
+    "source_question_text": "已知某檔案中僅包含 6 個字元（a 到 f），其出現頻率如下表所示（單位：百次）。 \n\n字元\t                 a\t b\t c\t d\te\tf\n出現頻率 (hundred)\t45\t13\t12\t16\t9\t5\n\n請使用霍夫曼編碼法（Huffman Coding）構建最優前綴碼（Optimal Prefix Code）樹\n\n字元 a 最終霍夫曼編碼 ____________ \n字元 c 最終霍夫曼編碼 ____________ \n字元 e 最終霍夫曼編碼 ____________ \n\n用二進位表示",
+    "source_answer": "0/100/1101",
+    "topic": "霍夫曼編碼逐步計算",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  },
+  {
+    "id": 59,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-a9680a12-e635-4440-b898-68a1bf441135-2",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "有一個背包最多可裝重量 W = 40 公斤的物品。\n現有 3 個物品，其重量與價值如下表所示。\n\n物品 (i)     A       B      C     D\n價值 (vi)   70     120    140    60\n重量 (wi)   10 kg   20kg  25kg  15kg \n\n請以貪婪演算法（Greedy） 以單位價值最高策略求解  算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)\n請以動態規劃（DP） 求解 算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "190/AB/210/AC",
+    "source_question_number": 59,
+    "source_question_text": "有一個背包最多可裝重量 W = 40 公斤的物品。\n現有 3 個物品，其重量與價值如下表所示。\n\n物品 (i)     A       B      C     D\n價值 (vi)   70     120    140    60\n重量 (wi)   10 kg   20kg  25kg  15kg \n\n請以貪婪演算法（Greedy） 以單位價值最高策略求解  算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)\n請以動態規劃（DP） 求解 算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)",
+    "source_answer": "190/AB/210/AC",
+    "topic": "背包問題與貪婪限制",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205",
+    "answer_note": "原站解析指出，題幹寫「3 個物品」，但表格實列 A、B、C、D 共 4 個；原答案採表格的 4 個物品計算。"
+  },
+  {
+    "id": 60,
+    "title": "",
+    "source_type": "填空",
+    "source_id": "community-b9a6e31c-adf2-462f-a097-7ceab14640c6-1",
+    "sources": [
+      "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
+      "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
+    ],
+    "type": "fill_blank",
+    "question": "有一個背包最多可裝重量 W = 50 公斤的物品。\n現有 3 個物品，其重量與價值如下表所示。\n\n物品 (i)     A       B      C\n價值 (vi)   60     100    120\n重量 (wi)   10 kg   20kg   30kg\n\n請以貪婪演算法（Greedy） 以單位價值最高策略求解  算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)\n請以動態規劃（DP） 求解 算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)",
+    "options": [],
+    "options_status": "not_applicable",
+    "correct_answer": "160/AB/220/BC",
+    "source_question_number": 60,
+    "source_question_text": "有一個背包最多可裝重量 W = 50 公斤的物品。\n現有 3 個物品，其重量與價值如下表所示。\n\n物品 (i)     A       B      C\n價值 (vi)   60     100    120\n重量 (wi)   10 kg   20kg   30kg\n\n請以貪婪演算法（Greedy） 以單位價值最高策略求解  算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)\n請以動態規劃（DP） 求解 算總價值 ____________  (填數字)，還有是拿的物品 ____________  (格式 : ABC)",
+    "source_answer": "160/AB/220/BC",
+    "topic": "背包問題與貪婪限制",
+    "answer_basis": "source_site_answer_not_independently_verified_20261205"
+  }
+]

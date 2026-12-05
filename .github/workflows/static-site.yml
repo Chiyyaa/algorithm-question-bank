@@ -24,3 +24,4 @@ jobs:
       - run: node tests/public-contributions-worker.cjs
       - run: node tests/bank-integration.cjs
       - run: node tests/algorithm-u9-u10.cjs
+      - run: node tests/algorithm-u11.cjs
