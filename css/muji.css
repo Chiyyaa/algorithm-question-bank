@@ -339,3 +339,19 @@ body.muji-theme .unit-card-status { flex-shrink: 0; }
 body.muji-theme .unit-context-topic { color: var(--muted); font-size: .9em; font-weight: 400; }
 
 body.muji-theme .home-collaboration .home-contribution-link { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 8px 12px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 5px; background: var(--card); color: var(--text); font-size: 13px; text-decoration: none; }
+
+/* Approved desktop home: two subjects above, English centered below. */
+@media (min-width: 951px) {
+    body.muji-theme #subjectHome .subject-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    body.muji-theme #subjectHome .subject-card { grid-column: span 2; min-height: 310px; }
+    body.muji-theme #subjectHome #englishSubjectLink { grid-column: 2 / span 2; }
+    body.muji-theme #subjectHome .home-eyebrow { font-size: 14.95px !important; }
+    body.muji-theme #subjectHome.christmas-active .home-eyebrow { font-size: 13.8px !important; }
+    body.muji-theme #subjectHome #subjectHeading { font-size: clamp(32.2px, 4.025vw, 48.3px) !important; }
+    body.muji-theme #subjectHome .subtitle { font-size: 17.25px !important; }
+    body.muji-theme #subjectHome .subject-title { font-size: 27.6px !important; }
+    body.muji-theme #subjectHome :is(.subject-description, .subject-status, .home-collaboration a) { font-size: 14.95px !important; }
+    body.muji-theme #subjectHome :is(.home-actions .home-theme-toggle, .christmas-controls button) { font-size: 16.1px !important; }
+}
+body.muji-theme #subjectHome #englishSubjectLink { cursor: not-allowed; opacity: 1; }
+body.muji-theme #subjectHome #englishSubjectLink .subject-status { color: var(--muted); border-color: var(--border); }

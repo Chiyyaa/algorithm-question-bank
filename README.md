@@ -193,3 +193,8 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 首次需在既有 Supabase 執行 backend/migrations/20261206-versioned-contribution-catalog.sql 一次，然後在 Cloudflare Settings → Build → Build variables and secrets 設定加密 Secret CATALOG_SYNC_SECRET，使用既有專案的服務端 Secret key。它具有服務端權限，僅交由可信任的 main 建置使用，不是低權限公開金鑰。不要貼入聊天、Git 或公開前端；與 Worker runtime 的 SUPABASE_SECRET_KEY 分開設定。維持預覽建置關閉。
 
 部署命令沿用 npm run deploy:cloudflare；不得改回直接 wrangler deploy 繞過同步檢查。初次安裝順序、watch paths、測試與回復方式見 [自動同步操作](docs/public-contributions.md#投稿比對自動同步2026-12-06)。不增加套件、付費服務或儲存產品；既有免費額度仍適用。
+
+
+## 2026-12-06 電腦版首頁排列
+
+951px 起，首頁改為上排演算法／作業系統、下排英文置中，三張卡片同寬；首頁文字約放大 15%，沿用日夜與既有節慶樣式。較窄螢幕沿用原排列與字級。首頁英文卡片顯示「暫未開放」並原生停用，保留英文資料、程式及原網址，未新增存取限制；這次只暫停首頁入口。後續恢復入口可回復原連結與文字。

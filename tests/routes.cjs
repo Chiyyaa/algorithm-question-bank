@@ -29,7 +29,7 @@ for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,3
  assert.equal(await page.locator('#sidebarHomeLink').isVisible(),true);await page.locator('#mobileMenuBtn').click();assert.equal(await page.locator('#sidebarHomeLink').isVisible(),false);await page.locator('#mobileMenuBtn').click();assert.equal(await page.locator('#sidebarHomeLink').isVisible(),true);
  await page.locator('[data-panel="units"]').click();assert.equal(await page.locator('[data-unit="treasure"]').count(),0);assert.equal(await page.locator('#batchScope option[value="treasure"]').count(),0);
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')!=='true')await page.locator('#mobileMenuBtn').click();await page.locator('#sidebarHomeLink').click();await page.waitForURL('**/BeMYaeweareaespa/');
- assert.equal(await page.locator('#englishSubjectLink').getAttribute('href'),'./english-Giselle/');
+ assert.equal(await page.locator('#englishSubjectLink').getAttribute('href'),null);assert.equal(await page.locator('#englishSubjectLink').isDisabled(),true);
  await page.locator('#algorithmSubjectBtn').click();await page.locator('.question-card').first().waitFor();assert.ok(page.url().includes(prefix+'algorithm-Karina/?unit=u8'));
  await page.reload();await page.locator('.question-card').first().waitFor();
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
