@@ -56,7 +56,7 @@ Worker 僅優先處理 /api/contributions/*，其他 HTML／CSS／JS／JSON／�
 
 Turnstile 會在伺服器驗證 hostname 與 action。RPC 只授權 service_role，匿名使用者沒有直接寫表權限。每個來源每小時最多 20 批、全站每日最多 1,000 題，單次請求上限約 600 KB／100 題；前端會請內容過大的批次拆分。用每日 HMAC 雜湊作限流鍵，不存原始 IP；限流資料 48 小時後清除。
 
-每次題庫 JSON 更新或友列題整合後，都重新執行 npm run build:contribution-catalog，在 SQL Editor 執行新 catalog.sql，再發布相同題庫版本。它只重建比對用資料，不刪正式題目。deployment.json 的 contributionCatalogRevision 與資料庫版本不一致時，RPC 拒絕新增，避免舊比對資料誤放行重複題。
+舊流程在題庫更新後手動執行 catalog.sql；安裝下節的版本化自動同步後停止這項操作。發布命令先備妥 deployment.json 指定的完整比對版本，投稿 RPC 只接受已完成版本；同步失敗會停止發布。舊版本保留，讓舊站與回復版本仍可投稿。
 
 原有 Workers／Supabase Free 用量仍有上限；不自動升級。免費額度用盡時可能無法投稿，靜態題庫維持可讀。
 
@@ -83,3 +83,44 @@ npm run deploy:check
 -- 將 1234567890 換成已確認要撤下的單一題號。
 update public.public_contributed_questions set visible=false where id=1234567890;
 ```
+
+
+## 投稿比對自動同步（2026-12-06）
+
+### 一次性安裝順序
+
+1. 在既有 Supabase 專案執行 backend/migrations/20261206-versioned-contribution-catalog.sql 一次。先保留目前發布版本；不要重跑初始化。這份交易新增版本表、受限同步 RPC，將目前比對資料複製成可用版本，並讓既有投稿 RPC 依請求版本查表。不改題目、帳號、友列題或投稿歷史；整個交易失敗時不會留下半套結構。已安裝時不要重跑，以查詢驗證為準。
+2. Cloudflare Workers & Pages → algorithm-question-bank → Settings → Build → Build variables and secrets：新增 CATALOG_SYNC_SECRET，類型選 Secret，填既有 Supabase 專案的服務端 Secret key（sb_secret_… 或舊 service_role JWT）。在自己的介面填入，不回傳數值；Worker runtime 現有 Secret 維持原設定。此金鑰有服務端權限，不是只限同步的低權限金鑰。它只供可信任建置；不對外部 PR、分支預覽或本機預覽提供。維持預覽建置關閉。
+3. 原有 main 建置：Build command 維持 npm run build && npm run check:deploy；Deploy command 維持 npm run deploy:cloudflare；Root /。watch paths 至少包含 *.html、js/**、css/**、data/**、images/**、scripts/**、worker/**、backend/migrations/**、tests/**、static-assets.json、package*.json、wrangler.jsonc、.github/workflows/static-site.yml。後續結構遷移仍須人工審閱與安裝；自動同步不執行任意 SQL。
+4. 完成前兩步才推送本次版本。用這次 main 自動建置驗證同步檢查成功，再核對正式 deployment.json 與下方查詢；首次比對版本已由遷移橋接，通常顯示 reused:true。以隔離資料庫測試分段新版本上傳，不發假題到正式站。
+
+Cloudflare 建置與執行時密鑰分開：[官方設定文件](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)。本機人工發布也要由使用者透過私密環境提供 CATALOG_SYNC_SECRET；腳本不讀取 Wrangler 私密設定、不輸出金鑰，也不自動將建置密鑰部署為 Worker binding。
+
+### 發布與失敗處理
+
+- npm run build 及 npm run check:deploy 仍為離線操作，不連正式資料庫。npm run sync:contribution-catalog 只同步，不發布；npm run deploy:cloudflare 先檢查實際輸出，再同步，成功才發布。
+- 版本沿用公開題庫的內容雜湊，所有中文／英文別名與 batch_variants 共用同一份產生邏輯。更新比對演算法或格式時須另行規劃版本升級，不能假設相同資料雜湊代表不同演算法相容。
+- 分段 payload 上限 450 KB；伺服器驗證每段 SHA-256、分段收據與原始筆數後才將版本標為 ready。網路／429／5xx 最多重試三次；已完成分段可安全重試。驗證完成前投稿不能使用該版本。ready 版本不可被同步程序覆寫。
+- 已完成版本只做狀態查詢，不重傳；GitHub Actions 僅做離線測試，正式同步／發布仍由原有 Cloudflare 流程負責。勿在兩平台同時另建發布程序。
+- 同步失敗：Cloudflare 建置失敗、舊站繼續使用自己的完整版本。同步完成但 Wrangler 發布失敗：新舊比對資料並存，舊站仍可投稿；修正後重跑建置會重用已完成版本。
+- 回復：在 Cloudflare 回復先前已發布 Worker 版本，保留其 deployment.json 對應比對版本。回復程式碼後若重新發布，仍用受保護發布腳本；不要刪表或回復資料庫來配合介面回退。
+- 版本比較中繼資料目前保留供回復，不自動刪除。每個題庫新版本會增加 Supabase 儲存用量；一般介面更新不增加版本。定期查看既有 Free 儲存／流量與 Cloudflare Builds 免費額度，接近上限時先停建置並評估清理，不自動升級、不承諾無限免費。清理須先確認沒有部署仍使用該版本。
+
+### 驗證
+
+```sql
+select revision,ready,record_count,input_count,ready_at
+from public.public_catalog_versions order by created_at desc;
+```
+
+將目前 deployment.json 的 contributionCatalogRevision 對應到 ready=true 的列。舊 public_contribution_catalog_state 保留作遷移前快照，不再代表最新版。禁止匿名／登入者直接讀版本表或呼叫同步 RPC；只有 service_role 可呼叫，寫表由受限 SECURITY DEFINER 程序執行。
+
+```text
+npm run build
+npm run build:contribution-catalog
+npm run test:catalog-sync
+npm run check:deploy
+npm run test:contributions
+```
+
+隔離 PGlite 測試涵蓋舊版橋接、匿名／登入拒絕、不可直接改版本、分段雜湊／筆數核對、缺段拒絕、回應遺失後重試、新舊版本並行、全部實際比對資料相同、金鑰不出現在錯誤／日誌、同步失敗不執行發布。這些測試不代表真實 Turnstile 或訪客投稿已在正式環境實測。

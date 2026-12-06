@@ -22,7 +22,7 @@ OS U2～U5 保留題庫，僅退出測驗選單。挖寶單元已從網站入口
 - GitHub 管理唯一原始碼；Cloudflare 使用 static-assets.json 允許清單及 dist 建置結果。
 - Cloudflare Workers Static Assets 直接服務靜態檔；只有 /api/contributions/* 投稿請求優先執行 Worker。投稿使用原 Supabase，不建立 D1、R2、KV 或 Durable Objects。
 - GitHub Pages 僅提供轉址頁，不再發布題庫。Cloudflare 使用根網域；頁面、模組、題庫及圖片皆以相對路徑載入，保留原子路徑相容性測試。
-- Cloudflare 沿用原 Supabase 專案、帳號、資料庫、RLS 與 RPC。部署不執行任何 SQL 遷移，不重建帳號、不重跑 schema。
+- Cloudflare 沿用原 Supabase 專案、帳號、資料庫、RLS 與 RPC。部署不執行 SQL 結構遷移；一次安裝自動同步後，發布時只同步版本化的投稿比對資料，不重建帳號、不重跑 schema。
 - 前端 collaboration-config.js 僅含可公開的 Supabase URL / publishable key；service_role、secret、環境檔、資料庫設定、測試截圖與原始測驗檔不得進入 dist。
 
 ## 建置與本地驗證
@@ -48,7 +48,7 @@ deployment.json 含來源 commit 與各公開檔案 SHA-256，供核對兩平台
 1. 使用者在自己的介面登入 Cloudflare，確認帳號維持 Workers Free；不接受任何付費升級。
 2. 在本機執行 npx wrangler login，使用者自行完成瀏覽器授權。不要把權杖貼到聊天室或提交 Git。
 3. 執行 npm run build、npm run check:deploy、npm run deploy:check。
-4. 執行 npm run deploy:cloudflare，部署名稱固定為 algorithm-question-bank。以命令實際回傳的 workers.dev 網址為準，不猜測帳號子網域。
+4. 完成下方自動同步的一次性設定，再執行 npm run deploy:cloudflare。它先驗證輸出、同步並核對投稿比對版本，成功才呼叫 Wrangler；缺少加密建置密鑰或同步失敗會停止發布。部署名稱固定為 algorithm-question-bank。以命令實際回傳的 workers.dev 網址為準，不猜測帳號子網域。
 5. 把確切正式來源加入下節的 Supabase CORS；保留 Pages 來源。
 6. 核對部署網址的首頁、英文、協作、migration.html、deployment.json 和題庫資源。跨站帳號與協作需人工驗收；對決仍維護，標示未驗證。
 
@@ -160,7 +160,7 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 
 目前兩科共 117 題友列題整合到總題庫：演算法 U5 60 題、作業系統 U2 23 題、U7 32 題、U9 2 題。題號、原題幹、選項、答案、中英文別名及來源保留，舊題目連結沿用；沒有刪除 Supabase 題目或投稿歷史。data/shared-bank-integration.json 只在內容仍與整合快照一致時排除友列顯示，新投稿與後續取代版本繼續顯示。3 題歷史選擇題仍缺完整選項，保留可查答案狀態，不虛構選項、不強行納入測驗。
 
-更新這些題庫後，部署前需先產生並執行 work/public-contribution-setup/catalog.sql，同步投稿去重版本。這份 SQL 只重建比對索引資料，不刪除已公開題目；勿重跑 setup.sql。驗證指令：node tests/bank-integration.cjs。
+這次更新當時採用手動 catalog.sql 同步；安裝下方 2026-12-06 自動同步後，後續更新不再手動執行它，也不重跑 setup.sql。驗證指令：node tests/bank-integration.cjs。
 
 
 作業系統中英合併題的查題規則：中文題幹與英文題幹各自對應同一個總題庫題號，選擇題另保留各語言的完整選項及對應答案（batch_variants），共用程式碼選項沿用；填空題保留單語 question_aliases。匯入其中一種語言即可，不要求中英文同時出現。選項不符、填空格數不同及既有爭議題仍需人工核對。後續增加中英合併題時，應一併提供兩組單語對應資料；不可依語意翻譯猜答案。
@@ -184,3 +184,12 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 ## 2026-12-05 演算法 U11
 
 新增 U11「貪婪演算法」60 題，依單選、複選、填空及相似主題排序，來源題型各 20 題。整理編號 41、53、54 保留原答案但列為爭議題，不自動套用查題答案；59 保留原站對「題幹3個、表格4個物品」的數量提醒。一般填空篩選顯示17題，爭議題篩選另顯示3題。保留來源ID、題幹、選項順序、表格、虛擬碼與大小寫；原站解析建議與原答案分開呈現。開放題庫搜尋及批次查題，演算法測驗仍維持 U7／U8。驗證：node tests/algorithm-u11.cjs。
+
+
+## 2026-12-06 投稿比對自動同步
+
+一次安裝完成後，更新 GitHub main 會由原有 Cloudflare Workers Builds 執行「建置 → 檔案檢查 → 同步比對版本 → 核對完成 → 發布」。首頁、科目網址、友列題及人工整合規則不變；不用每次貼 SQL。一般介面更新若題庫版本未變，只做一次狀態查詢，不重傳題庫。
+
+首次需在既有 Supabase 執行 backend/migrations/20261206-versioned-contribution-catalog.sql 一次，然後在 Cloudflare Settings → Build → Build variables and secrets 設定加密 Secret CATALOG_SYNC_SECRET，使用既有專案的服務端 Secret key。它具有服務端權限，僅交由可信任的 main 建置使用，不是低權限公開金鑰。不要貼入聊天、Git 或公開前端；與 Worker runtime 的 SUPABASE_SECRET_KEY 分開設定。維持預覽建置關閉。
+
+部署命令沿用 npm run deploy:cloudflare；不得改回直接 wrangler deploy 繞過同步檢查。初次安裝順序、watch paths、測試與回復方式見 [自動同步操作](docs/public-contributions.md#投稿比對自動同步2026-12-06)。不增加套件、付費服務或儲存產品；既有免費額度仍適用。

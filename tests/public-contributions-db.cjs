@@ -9,6 +9,7 @@ const root=path.resolve(__dirname,'..');
  const make=(text,answer='甲')=>({question:text,type:'choice',options:['A. 甲','B. 乙'],correct_answer:answer,source_type:'單選'});
  const builtin=make('已存在的題目');
  await db.query(`insert into public.public_contribution_catalog values('os','u9','builtin',public.contribution_key($1,'signature'),public.contribution_key($1,'stem'),public.contribution_key($1,'structure'))`,[builtin]);
+ await db.exec(fs.readFileSync(path.join(root,'backend/migrations/20261206-versioned-contribution-catalog.sql'),'utf8'));
  await db.exec('set role anon');
  await assert.rejects(()=>db.query('select public.submit_public_contribution($1,$2,$3,$4,$5,$6)',[randomUUID(),'os','u9',[make('禁止直接呼叫')],'a'.repeat(64),revision]),/permission denied/);
  await assert.rejects(()=>db.query('insert into public.public_contributed_questions(subject_id,unit_id,content,signature,stem_key,structure_key) values($1,$2,$3,$4,$5,$6)',['os','u9',builtin,'x','x','x']),/permission denied/);

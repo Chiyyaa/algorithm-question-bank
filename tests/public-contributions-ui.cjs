@@ -7,6 +7,7 @@ function fixture(rows){return {q:rows.map((q,i)=>'<div class="question-block"><p
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth to anon,authenticated,service_role;grant execute on function auth.uid() to anon,authenticated;`);
  for(const f of ['schema.sql','migrations/20261017-collaboration-formats-units.sql','migrations/20261030-question-replacement.sql','migrations/20261201-public-contributions.sql'])await db.exec(fs.readFileSync(path.join(root,'backend',f),'utf8'));
  await db.exec(fs.readFileSync(path.join(root,'work/public-contribution-setup/catalog.sql'),'utf8'));
+ await db.exec(fs.readFileSync(path.join(root,'backend/migrations/20261206-versioned-contribution-catalog.sql'),'utf8'));
  const coreURI='data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path.join(root,'js/submission-core.js'))).toString('base64');
  const worker=(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync(path.join(root,'worker/submissions.js'),'utf8').replace("'../js/submission-core.js'",JSON.stringify(coreURI))).toString('base64'))).default;
  let submissions=0;
