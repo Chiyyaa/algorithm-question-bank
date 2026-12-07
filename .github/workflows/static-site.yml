@@ -27,3 +27,4 @@ jobs:
       - run: node tests/algorithm-u9-u10.cjs
       - run: node tests/algorithm-u11.cjs
       - run: npm run test:catalog-sync
+      - run: node tests/explanations.cjs --data-only

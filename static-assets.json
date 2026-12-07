@@ -85,6 +85,9 @@
   "js/submission-core.js",
   "js/units.js",
   "js/utils.js",
+  "js/explanations.js",
+  "css/explanations.css",
+  "data/algorithm-u10-explanations.json",
   "migration.html",
   "css/christmas-home.css",
   "js/christmas-home.js"

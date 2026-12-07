@@ -1,3 +1,4 @@
+import { createExplanationController } from './explanations.js?v=20261207';
 import { mergeQuestionVersions } from './question-versions.js?v=20261030-replace1';
 import { createQuestionLinkController } from './question-links.js?v=20261118-os78';
 import { initPractice } from './practice.js?v=20261125-os-practice';
@@ -109,6 +110,7 @@ function setAnswersShown(shown) {
 const searchInput = document.getElementById("searchInput");
 const list = document.getElementById("questionList");
 const summary = document.getElementById("summary");
+const explanations = createExplanationController(list);
 const questionLinks=createQuestionLinkController({onReady:refreshQuestionLinkView});
 list.addEventListener('click',event=>{if(event.target.closest('[data-retry-question-links]'))questionLinks.retry();});
 function refreshQuestionLinkView(){
@@ -223,6 +225,7 @@ function render() {
             </div>
         </article>`;
     }).join("");
+    explanations.mount({subject:currentSubject?.id,unit:currentUnit?.id,rows:pageItems});
     updateBackToTop();
 }
 
@@ -336,6 +339,7 @@ function selectUnit(unitId) {
     loading = false;
     requestVersion++;
     QUESTIONS.length = 0;
+    explanations.reset();
     answersVisible.clear();
     answersHidden.clear();
     searchInput.value = "";
@@ -370,6 +374,7 @@ function leaveSubject(fromHistory = false) {
     practice.setSubject(null);
     batch.setSubject(null);
     QUESTIONS.length = 0;
+    explanations.reset();
     answersVisible.clear();
     answersHidden.clear();
     document.getElementById("studyShell").hidden = true;
@@ -490,6 +495,7 @@ async function loadQuestionBank() {
             const scroll=window.scrollY;
             const focused=document.activeElement;
             const answerFocus=list.contains(focused)?focused.getAttribute('data-toggle-answer'):null;
+            const explanationFocus=explanations.captureFocus();
             const targetCard=list.querySelector('.batch-target');
             const targetId=targetCard?.dataset.id, targetFocused=focused===targetCard;
             const targetMargin=targetCard?.style.scrollMarginTop;
@@ -520,6 +526,7 @@ async function loadQuestionBank() {
             const restored=targetId?list.querySelector('[data-id="'+targetId+'"]'):null;
             if(restored){restored.classList.add('batch-target');restored.tabIndex=-1;restored.style.scrollMarginTop=targetMargin;if(targetFocused)restored.focus({preventScroll:true});}
             if(answerFocus)list.querySelector('[data-toggle-answer="'+answerFocus+'"]')?.focus({preventScroll:true});
+            explanations.restoreFocus(explanationFocus);
             window.scrollTo({top:scroll,behavior:'instant'});
             revealQuestionTarget(true);
         }

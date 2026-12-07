@@ -1,0 +1,2397 @@
+{
+  "schema": 1,
+  "subject": "algorithm",
+  "unit": "u10",
+  "source": {
+    "name": "Algorithm_U10_60題逐題解析.txt",
+    "sha256": "fbfc4e0e42a68b66739430865eccad6056a7c4b359e9ebf5928e9fec7011f380",
+    "checkedAt": "2026-12-07"
+  },
+  "entries": [
+    {
+      "id": 1,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-1",
+      "questionHash": "292841147a10b4254f34b2b34fd533adf8fee91610563aec48973b6c3e553062",
+      "title": "動態規劃的問題特性",
+      "answerReference": "B：最佳子結構",
+      "sourceTextHash": "e165c3f58e666b5deda9e91959508f699de4f14cdc8ea9662f5a7f2dcc5d8868",
+      "intro": "最佳子結構表示：整體最佳解所使用的子問題解，也必須是對應子問題的最佳解。否則可用更好的子解替換，使整體更好，與原先最佳的假設矛盾。最佳解可能不只一個，也不限定線性問題，更不禁止遞迴。",
+      "steps": []
+    },
+    {
+      "id": 2,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-11",
+      "questionHash": "17c537d17b1b80e34b5c7c257f539161aba3ee2b117f687f575480923c8ad2c5",
+      "title": "六站裝配線：完成組裝並出廠的最少時間",
+      "answerReference": "B：38分",
+      "sourceTextHash": "38c62cc2831dab8252e225018c5202ea83c57c2874e714ec930c40ce58f0e552",
+      "intro": "題組 A：a1=[7, 9, 3, 4, 8, 4]，a2=[8, 5, 6, 4, 5, 7]；e1=2、e2=4；x1=3、x2=2。\n換線時間 t1=[2, 3, 1, 3, 4]（1→2），t2=[2, 1, 2, 2, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+7=9；f2[1]=4+8=12。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(9+9, 12+2+9)=min(18, 23)=18。\n  f2=min(12+5, 9+2+5)=min(17, 16)=16。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(18+3, 16+1+3)=min(21, 20)=20。\n  f2=min(16+6, 18+3+6)=min(22, 27)=22。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(20+4, 22+2+4)=min(24, 28)=24。\n  f2=min(22+4, 20+1+4)=min(26, 25)=25。"
+        },
+        {
+          "title": "第5站",
+          "text": "第5站：\n  f1=min(24+8, 25+2+8)=min(32, 35)=32。\n  f2=min(25+5, 24+3+5)=min(30, 32)=30。"
+        },
+        {
+          "title": "第6站",
+          "text": "第6站：\n  f1=min(32+4, 30+1+4)=min(36, 35)=35。\n  f2=min(30+7, 32+4+7)=min(37, 43)=37。"
+        },
+        {
+          "title": "完成第6站的最小值=min(35, 37)=35，尚未加離開時間。",
+          "text": "完成第6站的最小值=min(35, 37)=35，尚未加離開時間。\n出廠：線1=35+3=38；線2=37+2=39。\n最少出廠時間=min(38, 39)=38。\n最佳路徑：1,S11,S22,S13,S24,S25,S16\n題目「完成組裝」依答案38解讀為已出廠；若只完成第6站、不計離開時間，則為35分。"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-16",
+      "questionHash": "c5343c1c254ad5ddc2f414a001c276609575cbe0b5b5d0a95b31111cfb797142",
+      "title": "六站裝配線：完成第6站的最少時間",
+      "answerReference": "C：35分",
+      "sourceTextHash": "8dda9ba6c20d75d0e2d52479b00335cfbaafae4188cafdffa1eb7553f226f6de",
+      "intro": "題組 A：a1=[7, 9, 3, 4, 8, 4]，a2=[8, 5, 6, 4, 5, 7]；e1=2、e2=4；x1=3、x2=2。\n換線時間 t1=[2, 3, 1, 3, 4]（1→2），t2=[2, 1, 2, 2, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+7=9；f2[1]=4+8=12。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(9+9, 12+2+9)=min(18, 23)=18。\n  f2=min(12+5, 9+2+5)=min(17, 16)=16。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(18+3, 16+1+3)=min(21, 20)=20。\n  f2=min(16+6, 18+3+6)=min(22, 27)=22。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(20+4, 22+2+4)=min(24, 28)=24。\n  f2=min(22+4, 20+1+4)=min(26, 25)=25。"
+        },
+        {
+          "title": "第5站",
+          "text": "第5站：\n  f1=min(24+8, 25+2+8)=min(32, 35)=32。\n  f2=min(25+5, 24+3+5)=min(30, 32)=30。"
+        },
+        {
+          "title": "第6站",
+          "text": "第6站：\n  f1=min(32+4, 30+1+4)=min(36, 35)=35。\n  f2=min(30+7, 32+4+7)=min(37, 43)=37。"
+        },
+        {
+          "title": "完成第6站的最小值=min(35, 37)=35，尚未加離開時間。",
+          "text": "完成第6站的最小值=min(35, 37)=35，尚未加離開時間。\n不能選38；38包含線1離開時間3分。"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-3",
+      "questionHash": "b68f71b22e992208bdf2169a95828d86c2398a7a1b3f935d70775b71a32f61fa",
+      "title": "動態規劃將問題分解為什麼",
+      "answerReference": "D：重疊子問題",
+      "sourceTextHash": "9c3ca2f8789d75e25d5aed66ae7bb4e26a801ba52a84337168d2f22b4f141d8c",
+      "intro": "不同求解分支會需要同一個子問題。把答案存下來，下次直接取用，避免反覆重算。例如F(5)與F(4)都會用到F(3)。獨立子問題通常較符合分治法的典型情況。",
+      "steps": []
+    },
+    {
+      "id": 5,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-5",
+      "questionHash": "f857aedc2da4dea25c00ddc449516b7f7d4b8766a8096e24c4fa62514a63de61",
+      "title": "動態規劃的兩種計算方向",
+      "answerReference": "D：由下而上與由上而下",
+      "sourceTextHash": "142e8867058de3bac2a19f1c83ef3bd3fdc1eef81ce6e165344b35724192ae6f",
+      "intro": "由上而下：以遞迴提出需求，搭配記憶化，每個狀態第一次才計算。由下而上：先初始化小問題，用迴圈依依賴關係填表。只有遞迴而沒有保存重複狀態，不能因此就稱為有效率的動態規劃。",
+      "steps": []
+    },
+    {
+      "id": 6,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-6",
+      "questionHash": "1ab6225ae3bd66d2ddcaecab95c4c80fd184b02d5f3eb0d0bbf6c30035e3afba",
+      "title": "填表屬於開發流程哪個步驟",
+      "answerReference": "B：計算最佳解數值",
+      "sourceTextHash": "3ebbdc1748f292c5dc17632d9059a9e8a15f21bf751d6866df8980e03dd41d51",
+      "intro": "遞迴式是規則，填表是實際套用規則得到每個狀態的最佳值。之後若要知道選了哪些物品或經過哪條路，再利用切點或前驅回溯，才是建構解。",
+      "steps": []
+    },
+    {
+      "id": 7,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-8",
+      "questionHash": "f87f02422c4f4df74e30a8cf6aa36d12ceef155384ff2ca1ed59c4f555a106ea",
+      "title": "bottom-up的意義",
+      "answerReference": "D：先解出小問題再合併",
+      "sourceTextHash": "9ef19d41de13ad8a3eb8e5669bf6916aa5c66480b2a2482ca3901e42a38fd99e",
+      "intro": "計算某狀態前，它依賴的子狀態要已完成。例如矩陣鏈先算長度2，再算3、4；不是先算整條鏈，再憑空使用尚未求出的子鏈成本。",
+      "steps": []
+    },
+    {
+      "id": 8,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-11",
+      "questionHash": "bcab4539e781851170d34e58da5e43d55dddacc09200e770ab86a1ea0af8913d",
+      "title": "課本裝配線的線數與站數",
+      "answerReference": "B：2線n站",
+      "sourceTextHash": "907d65566b48c5a165b900b7f56baada8eb3a95ead7aaf98511b40449ead945c",
+      "intro": "共有兩條裝配線，每條線有n個工作站；每個階段j選擇其中一線的第j站。每條路徑完成n個工作站，不是把兩線的2n站全部做完。",
+      "steps": []
+    },
+    {
+      "id": 9,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-12",
+      "questionHash": "a26e66e5d24e66d7e7b8d133eabf66e1394efaf90cad61575d99c2b559648abd",
+      "title": "動態規劃與貪婪演算法",
+      "answerReference": "B：動態規劃考慮所有選項",
+      "sourceTextHash": "392b3fee994cac20808ce48d2b897f77b4083ab359001322a2d3eb8d444cd34e",
+      "intro": "這裡「所有選項」指遞迴式中可能形成最優解的合法決策，並以已保存的子問題答案比較。並非一定列舉全部完整解。貪婪通常直接固定當下認為最好的決策；需要額外證明貪婪選擇性質，才能保證整體最優。",
+      "steps": []
+    },
+    {
+      "id": 10,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-15",
+      "questionHash": "2497904c853fac89109cee51f3166eb1b6bc62bf0e18444b1dffa4e551812ea4",
+      "title": "動態規劃求解最後一步",
+      "answerReference": "D：建構最佳解",
+      "sourceTextHash": "a9925b95fb88e14b130971cebff11cd70fbc6a0f523b318649eb2c8252e22960",
+      "intro": "先有最佳數值，再依決策紀錄回溯。例如裝配線先算最少出廠時間，再由最後選哪條線反推各站路線。如果只問數值，實作上可以省略回溯，但題目問的是完整四步流程。",
+      "steps": []
+    },
+    {
+      "id": 11,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-2",
+      "questionHash": "efa46d0265d34d44ef4fd154dedbb5e6c84cbc49a6eebf22cf299c570d2685a3",
+      "title": "動態規劃與分治的主要差異",
+      "answerReference": "A：子問題是否重疊",
+      "sourceTextHash": "f9c67a30f6df3a3d8c7a0f480bc3bd73992fd0dc2184c747af076f29fe28c3d3",
+      "intro": "典型分治把大問題切成可分別處理的子問題；動態規劃利用重疊狀態，避免同一狀態反覆求解。速度、空間與編碼難度因具體問題而變，並不是此分類的根本判準。",
+      "steps": []
+    },
+    {
+      "id": 12,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-4",
+      "questionHash": "298864b04ab350b42efdbe6f75b49c59130263a9b93e9b23d8cbb0d4dab4f4d4",
+      "title": "不具最佳子結構時",
+      "answerReference": "D：無法用動態規劃（就目前最佳化狀態定義而言）",
+      "sourceTextHash": "17044b2f4ade086ee9b21319a6f1f6210b7819e82e0e01f80cb45033fcc1851b",
+      "intro": "若目前狀態漏掉重要限制，只保留一個子問題最佳值，可能丟掉整體真正需要的資訊，因此不能直接套用該最佳化遞迴。注意：重新擴充狀態後，有時可恢復最佳子結構；而DP也可處理計數、可行性問題。題目D是課本最佳化語境的簡化，不能推出該問題永遠無法用任何DP。",
+      "steps": []
+    },
+    {
+      "id": 13,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-8",
+      "questionHash": "4a880ed0bb5cb4e4aff77664e149da280640a94a5b5342aa1ef4821b6de4246e",
+      "title": "動態規劃通常應用的問題",
+      "answerReference": "C：最佳化問題",
+      "sourceTextHash": "5f0b7c4128304afeb0f71440df4456fde7af51d5348988f0102f0bc730ef448c",
+      "intro": "常見目標有最小成本、最短時間、最大價值或最長序列。重點是定義狀態，再由子問題建立整體解。DP也能計數與判斷可行性，但在本題選項中最佳化最符合課本範圍。",
+      "steps": []
+    },
+    {
+      "id": 14,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-1",
+      "questionHash": "ae0288700030d4b0a7395bd42eb6d64856ebb3abc5ed07e03cfa1bc7232dcd41",
+      "title": "六站裝配線：完成第2站",
+      "answerReference": "B：16分",
+      "sourceTextHash": "4d6ca442b10a85424893a35a0ce819f959756772860f6e6f2eabdf2d7e6eee0c",
+      "intro": "題組 A：a1=[7, 9, 3, 4, 8, 4]，a2=[8, 5, 6, 4, 5, 7]；e1=2、e2=4；x1=3、x2=2。\n換線時間 t1=[2, 3, 1, 3, 4]（1→2），t2=[2, 1, 2, 2, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+7=9；f2[1]=4+8=12。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(9+9, 12+2+9)=min(18, 23)=18。\n  f2=min(12+5, 9+2+5)=min(17, 16)=16。"
+        },
+        {
+          "title": "完成第2站的最小值=min(18, 16)=16，尚未加離開時間。",
+          "text": "完成第2站的最小值=min(18, 16)=16，尚未加離開時間。\n最佳值在線2：直接從線2完成第1與第2站，4+8+5=17；改從線1經第1站換到線2，2+7+2+5=16。"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-3",
+      "questionHash": "4699226ee17dfe853178ef4531061e50c3bf6fba6f1cada9931ee7edaeced43f",
+      "title": "四站裝配線B：完成第4站",
+      "answerReference": "D：25分",
+      "sourceTextHash": "b0c5d28e8cc65fc5813a6d1bf9ffd36dfce3b07280c941aa849d1e0fe682b3da",
+      "intro": "題組 B：a1=[5, 8, 4, 7]，a2=[7, 3, 9, 4]；e1=3、e2=2；x1=2、x2=4。\n換線時間 t1=[4, 2, 3]（1→2），t2=[2, 5, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=3+5=8；f2[1]=2+7=9。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(8+8, 9+2+8)=min(16, 19)=16。\n  f2=min(9+3, 8+4+3)=min(12, 15)=12。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(16+4, 12+5+4)=min(20, 21)=20。\n  f2=min(12+9, 16+2+9)=min(21, 27)=21。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(20+7, 21+1+7)=min(27, 29)=27。\n  f2=min(21+4, 20+3+4)=min(25, 27)=25。"
+        },
+        {
+          "title": "完成第4站的最小值=min(27, 25)=25，尚未加離開時間。",
+          "text": "完成第4站的最小值=min(27, 25)=25，尚未加離開時間。\n27是在線1完成第4站的最少值；25是在線2完成第4站的值。29才是加入離開時間後的出廠最少值。"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-7",
+      "questionHash": "95f949e466e03fe8f10b1820add299f6fd6a2a2fba1ffc0c329b27187be757d0",
+      "title": "動態規劃開發第一步",
+      "answerReference": "A：刻畫最佳解結構",
+      "sourceTextHash": "238f7be0b65eaffc6e8b3b9dfb4ef88b6aa0a0263b80323a24f4b6458579beb1",
+      "intro": "先弄清楚整體最佳解如何由子問題最佳解組成，例如到達某線第j站，只會來自上一站同線或另一線。確認結構後，才能定義狀態、遞迴式與填表順序。",
+      "steps": []
+    },
+    {
+      "id": 17,
+      "sourceId": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-2",
+      "questionHash": "7a08b6c2b40eea98de81aae7c1d6dd76fc78e648796d66860c45dffdfe6b7013",
+      "title": "儲存子問題解提升效能",
+      "answerReference": "A：記憶化",
+      "sourceTextHash": "8948a67570c892c9677cb9bcc4d83cf7b7da7eb146d56d1fb42f5bf140518045",
+      "intro": "以狀態為索引存下已算結果。再次遇到相同狀態，先查表而不重新展開遞迴。空間用來換取減少重複計算，通常以陣列或雜湊表實作。",
+      "steps": []
+    },
+    {
+      "id": 18,
+      "sourceId": "community-112c8eca-c416-42c6-b7e0-e7ff5f246c01-2",
+      "questionHash": "056bdb43003f91af5ec694c85301962298f33040add3ff1986c43ed3814f1dc4",
+      "title": "四站裝配線B：完成第2站",
+      "answerReference": "C：12分",
+      "sourceTextHash": "d1319fab842e85b4101497eb80e090f05ddb112cdbfe898bfab48414d2b6dcbc",
+      "intro": "題組 B：a1=[5, 8, 4, 7]，a2=[7, 3, 9, 4]；e1=3、e2=2；x1=2、x2=4。\n換線時間 t1=[4, 2, 3]（1→2），t2=[2, 5, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=3+5=8；f2[1]=2+7=9。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(8+8, 9+2+8)=min(16, 19)=16。\n  f2=min(9+3, 8+4+3)=min(12, 15)=12。"
+        },
+        {
+          "title": "完成第2站的最小值=min(16, 12)=12，尚未加離開時間。",
+          "text": "完成第2站的最小值=min(16, 12)=12，尚未加離開時間。\n12來自線2直接前進：e2+a2[1]+a2[2]=2+7+3=12，沒有換線成本。"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "sourceId": "community-d2c1f4b3-8d56-47e6-8797-6a55631c4c5e-2",
+      "questionHash": "ec4a7983d67533ada66f574888a8d9af2286c04819cf45b548d37886ca5f35dc",
+      "title": "裝配線移動到另一線的時間",
+      "answerReference": "D：轉換成本",
+      "sourceTextHash": "16a5066000b3d5f279961b685135077b42aeb93e755b8d6128427dccd749cb31",
+      "intro": "t1[j]表示從線1的第j-1站換到線2的第j站；t2[j]則反方向。留在同一線不加這筆換線成本。注意t1的1是出發線，並非目的線。",
+      "steps": []
+    },
+    {
+      "id": 20,
+      "sourceId": "community-17ae29c9-8137-4dfa-a3df-b9f177bc0554-1",
+      "questionHash": "fc329f248755cc869044b0534df857eeb768bcf2c1b6c3821bfabda9295ea7b4",
+      "title": "六站裝配線：完成第4站",
+      "answerReference": "A：24分",
+      "sourceTextHash": "f04a9a1ac5f93006b750a0f60e90ad5b23c25260474d5bb654fd0359b949266c",
+      "intro": "題組 A：a1=[7, 9, 3, 4, 8, 4]，a2=[8, 5, 6, 4, 5, 7]；e1=2、e2=4；x1=3、x2=2。\n換線時間 t1=[2, 3, 1, 3, 4]（1→2），t2=[2, 1, 2, 2, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+7=9；f2[1]=4+8=12。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(9+9, 12+2+9)=min(18, 23)=18。\n  f2=min(12+5, 9+2+5)=min(17, 16)=16。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(18+3, 16+1+3)=min(21, 20)=20。\n  f2=min(16+6, 18+3+6)=min(22, 27)=22。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(20+4, 22+2+4)=min(24, 28)=24。\n  f2=min(22+4, 20+1+4)=min(26, 25)=25。"
+        },
+        {
+          "title": "完成第4站的最小值=min(24, 25)=24，尚未加離開時間。",
+          "text": "完成第4站的最小值=min(24, 25)=24，尚未加離開時間。\n比較兩條線完成第4站的累計最佳值24與25，選24。不是只比較第4站本身的處理時間。"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-12",
+      "questionHash": "3c5a57746f666125a1fa2fb1160cbcf8d08bed769266b16b3fe25d8d8dcc2f51",
+      "title": "裝配線排程通常輸出什麼",
+      "answerReference": "AC：最小總花費、各站點最佳路線",
+      "sourceTextHash": "edfa11d016a22a1918a784e8a4649b06770b1f7f9f7bed337de51be32247a425",
+      "intro": "求解先輸出最小總時間（選項A以花費泛稱成本），需要完整排程時再回溯路線。每站原始處理時間是輸入，不是演算法主要求出的結果；產品品質也不是本模型的目標。",
+      "steps": []
+    },
+    {
+      "id": 22,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-13",
+      "questionHash": "ef7e0bf2c6ad02eef3022084a959778284d64157258c1439bd827af4ab0c1301",
+      "title": "五矩陣鏈：最優括號化與總成本",
+      "answerReference": "ABD：兩種所列括號化均最優，78次",
+      "sourceTextHash": "98ad8eb6a7397aeaa17c034ba366241d2c0c33a78c9834e6a160500e43e40202",
+      "intro": "維度向量 p=[3, 3, 2, 2, 3, 4]。\n令 m[i,j] 為第i至第j個矩陣相乘的最少純量乘法次數；單一矩陣 m[i,i]=0。\n切在 k 時：q=m[i,k]+m[k+1,j]+p[i-1]×p[k]×p[j]。\n前兩項是左右子鏈成本，最後一項是把兩個結果矩陣相乘的成本。先算短鏈，再算長鏈。",
+      "steps": [
+        {
+          "title": "AB",
+          "text": "AB：\n  A | B：0+0+3×3×2=18。\n  m[1,2]=18；最佳切點 k=[1]。",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "title": "BC",
+          "text": "BC：\n  B | C：0+0+3×2×2=12。\n  m[2,3]=12；最佳切點 k=[2]。",
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "CD",
+          "text": "CD：\n  C | D：0+0+2×2×3=12。\n  m[3,4]=12；最佳切點 k=[3]。",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "DE",
+          "text": "DE：\n  D | E：0+0+2×3×4=24。\n  m[4,5]=24；最佳切點 k=[4]。",
+          "cells": [
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "title": "ABC",
+          "text": "ABC：\n  A | BC：0+12+3×3×2=30。\n  AB | C：18+0+3×2×2=30。\n  m[1,3]=30；最佳切點 k=[1, 2]。",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "BCD",
+          "text": "BCD：\n  B | CD：0+12+3×2×3=30。\n  BC | D：12+0+3×2×3=30。\n  m[2,4]=30；最佳切點 k=[2, 3]。",
+          "cells": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "CDE",
+          "text": "CDE：\n  C | DE：0+24+2×2×4=40。\n  CD | E：12+0+2×3×4=36。\n  m[3,5]=36；最佳切點 k=[4]。",
+          "cells": [
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "title": "ABCD",
+          "text": "ABCD：\n  A | BCD：0+30+3×3×3=57。\n  AB | CD：18+12+3×2×3=48。\n  ABC | D：30+0+3×2×3=48。\n  m[1,4]=48；最佳切點 k=[2, 3]。",
+          "cells": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "BCDE",
+          "text": "BCDE：\n  B | CDE：0+36+3×2×4=60。\n  BC | DE：12+24+3×2×4=60。\n  BCD | E：30+0+3×3×4=66。\n  m[2,5]=60；最佳切點 k=[2, 3]。",
+          "cells": [
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "title": "ABCDE",
+          "text": "ABCDE：\n  A | BCDE：0+60+3×3×4=96。\n  AB | CDE：18+36+3×2×4=78。\n  ABC | DE：30+24+3×2×4=78。\n  ABCD | E：48+0+3×3×4=84。\n  m[1,5]=78；最佳切點 k=[2, 3]。",
+          "cells": [
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "title": "逐一核對選項",
+          "text": "逐一核對選項："
+        },
+        {
+          "title": "A",
+          "text": "A：((AB)C)(DE)：AB=3×3×2=18；(AB)C=3×2×2=12；DE=2×3×4=24；最後3×2與2×4相乘=24。總計18+12+24+24=78，正確。"
+        },
+        {
+          "title": "B",
+          "text": "B：(AB)((CD)E)：AB=18；CD=2×2×3=12；(CD)E=2×3×4=24；最後3×2與2×4相乘=24。總計18+12+24+24=78，正確。"
+        },
+        {
+          "title": "C",
+          "text": "C：87不是全局最小值，錯誤。D：最小值78，正確。"
+        },
+        {
+          "title": "最佳括號化可以不只一種；若程式只在q<m時更新s表，通常只記下第一個同成",
+          "text": "最佳括號化可以不只一種；若程式只在q<m時更新s表，通常只記下第一個同成本切點，不代表其他同成本括號化錯誤。"
+        }
+      ],
+      "table": {
+        "kind": "matrix",
+        "caption": "矩陣鏈成本表 m[i,j]：只顯示目前已推導的格子",
+        "corner": "i ／ j",
+        "columns": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          {
+            "label": "1",
+            "values": [
+              0,
+              18,
+              30,
+              48,
+              78
+            ]
+          },
+          {
+            "label": "2",
+            "values": [
+              null,
+              0,
+              12,
+              30,
+              60
+            ]
+          },
+          {
+            "label": "3",
+            "values": [
+              null,
+              null,
+              0,
+              12,
+              36
+            ]
+          },
+          {
+            "label": "4",
+            "values": [
+              null,
+              null,
+              null,
+              0,
+              24
+            ]
+          },
+          {
+            "label": "5",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              0
+            ]
+          }
+        ],
+        "dimensions": [
+          3,
+          3,
+          2,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-15",
+      "questionHash": "01e33934fad617958976931d19fabff5b1a042fca48a4a4fc792b4f70d25c096",
+      "title": "最佳子結構的敘述",
+      "answerReference": "嚴謹建議AC；D需釐清語意",
+      "sourceTextHash": "d2cb9619001782b717336bf357bc70b8796dc15a25edbd0889fc5b481c3d0dbb",
+      "notice": "題庫原答案：ACD。\n解析檔判讀：嚴謹建議AC；D需釐清語意。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "A正確：整體最佳解包含對應子問題的最佳解。\nB錯誤：不是所有問題在任意狀態定義下都具備這種結構。\nC正確：對課本討論的最佳化DP而言，這是建立正確遞迴的重要前提。\nD「可透過局部優化達到全局最優」容易被理解為每次貪婪選擇就能保證最優，這不能只由最佳子結構推出。\n例如不可切割的0/1背包具最佳子結構，但依每公斤價值依序拿取並不普遍正確；仍需比較不同選擇形成的狀態。\n若D原意只是「比較並組合各種決策所對應的最佳子問題解」，則可接受此寬鬆說法。建議網站將D改成這句明確敘述後，再把D列為正解。",
+      "steps": []
+    },
+    {
+      "id": 24,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-17",
+      "questionHash": "4734681b0d9c4fa1114984f590036060d2b077ab6b897c204796ee4657598593",
+      "title": "五矩陣鏈：BCD、ABC、BCDE、CDE的最少次數",
+      "answerReference": "BCD（選項字母B、C、D）",
+      "sourceTextHash": "863b9fc37eb238e7ecf868b8a74e1464a288e1cbaa44e401ef899b0c3a792c5f",
+      "intro": "維度：A=3×3，B=3×2，C=2×2，D=2×3，E=3×4。",
+      "steps": [
+        {
+          "title": "先算",
+          "text": "先算：AB=18、BC=12、CD=12、DE=24。"
+        },
+        {
+          "title": "A",
+          "text": "A：BCD有兩種括號：\n  (BC)D=12+3×2×3=30。\n  B(CD)=12+3×2×3=30。\n  最小30，不是36，A錯。"
+        },
+        {
+          "title": "B",
+          "text": "B：ABC：A(BC)=12+3×3×2=30；(AB)C=18+3×2×2=30，B對。"
+        },
+        {
+          "title": "D",
+          "text": "D：CDE：C(DE)=24+2×2×4=40；(CD)E=12+2×3×4=36，D對。"
+        },
+        {
+          "title": "C",
+          "text": "C：BCDE分三種外層切點：\n  B | CDE：0+36+3×2×4=60。\n  BC | DE：12+24+3×2×4=60。\n  BCD | E：30+0+3×3×4=66。\n  最小60，C對。複選答案的BCD是字母，勿誤認為只指矩陣乘積BCD。"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-21",
+      "questionHash": "5cb4f0bd9ce2c6ebd9f5d06514d9e725a7880c416e28a41ca8c6b586837f1e8e",
+      "title": "哪些問題適用動態規劃",
+      "answerReference": "ACD：0/1背包、矩陣鏈乘法、LCS",
+      "sourceTextHash": "692356a9eecd13a0abc09b1e449971b5151be89062a3ba8feacc3a08dad921dd",
+      "intro": "0/1背包：比較不取物品、取物品後剩餘容量的最佳值。\n矩陣鏈：比較所有外層切點，加上左右子鏈的最佳成本。\nLCS：比較字元是否相同，以及縮短前綴後的子問題。\n快速排序是典型分治；左右區段分開排序，通常沒有大量相同狀態需要重複求解，因此本題不選B。",
+      "steps": []
+    },
+    {
+      "id": 26,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-7",
+      "questionHash": "a50984e55067c3e46d53697ee40c358cee72035b5c860e3768bfcd12e88c16da",
+      "title": "裝配線的關鍵輸入",
+      "answerReference": "ABCD",
+      "sourceTextHash": "ce4a4b6268383b5561620a4b7c0056a2992e048de78e1dc5539a69263caabc39",
+      "intro": "每站處理時間決定在站點花多久；換線時間決定是否值得改走另一線；進入時間決定初值f1[1]與f2[1]；離開時間決定最後比較f1[n]+x1與f2[n]+x2。四者皆會影響最佳結果。",
+      "steps": []
+    },
+    {
+      "id": 27,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-9",
+      "questionHash": "d1b1de395efcbc064e5c153e8f0a6327fee6ff821117b6b1fa1a9b6e3f344be0",
+      "title": "PRINT_LCS兩處空格",
+      "answerReference": "BD：C處print x_i；B處PRINT_LCS(b,X,i-1,j)",
+      "sourceTextHash": "d8521dfb3edaab296a4fa3f3f9f41087b1dc0257cc73e96cdd5db2189f234e2c",
+      "intro": "",
+      "steps": [
+        {
+          "title": "LU表示x_i與y_j匹配，先遞迴到[i-1,j-1]找前面的答案，返回",
+          "text": "LU表示x_i與y_j匹配，先遞迴到[i-1,j-1]找前面的答案，返回後再print x_i，順序才正確。"
+        },
+        {
+          "title": "U表示此格最佳長度來自上方，因此遞迴到[i-1,j]，此步不印字元。",
+          "text": "U表示此格最佳長度來自上方，因此遞迴到[i-1,j]，此步不印字元。"
+        },
+        {
+          "title": "L則到[i,j-1]。A把該印字的位置誤寫成另一個遞迴；C增加i，並不符",
+          "text": "L則到[i,j-1]。A把該印字的位置誤寫成另一個遞迴；C增加i，並不符合向左上邊界回溯的方向。"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-10",
+      "questionHash": "ea10f67ae71aca5e15e2b32b286aa91d2143b14f4147212b036682864ee17a52",
+      "title": "五矩陣鏈：指定外層切割的成本",
+      "answerReference": "BCD（選項字母B、C、D）",
+      "sourceTextHash": "946093637f18b505622624d97211c547b06fbb3287279b776f292c228e0e4c2d",
+      "intro": "題目列的是指定外層切法；內部尚未括號化的子鏈要先取最少成本。",
+      "steps": [
+        {
+          "title": "A",
+          "text": "A：((BC)(DE))：BC=12、DE=24，兩個結果為3×2與2×4，最後成本24。總計12+24+24=60，不是66。"
+        },
+        {
+          "title": "B",
+          "text": "B：A(BCD)：BCD內部最佳30，結果3×3，A為3×3，所以30+3×3×3=57，正確。"
+        },
+        {
+          "title": "C",
+          "text": "C：(AB)(CD)：AB=18、CD=12，結果3×2與2×3，最後3×2×3=18；總計48，正確。"
+        },
+        {
+          "title": "D",
+          "text": "D：B(CDE)：CDE最佳36，結果2×4；B為3×2，最後3×2×4=24；總計60，正確。"
+        },
+        {
+          "title": "這些式子涵蓋的子鏈不同，不能把不同子鏈的數字直接拿來比較全ABCDE的最",
+          "text": "這些式子涵蓋的子鏈不同，不能把不同子鏈的數字直接拿來比較全ABCDE的最佳值。"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-14",
+      "questionHash": "bc596009bedb0a33012e0a44d501c04d0987e425e90f891dbcc0497415c19546",
+      "title": "記憶化的優點",
+      "answerReference": "BCD（D屬常見實作優點，非嚴格效能保證）",
+      "sourceTextHash": "9d98f82874695d8af7d3660d6d531f52ea3101253e0b6b8d6a2440d791405571",
+      "intro": "B：已算過的狀態直接查表，避免重複計算。\nC：當原遞迴有大量重疊子問題，通常可大幅改善時間效率。\nD：可沿用自然的遞迴式，只增加查表與存表，因此在此語境可視為簡化實作；它不一定讓所有程式都更簡單。\nA錯：記憶化通常仍使用遞迴，不會自動取消遞迴。效能改善也需要把完整狀態當作鍵；漏掉參數可能取到不相容的答案。",
+      "steps": []
+    },
+    {
+      "id": 30,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-16",
+      "questionHash": "5ec7ffbf3359ad15b35a07b14d64539259a1e529999ffc872997399199be51c1",
+      "title": "填表順序的要求",
+      "answerReference": "AD：滿足依賴、由小到大",
+      "sourceTextHash": "15e629076d55610d9430e098ec9efef7b099e566c494940d52c2ee0aca37213a",
+      "intro": "若m[i,j]依賴較短矩陣鏈，就先算較短鏈；LCS的c[i,j]依賴上、左、左上，便要確保這些格子先完成。可能有不只一種合法順序，但不能任意忽略依賴。因此B、C不適合本題。",
+      "steps": []
+    },
+    {
+      "id": 31,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-5",
+      "questionHash": "93d19ab60c65a1c09ea9e79a38451d49f5fb97a487c01e2e221324ca6637a670",
+      "title": "bottom-up的優點",
+      "answerReference": "ACD",
+      "sourceTextHash": "145af99bf8897696c96a565b89be35a08c8805d01846b9655cc055f274b70210",
+      "intro": "用迴圈填表，可避免一般遞迴函數呼叫與堆疊管理開銷；填表順序明確，也方便寫成迭代形式。B「適用於所有問題」過度絕對。某些情況只有少數狀態會被用到，由上而下記憶化反而可少算許多無關狀態。",
+      "steps": []
+    },
+    {
+      "id": 32,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-6",
+      "questionHash": "13dc093014f9f58b6d3e55ce79507a2a72ef4d1d64445bba53043fc18c5b5eee",
+      "title": "動態規劃的典型條件",
+      "answerReference": "AC：最佳子結構、子問題重疊",
+      "sourceTextHash": "91126edcd400d967f6fe1d497d71b30d725e239f70a0ab387061b33d0ce84ab9",
+      "intro": "最佳子結構支持用子問題最優值構成整體最優值；重疊子問題使存表能節省重算。B的獨立子問題屬典型分治情況。D錯：狀態依賴必須可被有序求值，不能靠永無止境的遞迴得到答案。",
+      "steps": []
+    },
+    {
+      "id": 33,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-7",
+      "questionHash": "fd7ea984f085531e9d284e6184ff81e9fee366eace02bad591f103ee56af6c59",
+      "title": "五矩陣鏈：固定外層括號的最少成本",
+      "answerReference": "C：((ABCD)E)最少84次",
+      "sourceTextHash": "7325e833ebd6666003eb7782863f8a209cca8fe88281e50c46849feb871546aa",
+      "notice": "題庫原答案：AC。\n解析檔判讀：C：((ABCD)E)最少84次。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "仍使用p=[3,3,2,2,3,4]。",
+      "steps": [
+        {
+          "title": "先求ABCD",
+          "text": "先求ABCD：\n  A | BCD：0+30+3×3×3=57。\n  AB | CD：18+12+3×2×3=48。\n  ABC | D：30+0+3×2×3=48。"
+        },
+        {
+          "title": "所以m[1,4]=48，ABCD結果為3×3。",
+          "text": "所以m[1,4]=48，ABCD結果為3×3。"
+        },
+        {
+          "title": "A與C都是((ABCD)E)，必須取ABCD的最佳成本",
+          "text": "A與C都是((ABCD)E)，必須取ABCD的最佳成本：48+3×3×4=84。因此C正確、A的96錯誤。"
+        },
+        {
+          "title": "B",
+          "text": "B：((ABC)(DE))=30+24+3×2×4=78，不是89。"
+        },
+        {
+          "title": "D",
+          "text": "D：((AB)(CDE))=18+36+3×2×4=78，不是87。"
+        },
+        {
+          "title": "96其實是另一個切法A(BCDE)",
+          "text": "96其實是另一個切法A(BCDE)：60+3×3×4=96，不能放到((ABCD)E)名下。"
+        },
+        {
+          "title": "84只是在「最後一定先合成ABCD再乘E」限制下的最小值；全ABCDE最",
+          "text": "84只是在「最後一定先合成ABCD再乘E」限制下的最小值；全ABCDE最佳值仍是78。"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "sourceId": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-1",
+      "questionHash": "bf8fdd03c7975e31930badae9e6613b91119eb4619f02ade56859a17fbf2779d",
+      "title": "MATRIX_CHAIN_ORDER迴圈與複雜度",
+      "answerReference": "ABCD",
+      "sourceTextHash": "4844d03068c501b341b25d516c6881c1ac92f8edafac779aeaa4d4bd8598ec1c",
+      "intro": "",
+      "steps": [
+        {
+          "title": "完整迴圈",
+          "text": "完整迴圈：\nfor l = 2 to n\n  for i = 1 to n-l+1\n    j = i+l-1\n    m[i,j] = infinity\n    for k = i to j-1\n      q = m[i,k]+m[k+1,j]+p[i-1]*p[k]*p[j]\n      if q < m[i,j]\n        m[i,j] = q\n        s[i,j] = k"
+        },
+        {
+          "title": "理由",
+          "text": "理由：l是子鏈長度；長度1的m[i,i]=0已初始化，所以l從2開始。"
+        },
+        {
+          "title": "由j=i+l-1<=n，可推出i<=n-l+1。",
+          "text": "由j=i+l-1<=n，可推出i<=n-l+1。"
+        },
+        {
+          "title": "切點k至少是i、最多j-1，才能保證左右子鏈各有至少一個矩陣。",
+          "text": "切點k至少是i、最多j-1，才能保證左右子鏈各有至少一個矩陣。"
+        },
+        {
+          "title": "共有Theta(n²)個區間，每個至多嘗試O(n)個切點，總時間Thet",
+          "text": "共有Theta(n²)個區間，每個至多嘗試O(n)個切點，總時間Theta(n³)，所以O(n³)正確；m與s的儲存空間Theta(n²)。"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "sourceId": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-3",
+      "questionHash": "ed3d0376fa4a79f1c5ab3879bab6078ff48a6cc9bc70bf4d744f536e34118090",
+      "title": "LCS_LENGTH錯誤選項辨識",
+      "answerReference": "D：CCC是c[i,j-1]",
+      "sourceTextHash": "da6503afab228bb77490a1046a97cb8c00a135973d4457745c752a5284d7b860",
+      "notice": "題庫原答案：CD。\n解析檔判讀：D：CCC是c[i,j-1]。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "",
+      "steps": [
+        {
+          "title": "AAA = c[i-1,j-1]+1",
+          "text": "AAA = c[i-1,j-1]+1"
+        },
+        {
+          "title": "BBB = c[i,j-1]",
+          "text": "BBB = c[i,j-1]"
+        },
+        {
+          "title": "CCC = c[i,j-1]",
+          "text": "CCC = c[i,j-1]"
+        },
+        {
+          "title": "DDD = c and b（本題沿用回傳長度表與方向表的版本）",
+          "text": "DDD = c and b（本題沿用回傳長度表與方向表的版本）"
+        },
+        {
+          "title": "理由",
+          "text": "理由：字元相同，可將該字元接在兩個較短前綴的LCS後，因此左上值加1。"
+        },
+        {
+          "title": "字元不同，應比較上方c[i-1,j]與左方c[i,j-1]。上方較大或相",
+          "text": "字元不同，應比較上方c[i-1,j]與左方c[i,j-1]。上方較大或相等取上方，否則取左方。"
+        },
+        {
+          "title": "方向表b負責回溯，長度表c負責記錄數值；只回傳b不是這份完整虛擬碼預期的",
+          "text": "方向表b負責回溯，長度表c負責記錄數值；只回傳b不是這份完整虛擬碼預期的回傳內容。"
+        },
+        {
+          "title": "逐項判讀",
+          "text": "逐項判讀：A的AAA少了左上+1，錯；B把回傳值寫成單一格運算，錯；C把BBB寫成上方，會使判斷變成「上方>=上方」，永遠成立，錯；D正確。"
+        },
+        {
+          "title": "反例",
+          "text": "反例：X=AB、Y=ACB，在[1,2]比較A與C；上方c[0,2]=0，左方c[1,1]=1。正確應取左方1；若BBB錯填上方，因0>=0成立，就錯取上方0。"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-5",
+      "questionHash": "1daa68bb1d2dd0df351dc8907d109b9d779f744ab4e770054a2012a3cd35c8ba",
+      "title": "LCS_LENGTH正確空格",
+      "answerReference": "ABD",
+      "sourceTextHash": "5a8117be27bc29254380b7aa62a5bbb8e4ba80896749295ad5ac584892b6f4e6",
+      "intro": "",
+      "steps": [
+        {
+          "title": "AAA = c[i-1,j-1]+1",
+          "text": "AAA = c[i-1,j-1]+1"
+        },
+        {
+          "title": "BBB = c[i,j-1]",
+          "text": "BBB = c[i,j-1]"
+        },
+        {
+          "title": "CCC = c[i,j-1]",
+          "text": "CCC = c[i,j-1]"
+        },
+        {
+          "title": "DDD = c and b（本題沿用回傳長度表與方向表的版本）",
+          "text": "DDD = c and b（本題沿用回傳長度表與方向表的版本）"
+        },
+        {
+          "title": "理由",
+          "text": "理由：字元相同，可將該字元接在兩個較短前綴的LCS後，因此左上值加1。"
+        },
+        {
+          "title": "字元不同，應比較上方c[i-1,j]與左方c[i,j-1]。上方較大或相",
+          "text": "字元不同，應比較上方c[i-1,j]與左方c[i,j-1]。上方較大或相等取上方，否則取左方。"
+        },
+        {
+          "title": "方向表b負責回溯，長度表c負責記錄數值；只回傳b不是這份完整虛擬碼預期的",
+          "text": "方向表b負責回溯，長度表c負責記錄數值；只回傳b不是這份完整虛擬碼預期的回傳內容。"
+        },
+        {
+          "title": "A是匹配時左上加1；B與D都填入左方格，分別用於賦值與比較。C只回傳b，",
+          "text": "A是匹配時左上加1；B與D都填入左方格，分別用於賦值與比較。C只回傳b，與此題版本不符。"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "sourceId": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-1",
+      "questionHash": "73122b9ae0cbc691b2b86ba06b75416af92f98d42a9c974e0d8cfed71fbcc12f",
+      "title": "DP表格的儲存方式",
+      "answerReference": "BD：雜湊表、陣列（本題常見實作）",
+      "sourceTextHash": "1c9c8bcf8e9d70eec34b07d5280fa147350b6a47a20bca9eb53573f245a743b0",
+      "intro": "陣列適合範圍規則、較密集的整數索引，如c[i,j]；雜湊表適合稀疏或較複雜的狀態鍵。\n需注意題幹問「方式有」略寬：技術上可以用平衡搜尋樹作映射，也能用鏈結串列儲存結果，只是查找成本、便利性與用途不同。不能宣稱樹或鏈結串列絕對不能存DP狀態。\n網站若要BD作唯一正解，建議改問「本課程最常見、可直接以狀態索引查表的兩種結構」。",
+      "steps": []
+    },
+    {
+      "id": 38,
+      "sourceId": "community-edbe8d66-db58-49cd-bda7-2b4fdd85323f-3",
+      "questionHash": "e141cbfa89964b02814b68634215887d2175f09bf0e6cb8812f160c69e088c92",
+      "title": "動態規劃四步驟",
+      "answerReference": "ABCD",
+      "sourceTextHash": "b12a93832e92cd11a5f2a9a77dd39244056aebe357bf6acb6d8c978ece873bd0",
+      "intro": "四個選項全部在流程中，正確順序是：B刻畫最佳解結構 → C遞迴定義最佳解值 → D由下而上計算數值 → A建構最佳解。以矩陣鏈為例：先分析最後一刀切在哪，再寫m遞迴式，填m與s，最後按s輸出括號。",
+      "steps": []
+    },
+    {
+      "id": 39,
+      "sourceId": "community-112c8eca-c416-42c6-b7e0-e7ff5f246c01-1",
+      "questionHash": "b5d254310789895bfe1dfd186ca95ec79c211a6a6519bcb2d4542229c478fe6b",
+      "title": "MATRIX_CHAIN_ORDER邊界判斷",
+      "answerReference": "BC",
+      "sourceTextHash": "ab27c1aaefdb624f26e6daeb89a7431d9476e06d76f4d60c82b61d4f745df4c7",
+      "intro": "",
+      "steps": [
+        {
+          "title": "完整迴圈",
+          "text": "完整迴圈：\nfor l = 2 to n\n  for i = 1 to n-l+1\n    j = i+l-1\n    m[i,j] = infinity\n    for k = i to j-1\n      q = m[i,k]+m[k+1,j]+p[i-1]*p[k]*p[j]\n      if q < m[i,j]\n        m[i,j] = q\n        s[i,j] = k"
+        },
+        {
+          "title": "理由",
+          "text": "理由：l是子鏈長度；長度1的m[i,i]=0已初始化，所以l從2開始。"
+        },
+        {
+          "title": "由j=i+l-1<=n，可推出i<=n-l+1。",
+          "text": "由j=i+l-1<=n，可推出i<=n-l+1。"
+        },
+        {
+          "title": "切點k至少是i、最多j-1，才能保證左右子鏈各有至少一個矩陣。",
+          "text": "切點k至少是i、最多j-1，才能保證左右子鏈各有至少一個矩陣。"
+        },
+        {
+          "title": "共有Theta(n²)個區間，每個至多嘗試O(n)個切點，總時間Thet",
+          "text": "共有Theta(n²)個區間，每個至多嘗試O(n)個切點，總時間Theta(n³)，所以O(n³)正確；m與s的儲存空間Theta(n²)。"
+        },
+        {
+          "title": "選項A把k上界寫成j+1，會造成空子鏈或無效索引；D把i上界寫成n-l-",
+          "text": "選項A把k上界寫成j+1，會造成空子鏈或無效索引；D把i上界寫成n-l-1，會漏掉合法區間。B、C正確。"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "sourceId": "community-d2c1f4b3-8d56-47e6-8797-6a55631c4c5e-1",
+      "questionHash": "d03a0b98923cdb9e5d80e809ee2041f354364314eaef676eaff26e61ded04da8",
+      "title": "PRINT_LCS的遞迴與時間",
+      "answerReference": "AB",
+      "sourceTextHash": "d10481cb3874b0d2e4c1a662ac6138d6822c8409ca70e1cb2876190acbe46909",
+      "notice": "題庫原答案：ABD。\n解析檔判讀：AB。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "",
+      "steps": [
+        {
+          "title": "A",
+          "text": "A：向上就是PRINT_LCS(b,X,i-1,j)，正確。"
+        },
+        {
+          "title": "B",
+          "text": "B：每一步至少讓i或j減1，i+j從m+n一路下降，最多O(m+n)步，正確。"
+        },
+        {
+          "title": "C",
+          "text": "C：O(mn)是填滿長度表的標準時間界；本題在比較回溯的較緊時間界，因此不選C。純粹以數學寬鬆上界說，m,n>=1時O(m+n)也包含於O(mn)，題目宜明寫「最緊的最壞時間界」。"
+        },
+        {
+          "title": "D",
+          "text": "D：C處應print x_i，不是PRINT_LCS(b,X,i+1,j)。增加i不符合回溯方向，還可能反覆回到先前狀態。"
+        },
+        {
+          "title": "別把長度表的計算與單條路徑回溯混為同一個程序。",
+          "text": "別把長度表的計算與單條路徑回溯混為同一個程序。"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-10",
+      "questionHash": "7d7d09bf000014aa78f5e6d8f0f9e5837b2c9b525aa0de838ee3d31c3d319993",
+      "title": "X=ABCBDAB、Y=BDCABA，回溯輸出",
+      "answerReference": "BCBA",
+      "sourceTextHash": "6149a6dbde1a8e1702eb9b6a70cb593a32e4304b80c7ed46fffc8612d6783446",
+      "intro": "X=ABCBDAB，Y=BDCABA。c[i,j] 表示 X前i個字元與Y前j個字元的LCS長度。\n邊界：c[0,j]=c[i,0]=0（包含c[0,0]）。\n字元相同：c[i,j]=c[i-1,j-1]+1，方向LU（左上）。\n字元不同：取上方與左方較大值；若相等，依題目虛擬碼 >= 規則選U（上）。\n下列每列依序列出 j=0 到末欄的長度值：\n欄標：0,1:B,2:D,3:C,4:A,5:B,6:A",
+      "steps": [
+        {
+          "title": "填入第 0 列：邊界初值",
+          "text": "i=0：0,0,0,0,0,0,0",
+          "row": 0
+        },
+        {
+          "title": "填入第 1 列（A）",
+          "text": "i=1(A)：0,0,0,0,1,1,1",
+          "row": 1
+        },
+        {
+          "title": "填入第 2 列（B）",
+          "text": "i=2(B)：0,1,1,1,1,2,2",
+          "row": 2
+        },
+        {
+          "title": "填入第 3 列（C）",
+          "text": "i=3(C)：0,1,1,2,2,2,2",
+          "row": 3
+        },
+        {
+          "title": "填入第 4 列（B）",
+          "text": "i=4(B)：0,1,1,2,2,3,3",
+          "row": 4
+        },
+        {
+          "title": "填入第 5 列（D）",
+          "text": "i=5(D)：0,1,2,2,2,3,3",
+          "row": 5
+        },
+        {
+          "title": "填入第 6 列（A）",
+          "text": "i=6(A)：0,1,2,2,3,3,4",
+          "row": 6
+        },
+        {
+          "title": "填入第 7 列（B）",
+          "text": "i=7(B)：0,1,2,2,3,4,4",
+          "row": 7
+        },
+        {
+          "title": "從右下角回溯",
+          "text": "從右下角回溯："
+        },
+        {
+          "title": "回溯至 [7,6] U",
+          "text": "  [7,6] U：移至[6,6]，不輸出字元。",
+          "focus": [
+            7,
+            6
+          ]
+        },
+        {
+          "title": "回溯至 [6,6] LU",
+          "text": "  [6,6] LU：記下 A，移至[5,5]。",
+          "focus": [
+            6,
+            6
+          ]
+        },
+        {
+          "title": "回溯至 [5,5] U",
+          "text": "  [5,5] U：移至[4,5]，不輸出字元。",
+          "focus": [
+            5,
+            5
+          ]
+        },
+        {
+          "title": "回溯至 [4,5] LU",
+          "text": "  [4,5] LU：記下 B，移至[3,4]。",
+          "focus": [
+            4,
+            5
+          ]
+        },
+        {
+          "title": "回溯至 [3,4] L",
+          "text": "  [3,4] L：移至[3,3]，不輸出字元。",
+          "focus": [
+            3,
+            4
+          ]
+        },
+        {
+          "title": "回溯至 [3,3] LU",
+          "text": "  [3,3] LU：記下 C，移至[2,2]。",
+          "focus": [
+            3,
+            3
+          ]
+        },
+        {
+          "title": "回溯至 [2,2] L",
+          "text": "  [2,2] L：移至[2,1]，不輸出字元。",
+          "focus": [
+            2,
+            2
+          ]
+        },
+        {
+          "title": "回溯至 [2,1] LU",
+          "text": "  [2,1] LU：記下 B，移至[1,0]。",
+          "focus": [
+            2,
+            1
+          ]
+        },
+        {
+          "title": "直接回溯記下的是倒序，反轉後得 BCBA，長度 4。",
+          "text": "直接回溯記下的是倒序，反轉後得 BCBA，長度 4。"
+        },
+        {
+          "title": "若用 PRINT_LCS 先遞迴、返回後才印字元，便會直接印出正序。",
+          "text": "若用 PRINT_LCS 先遞迴、返回後才印字元，便會直接印出正序。"
+        },
+        {
+          "title": "對照位置",
+          "text": "對照位置：BCBA在X可取第2、3、4、6位，在Y可取第1、3、5、6位。其他長度4的共同子序列也可能存在；本題依>=選U的回溯規則輸出BCBA。"
+        }
+      ],
+      "table": {
+        "kind": "rows",
+        "caption": "LCS 長度表 c[i,j]：逐列填入，同值回溯取上方",
+        "corner": "X ＼ Y",
+        "columns": [
+          "0",
+          "1：B",
+          "2：D",
+          "3：C",
+          "4：A",
+          "5：B",
+          "6：A"
+        ],
+        "rows": [
+          {
+            "label": "0",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "label": "1：A",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "label": "2：B",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "label": "3：C",
+            "values": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "label": "4：B",
+            "values": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ]
+          },
+          {
+            "label": "5：D",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3
+            ]
+          },
+          {
+            "label": "6：A",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4
+            ]
+          },
+          {
+            "label": "7：B",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              3,
+              4,
+              4
+            ]
+          }
+        ],
+        "X": "ABCBDAB",
+        "Y": "BDCABA"
+      }
+    },
+    {
+      "id": 42,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-14",
+      "questionHash": "f78a04649cd4680bfd89658f0a20286617093702b0f80fc124164496663302c1",
+      "title": "四矩陣3×2、2×2、2×3、3×4：格號(1)(2)(10)",
+      "answerReference": "60/36/12（依下述格號對應）",
+      "sourceTextHash": "a96023712d8fc7a29fb40e6fa2abba15e33cb6f9934b5e8f7d38011e06745d23",
+      "assumption": "原題未標明格號的 i、j 座標。本解析採用檔案依同組題目推定的對應方向，並非已核實的教材圖；實際圖表方向不同時，必須重新核對格號。",
+      "intro": "格號方向說明：本題只用(1)、(2)等占位符，未附i,j座標。依網站原答案反推且與同組題目一致，採以下解讀；這是格號解讀假設，不是重新定義m。\n對4個矩陣，頂列依序對應m[1,4]、m[2,4]、m[3,4]；下一列m[1,3]、m[2,3]；最後m[1,2]。若原教材圖採另一方向，應先修正格號對照，再填數字。\n本題格號：(1)=m[1,4]，(2)=m[2,4]，(3)=m[3,4]，(6)=m[1,3]，(7)=m[2,3]，(10)=m[1,2]。\n所以(1)是ABCD最佳60；(2)是BCD最佳36；(10)是AB成本12。\n維度向量 p=[3, 2, 2, 3, 4]。\n令 m[i,j] 為第i至第j個矩陣相乘的最少純量乘法次數；單一矩陣 m[i,i]=0。\n切在 k 時：q=m[i,k]+m[k+1,j]+p[i-1]×p[k]×p[j]。\n前兩項是左右子鏈成本，最後一項是把兩個結果矩陣相乘的成本。先算短鏈，再算長鏈。",
+      "steps": [
+        {
+          "title": "AB",
+          "text": "AB：\n  A | B：0+0+3×2×2=12。\n  m[1,2]=12；最佳切點 k=[1]。",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "title": "BC",
+          "text": "BC：\n  B | C：0+0+2×2×3=12。\n  m[2,3]=12；最佳切點 k=[2]。",
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "CD",
+          "text": "CD：\n  C | D：0+0+2×3×4=24。\n  m[3,4]=24；最佳切點 k=[3]。",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABC",
+          "text": "ABC：\n  A | BC：0+12+3×2×3=30。\n  AB | C：12+0+3×2×3=30。\n  m[1,3]=30；最佳切點 k=[1, 2]。",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "BCD",
+          "text": "BCD：\n  B | CD：0+24+2×2×4=40。\n  BC | D：12+0+2×3×4=36。\n  m[2,4]=36；最佳切點 k=[3]。",
+          "cells": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABCD",
+          "text": "ABCD：\n  A | BCD：0+36+3×2×4=60。\n  AB | CD：12+24+3×2×4=60。\n  ABC | D：30+0+3×3×4=66。\n  m[1,4]=60；最佳切點 k=[1, 2]。",
+          "cells": [
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ],
+      "table": {
+        "kind": "matrix",
+        "caption": "矩陣鏈成本表 m[i,j]：只顯示目前已推導的格子",
+        "corner": "i ／ j",
+        "columns": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          {
+            "label": "1",
+            "values": [
+              0,
+              12,
+              30,
+              60
+            ]
+          },
+          {
+            "label": "2",
+            "values": [
+              null,
+              0,
+              12,
+              36
+            ]
+          },
+          {
+            "label": "3",
+            "values": [
+              null,
+              null,
+              0,
+              24
+            ]
+          },
+          {
+            "label": "4",
+            "values": [
+              null,
+              null,
+              null,
+              0
+            ]
+          }
+        ],
+        "dimensions": [
+          3,
+          2,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-18",
+      "questionHash": "623784a5b8135d4ef4ebbb4d51b297bb7de366e7964ef5ab903ea074a32cfd10",
+      "title": "四站裝配線B：最少出廠時間",
+      "answerReference": "29",
+      "sourceTextHash": "db81344e21581eae1a6825b0ff392442a4d8374920bf7c025833c8fa12826259",
+      "intro": "題組 B：a1=[5, 8, 4, 7]，a2=[7, 3, 9, 4]；e1=3、e2=2；x1=2、x2=4。\n換線時間 t1=[4, 2, 3]（1→2），t2=[2, 5, 1]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=3+5=8；f2[1]=2+7=9。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(8+8, 9+2+8)=min(16, 19)=16。\n  f2=min(9+3, 8+4+3)=min(12, 15)=12。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(16+4, 12+5+4)=min(20, 21)=20。\n  f2=min(12+9, 16+2+9)=min(21, 27)=21。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(20+7, 21+1+7)=min(27, 29)=27。\n  f2=min(21+4, 20+3+4)=min(25, 27)=25。"
+        },
+        {
+          "title": "完成第4站的最小值=min(27, 25)=25，尚未加離開時間。",
+          "text": "完成第4站的最小值=min(27, 25)=25，尚未加離開時間。\n出廠：線1=27+2=29；線2=25+4=29。\n最少出廠時間=min(29, 29)=29。\n最佳路徑：1,S11,S12,S13,S14\n最佳路徑：2,S21,S22,S23,S24\n兩條末站出口同為29，因此有兩條最佳路徑。時間相同不代表演算法錯誤。"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-19",
+      "questionHash": "954bc11d8dfcc3bad50e6cc183665b2032a5ecf03aebfb1a3939dfd64d040baf",
+      "title": "ABCBDAB與BDCABA：格[3,4]、[4,6]、[7,6]",
+      "answerReference": "2/L/3/L/4/U",
+      "sourceTextHash": "a685e285df6b8dece5c5654f82d7113335bea9f461c52fcb28e29353a0b6bd04",
+      "intro": "X=ABCBDAB，Y=BDCABA；不同字元時同值取U。",
+      "steps": [
+        {
+          "title": "計算格子 [3,4]",
+          "text": "[3,4]：C≠A；上方c[2,4]=1、左方c[3,3]=2，取最大值2；方向L。"
+        },
+        {
+          "title": "計算格子 [4,6]",
+          "text": "[4,6]：B≠A；上方c[3,6]=2、左方c[4,5]=3，取最大值3；方向L。"
+        },
+        {
+          "title": "計算格子 [7,6]",
+          "text": "[7,6]：B≠A；上方c[6,6]=4、左方c[7,5]=4，取最大值4；兩者同值，依>=規則取U。"
+        },
+        {
+          "title": "答案依「數字/方向」逐格排列；LU是左上、U是上、L是左。",
+          "text": "答案依「數字/方向」逐格排列；LU是左上、U是上、L是左。"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-2",
+      "questionHash": "8ebfcfe3b83d5cd556ca0e3408bef648900ce42c1722a50274836145ffa50e3c",
+      "title": "四站裝配線C：最少出廠時間與路線",
+      "answerReference": "24 / 2,S21,S22,S23,S24",
+      "sourceTextHash": "aa0ed449416a66e9ff76025117bbadd660b7a31be23681c28f9a4e80d348dd42",
+      "notice": "題庫原答案：22 / 1,S11,S12,S13,S14。\n解析檔判讀：24 / 2,S21,S22,S23,S24。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "題組 C：a1=[6, 3, 8, 2]，a2=[4, 7, 2, 6]；e1=2、e2=3；x1=4、x2=2。\n換線時間 t1=[2, 4, 3]（1→2），t2=[3, 1, 5]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+6=8；f2[1]=3+4=7。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(8+3, 7+3+3)=min(11, 13)=11。\n  f2=min(7+7, 8+2+7)=min(14, 17)=14。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(11+8, 14+1+8)=min(19, 23)=19。\n  f2=min(14+2, 11+4+2)=min(16, 17)=16。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(19+2, 16+5+2)=min(21, 23)=21。\n  f2=min(16+6, 19+3+6)=min(22, 28)=22。"
+        },
+        {
+          "title": "完成第4站的最小值=min(21, 22)=21，尚未加離開時間。",
+          "text": "完成第4站的最小值=min(21, 22)=21，尚未加離開時間。\n出廠：線1=21+4=25；線2=22+2=24。\n最少出廠時間=min(25, 24)=24。\n最佳路徑：2,S21,S22,S23,S24\n網站原路徑全走線1，實際成本=2+6+3+8+2+4=25，既不是22，也不是最優。\n修正路徑全走線2，成本=3+4+7+2+6+2=24。\n網站22等於f2[4]，只代表線2完成末站、還沒加出口2分。"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-20",
+      "questionHash": "73f29d7f0744f111ffc2c818dad560009481f83e136b110f5093c4085e93ebf1",
+      "title": "ABCBDAB與BDCABA：格[3,3]、[4,4]、[6,6]",
+      "answerReference": "2/LU/2/U/4/LU",
+      "sourceTextHash": "de296d3628581c853c5547bd737b5bd03ec6e8959f5d1bf65c0c26fe76d2bb39",
+      "intro": "X=ABCBDAB，Y=BDCABA；不同字元時同值取U。",
+      "steps": [
+        {
+          "title": "計算格子 [3,3]",
+          "text": "[3,3]：字元同為C，左上c[2,2]=1，故1+1=2，取LU。"
+        },
+        {
+          "title": "計算格子 [4,4]",
+          "text": "[4,4]：B≠A；上方c[3,4]=2、左方c[4,3]=2，取最大值2；兩者同值，依>=規則取U。"
+        },
+        {
+          "title": "計算格子 [6,6]",
+          "text": "[6,6]：字元同為A，左上c[5,5]=3，故3+1=4，取LU。"
+        },
+        {
+          "title": "答案依「數字/方向」逐格排列；LU是左上、U是上、L是左。",
+          "text": "答案依「數字/方向」逐格排列；LU是左上、U是上、L是左。"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "sourceId": "community-5a05cd8b-4425-4743-a483-f74d60393be1-4",
+      "questionHash": "9b244e1e3fad47f47f70c7fd0bcd78dd70c2285b27000b9e8ca6462ae9dd8bc2",
+      "title": "四矩陣2×4、4×3、3×2、2×5：ABC與ABCD括號",
+      "answerReference": "((AB)C) / (((AB)C)D)",
+      "sourceTextHash": "1b6210a7b71d641d26bf6e1fbbbf049feaffebed1ea89112f7acf6d5caa21d57",
+      "intro": "維度向量 p=[2, 4, 3, 2, 5]。\n令 m[i,j] 為第i至第j個矩陣相乘的最少純量乘法次數；單一矩陣 m[i,i]=0。\n切在 k 時：q=m[i,k]+m[k+1,j]+p[i-1]×p[k]×p[j]。\n前兩項是左右子鏈成本，最後一項是把兩個結果矩陣相乘的成本。先算短鏈，再算長鏈。",
+      "steps": [
+        {
+          "title": "AB",
+          "text": "AB：\n  A | B：0+0+2×4×3=24。\n  m[1,2]=24；最佳切點 k=[1]。",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "title": "BC",
+          "text": "BC：\n  B | C：0+0+4×3×2=24。\n  m[2,3]=24；最佳切點 k=[2]。",
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "CD",
+          "text": "CD：\n  C | D：0+0+3×2×5=30。\n  m[3,4]=30；最佳切點 k=[3]。",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABC",
+          "text": "ABC：\n  A | BC：0+24+2×4×2=40。\n  AB | C：24+0+2×3×2=36。\n  m[1,3]=36；最佳切點 k=[2]。",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "BCD",
+          "text": "BCD：\n  B | CD：0+30+4×3×5=90。\n  BC | D：24+0+4×2×5=64。\n  m[2,4]=64；最佳切點 k=[3]。",
+          "cells": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABCD",
+          "text": "ABCD：\n  A | BCD：0+64+2×4×5=104。\n  AB | CD：24+30+2×3×5=84。\n  ABC | D：36+0+2×2×5=56。\n  m[1,4]=56；最佳切點 k=[3]。",
+          "cells": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABC",
+          "text": "ABC：(AB)C=24+2×3×2=36；A(BC)=24+2×4×2=40，故選((AB)C)。"
+        },
+        {
+          "title": "ABCD",
+          "text": "ABCD：三個最後切點成本104、84、56，故選ABC | D；ABC又選AB | C，所以最終(((AB)C)D)，成本56。"
+        }
+      ],
+      "table": {
+        "kind": "matrix",
+        "caption": "矩陣鏈成本表 m[i,j]：只顯示目前已推導的格子",
+        "corner": "i ／ j",
+        "columns": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          {
+            "label": "1",
+            "values": [
+              0,
+              24,
+              36,
+              56
+            ]
+          },
+          {
+            "label": "2",
+            "values": [
+              null,
+              0,
+              24,
+              64
+            ]
+          },
+          {
+            "label": "3",
+            "values": [
+              null,
+              null,
+              0,
+              30
+            ]
+          },
+          {
+            "label": "4",
+            "values": [
+              null,
+              null,
+              null,
+              0
+            ]
+          }
+        ],
+        "dimensions": [
+          2,
+          4,
+          3,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-1",
+      "questionHash": "674ab25123fe00aa06276218223e2ca19a1924029afa6428b7960e666ae559cf",
+      "title": "水果0/1背包：8公斤內最高總價與物品編號",
+      "answerReference": "9050/123",
+      "sourceTextHash": "feeeb52f65d539ad7b3911ed4863f5caef96fa057272e7b93f34b437ae355b19",
+      "intro": "以0/1背包解讀，每個編號代表一件物品，最多拿一次。只有「不能切割」尚不足以排除可重複拿取；網站答案與本單元脈絡採0/1版本。\n重量w=[4,5,2,1,6]，價值v=[4500,5700,2250,1100,6700]，容量8。\n令V[i,c]表示只用前i件物品、容量c內的最高總價。\n不拿第i件：V[i-1,c]。\n拿第i件（c>=w_i）：V[i-1,c-w_i]+v_i。\n兩者取最大；容量不足只能不拿。必須用上一列，才不會把同一物品拿多次。\n以下每列列出容量0,1,2,3,4,5,6,7,8的最佳價值：",
+      "steps": [
+        {
+          "title": "初始化：尚無物品",
+          "text": "尚無物品：0,0,0,0,0,0,0,0,0",
+          "row": 0
+        },
+        {
+          "title": "加入編號0：更新容量表",
+          "text": "加入編號0：0,0,0,0,4500,4500,4500,4500,4500",
+          "row": 1
+        },
+        {
+          "title": "加入編號1：更新容量表",
+          "text": "加入編號1：0,0,0,0,4500,5700,5700,5700,5700",
+          "row": 2
+        },
+        {
+          "title": "加入編號2：更新容量表",
+          "text": "加入編號2：0,0,2250,2250,4500,5700,6750,7950,7950",
+          "row": 3
+        },
+        {
+          "title": "加入編號3：更新容量表",
+          "text": "加入編號3：0,1100,2250,3350,4500,5700,6800,7950,9050",
+          "row": 4
+        },
+        {
+          "title": "加入編號4：更新容量表",
+          "text": "加入編號4：0,1100,2250,3350,4500,5700,6800,7950,9050",
+          "row": 5
+        },
+        {
+          "title": "回溯",
+          "text": "回溯："
+        },
+        {
+          "title": "V[5,8]=9050與V[4,8]=9050相同，甜瓜4不必拿。",
+          "text": "V[5,8]=9050與V[4,8]=9050相同，甜瓜4不必拿。",
+          "focus": [
+            5,
+            8
+          ]
+        },
+        {
+          "title": "V[4,8]=9050大於V[3,8]=7950，拿草莓3，剩7公斤。",
+          "text": "V[4,8]=9050大於V[3,8]=7950，拿草莓3，剩7公斤。",
+          "focus": [
+            4,
+            8
+          ]
+        },
+        {
+          "title": "V[3,7]=7950大於V[2,7]=5700，拿橘子2，剩5公斤。",
+          "text": "V[3,7]=7950大於V[2,7]=5700，拿橘子2，剩5公斤。",
+          "focus": [
+            3,
+            7
+          ]
+        },
+        {
+          "title": "V[2,5]=5700大於V[1,5]=4500，拿蘋果1，剩0公斤。",
+          "text": "V[2,5]=5700大於V[1,5]=4500，拿蘋果1，剩0公斤。",
+          "focus": [
+            2,
+            5
+          ]
+        },
+        {
+          "title": "總重量5+2+1=8；總價5700+2250+1100=9050；編號由",
+          "text": "總重量5+2+1=8；總價5700+2250+1100=9050；編號由小到大為123。"
+        },
+        {
+          "title": "比較",
+          "text": "比較：甜瓜+橘子=8公斤、8950，少100；李子+橘子+草莓=7公斤、7850。不能只看單件價值最大就固定拿甜瓜。"
+        }
+      ],
+      "table": {
+        "kind": "rows",
+        "caption": "0/1 背包 V[i,c]：只使用上一列，避免重複拿取",
+        "corner": "物品 ＼ 容量",
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "rows": [
+          {
+            "label": "無物品",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "label": "加入 0",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              4500,
+              4500,
+              4500,
+              4500,
+              4500
+            ]
+          },
+          {
+            "label": "加入 1",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              4500,
+              5700,
+              5700,
+              5700,
+              5700
+            ]
+          },
+          {
+            "label": "加入 2",
+            "values": [
+              0,
+              0,
+              2250,
+              2250,
+              4500,
+              5700,
+              6750,
+              7950,
+              7950
+            ]
+          },
+          {
+            "label": "加入 3",
+            "values": [
+              0,
+              1100,
+              2250,
+              3350,
+              4500,
+              5700,
+              6800,
+              7950,
+              9050
+            ]
+          },
+          {
+            "label": "加入 4",
+            "values": [
+              0,
+              1100,
+              2250,
+              3350,
+              4500,
+              5700,
+              6800,
+              7950,
+              9050
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-13",
+      "questionHash": "f7a20b1e3ddb99f2941b0caf1aea6e08be9bd590b333bc1d4df9c415533be90b",
+      "title": "刻畫最佳解的什麼",
+      "answerReference": "structure",
+      "sourceTextHash": "766e7ac943d44650312d55ff6257fbd1c6e34f0b8c4fb440861352e4fc1e4306",
+      "intro": "structure意為結構；完整概念是刻畫最佳解結構，先說明如何從子問題的最佳解組成原問題最佳解，再寫遞迴關係。本題要求小寫，只填structure。",
+      "steps": []
+    },
+    {
+      "id": 50,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-3",
+      "questionHash": "4c240c6b3d38c442beb05a444a04c4eb4edd2d293e0cb3fb7d3eb34bd73e525b",
+      "title": "四站裝配線D：另一出口時間與末站最小值",
+      "answerReference": "18/15",
+      "sourceTextHash": "3ca718d31c59b03113361a05a11ac8c469b06322f4c0ab2dbdee2974f09f152a",
+      "intro": "題組 D：a1=[4, 2, 6, 3]，a2=[2, 7, 1, 5]；e1=2、e2=3；x1=3、x2=2。\n換線時間 t1=[3, 1, 4]（1→2），t2=[2, 5, 2]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+4=6；f2[1]=3+2=5。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(6+2, 5+2+2)=min(8, 9)=8。\n  f2=min(5+7, 6+3+7)=min(12, 16)=12。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(8+6, 12+5+6)=min(14, 23)=14。\n  f2=min(12+1, 8+1+1)=min(13, 10)=10。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(14+3, 10+2+3)=min(17, 15)=15。\n  f2=min(10+5, 14+4+5)=min(15, 23)=15。"
+        },
+        {
+          "title": "完成第4站的最小值=min(15, 15)=15，尚未加離開時間。",
+          "text": "完成第4站的最小值=min(15, 15)=15，尚未加離開時間。\n出廠：線1=15+3=18；線2=15+2=17。\n最少出廠時間=min(18, 17)=17。\n最佳路徑：1,S11,S12,S23,S24\n最佳出廠為線2的17；「另一個」出口是線1，時間18。末站尚未出廠時，兩線都為15，因此第二空15。第一空包含出口、第二空不包含出口，不能混用。"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "sourceId": "community-ffd02832-e5a8-410a-8302-46edaf2c5e64-9",
+      "questionHash": "7326b1b8959e356423012c2caed2ce0a9c61c5bd0118bd62565b07cff4667991",
+      "title": "3×2、2×2、2×3、3×4矩陣：格(6)(7)與先做AB的最優括號",
+      "answerReference": "30/12/((AB)(CD))",
+      "sourceTextHash": "3d15f0f1e075be0ac7f72ab779066566eed5d85fee45fb5c29e35f39b775ba99",
+      "assumption": "原題未標明格號的 i、j 座標。本解析採用檔案依同組題目推定的對應方向，並非已核實的教材圖；實際圖表方向不同時，必須重新核對格號。",
+      "intro": "格號方向說明：本題只用(1)、(2)等占位符，未附i,j座標。依網站原答案反推且與同組題目一致，採以下解讀；這是格號解讀假設，不是重新定義m。\n對4個矩陣，頂列依序對應m[1,4]、m[2,4]、m[3,4]；下一列m[1,3]、m[2,3]；最後m[1,2]。若原教材圖採另一方向，應先修正格號對照，再填數字。\n依第42題相同格號：(6)=m[1,3]是ABC，(7)=m[2,3]是BC。",
+      "steps": [
+        {
+          "title": "BC=2×2×3=12。",
+          "text": "BC=2×2×3=12。"
+        },
+        {
+          "title": "ABC",
+          "text": "ABC：A(BC)=12+3×2×3=30；(AB)C=12+3×2×3=30，所以(6)=30、(7)=12。"
+        },
+        {
+          "title": "全鏈的三個外層切點",
+          "text": "全鏈的三個外層切點：\n  A | BCD：36+3×2×4=60。\n  AB | CD：12+24+3×2×4=60。\n  ABC | D：30+3×3×4=66。"
+        },
+        {
+          "title": "要求AB先結合，選((AB)(CD))，總成本60。A((BC)D)也可",
+          "text": "要求AB先結合，選((AB)(CD))，總成本60。A((BC)D)也可達60，但沒有形成AB子乘積，不符合附加條件。AB與CD兩個獨立子乘積誰先實際執行，不影響這個括號結構。"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "sourceId": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-2",
+      "questionHash": "00ffb84a18430caca918f2476ca6d039fe42e4437a19cbd25211df70aaff1809",
+      "title": "四站裝配線D：完成站2與站3",
+      "answerReference": "8/10",
+      "sourceTextHash": "022b651ad421e90bc7c745e5f7a259790cf330c2df2e651fa8f9dbffc71ce888",
+      "intro": "題組 D：a1=[4, 2, 6, 3]，a2=[2, 7, 1, 5]；e1=2、e2=3；x1=3、x2=2。\n換線時間 t1=[3, 1, 4]（1→2），t2=[2, 5, 2]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+4=6；f2[1]=3+2=5。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(6+2, 5+2+2)=min(8, 9)=8。\n  f2=min(5+7, 6+3+7)=min(12, 16)=12。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(8+6, 12+5+6)=min(14, 23)=14。\n  f2=min(12+1, 8+1+1)=min(13, 10)=10。"
+        },
+        {
+          "title": "完成第3站的最小值=min(14, 10)=10，尚未加離開時間。",
+          "text": "完成第3站的最小值=min(14, 10)=10，尚未加離開時間。\n站2最小min(8,12)=8；站3最小min(14,10)=10。最優所在的線可以隨站次改變，不必每站固定在線1。"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "sourceId": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-4",
+      "questionHash": "8de5a3e43494fe063302980d24d975b5481069d22e4fcb3f762b05a8e5b7cfee",
+      "title": "分解成什麼子問題",
+      "answerReference": "overlapping",
+      "sourceTextHash": "820a204b9655a28234aa2d583b4401f6cb5b5d0b1b12e129a9fcae0994263bb9",
+      "intro": "overlapping意為重疊的。DP保存已算過的狀態，讓不同分支共享同一份結果。本題只填overlapping，不必再填subproblems。",
+      "steps": []
+    },
+    {
+      "id": 54,
+      "sourceId": "community-52a19fe5-8a32-4734-840e-173bbe40bad2-5",
+      "questionHash": "2ec0a7f9e75bbe74bdf8005dff03af18a740e9d9270c7d678ff4b499bbd4bb32",
+      "title": "2×4、4×3、3×2、2×5矩陣：格(1)(2)(3)",
+      "answerReference": "56/64/30（依下述格號對應）",
+      "sourceTextHash": "e569f13ab6f40c6994edf855c3039dbf515ac4136b3b4902bac2ad18154d00ba",
+      "assumption": "原題未標明格號的 i、j 座標。本解析採用檔案依同組題目推定的對應方向，並非已核實的教材圖；實際圖表方向不同時，必須重新核對格號。",
+      "intro": "格號方向說明：本題只用(1)、(2)等占位符，未附i,j座標。依網站原答案反推且與同組題目一致，採以下解讀；這是格號解讀假設，不是重新定義m。\n對4個矩陣，頂列依序對應m[1,4]、m[2,4]、m[3,4]；下一列m[1,3]、m[2,3]；最後m[1,2]。若原教材圖採另一方向，應先修正格號對照，再填數字。\n此題格號：(1)=m[1,4]（ABCD），(2)=m[2,4]（BCD），(3)=m[3,4]（CD）。\n維度向量 p=[2, 4, 3, 2, 5]。\n令 m[i,j] 為第i至第j個矩陣相乘的最少純量乘法次數；單一矩陣 m[i,i]=0。\n切在 k 時：q=m[i,k]+m[k+1,j]+p[i-1]×p[k]×p[j]。\n前兩項是左右子鏈成本，最後一項是把兩個結果矩陣相乘的成本。先算短鏈，再算長鏈。",
+      "steps": [
+        {
+          "title": "AB",
+          "text": "AB：\n  A | B：0+0+2×4×3=24。\n  m[1,2]=24；最佳切點 k=[1]。",
+          "cells": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "title": "BC",
+          "text": "BC：\n  B | C：0+0+4×3×2=24。\n  m[2,3]=24；最佳切點 k=[2]。",
+          "cells": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "CD",
+          "text": "CD：\n  C | D：0+0+3×2×5=30。\n  m[3,4]=30；最佳切點 k=[3]。",
+          "cells": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABC",
+          "text": "ABC：\n  A | BC：0+24+2×4×2=40。\n  AB | C：24+0+2×3×2=36。\n  m[1,3]=36；最佳切點 k=[2]。",
+          "cells": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "title": "BCD",
+          "text": "BCD：\n  B | CD：0+30+4×3×5=90。\n  BC | D：24+0+4×2×5=64。\n  m[2,4]=64；最佳切點 k=[3]。",
+          "cells": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "ABCD",
+          "text": "ABCD：\n  A | BCD：0+64+2×4×5=104。\n  AB | CD：24+30+2×3×5=84。\n  ABC | D：36+0+2×2×5=56。\n  m[1,4]=56；最佳切點 k=[3]。",
+          "cells": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "title": "故依序56、64、30；不要把格(1)誤當成AB的24。",
+          "text": "故依序56、64、30；不要把格(1)誤當成AB的24。"
+        }
+      ],
+      "table": {
+        "kind": "matrix",
+        "caption": "矩陣鏈成本表 m[i,j]：只顯示目前已推導的格子",
+        "corner": "i ／ j",
+        "columns": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          {
+            "label": "1",
+            "values": [
+              0,
+              24,
+              36,
+              56
+            ]
+          },
+          {
+            "label": "2",
+            "values": [
+              null,
+              0,
+              24,
+              64
+            ]
+          },
+          {
+            "label": "3",
+            "values": [
+              null,
+              null,
+              0,
+              30
+            ]
+          },
+          {
+            "label": "4",
+            "values": [
+              null,
+              null,
+              null,
+              0
+            ]
+          }
+        ],
+        "dimensions": [
+          2,
+          4,
+          3,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-2",
+      "questionHash": "89fe067c3583c986e1ad5e9c9a384b00c9ee7f67cd2a4c507eba856c2fd1b541",
+      "title": "X=ABAZDC、Y=BACZDBA：指定回溯輸出",
+      "answerReference": "BAZD（同值取U）",
+      "sourceTextHash": "1c049b3ca426a17756f8fcfbc1e1d328fd164a2642ee6f447e60805036038607",
+      "notice": "題庫原答案：ABZD。\n解析檔判讀：BAZD（同值取U）。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "X=ABAZDC，Y=BACZDBA。c[i,j] 表示 X前i個字元與Y前j個字元的LCS長度。\n邊界：c[0,j]=c[i,0]=0（包含c[0,0]）。\n字元相同：c[i,j]=c[i-1,j-1]+1，方向LU（左上）。\n字元不同：取上方與左方較大值；若相等，依題目虛擬碼 >= 規則選U（上）。\n下列每列依序列出 j=0 到末欄的長度值：\n欄標：0,1:B,2:A,3:C,4:Z,5:D,6:B,7:A",
+      "steps": [
+        {
+          "title": "填入第 0 列：邊界初值",
+          "text": "i=0：0,0,0,0,0,0,0,0",
+          "row": 0
+        },
+        {
+          "title": "填入第 1 列（A）",
+          "text": "i=1(A)：0,0,1,1,1,1,1,1",
+          "row": 1
+        },
+        {
+          "title": "填入第 2 列（B）",
+          "text": "i=2(B)：0,1,1,1,1,1,2,2",
+          "row": 2
+        },
+        {
+          "title": "填入第 3 列（A）",
+          "text": "i=3(A)：0,1,2,2,2,2,2,3",
+          "row": 3
+        },
+        {
+          "title": "填入第 4 列（Z）",
+          "text": "i=4(Z)：0,1,2,2,3,3,3,3",
+          "row": 4
+        },
+        {
+          "title": "填入第 5 列（D）",
+          "text": "i=5(D)：0,1,2,2,3,4,4,4",
+          "row": 5
+        },
+        {
+          "title": "填入第 6 列（C）",
+          "text": "i=6(C)：0,1,2,3,3,4,4,4",
+          "row": 6
+        },
+        {
+          "title": "從右下角回溯",
+          "text": "從右下角回溯："
+        },
+        {
+          "title": "回溯至 [6,7] U",
+          "text": "  [6,7] U：移至[5,7]，不輸出字元。",
+          "focus": [
+            6,
+            7
+          ]
+        },
+        {
+          "title": "回溯至 [5,7] L",
+          "text": "  [5,7] L：移至[5,6]，不輸出字元。",
+          "focus": [
+            5,
+            7
+          ]
+        },
+        {
+          "title": "回溯至 [5,6] L",
+          "text": "  [5,6] L：移至[5,5]，不輸出字元。",
+          "focus": [
+            5,
+            6
+          ]
+        },
+        {
+          "title": "回溯至 [5,5] LU",
+          "text": "  [5,5] LU：記下 D，移至[4,4]。",
+          "focus": [
+            5,
+            5
+          ]
+        },
+        {
+          "title": "回溯至 [4,4] LU",
+          "text": "  [4,4] LU：記下 Z，移至[3,3]。",
+          "focus": [
+            4,
+            4
+          ]
+        },
+        {
+          "title": "回溯至 [3,3] L",
+          "text": "  [3,3] L：移至[3,2]，不輸出字元。",
+          "focus": [
+            3,
+            3
+          ]
+        },
+        {
+          "title": "回溯至 [3,2] LU",
+          "text": "  [3,2] LU：記下 A，移至[2,1]。",
+          "focus": [
+            3,
+            2
+          ]
+        },
+        {
+          "title": "回溯至 [2,1] LU",
+          "text": "  [2,1] LU：記下 B，移至[1,0]。",
+          "focus": [
+            2,
+            1
+          ]
+        },
+        {
+          "title": "直接回溯記下的是倒序，反轉後得 BAZD，長度 4。",
+          "text": "直接回溯記下的是倒序，反轉後得 BAZD，長度 4。"
+        },
+        {
+          "title": "若用 PRINT_LCS 先遞迴、返回後才印字元，便會直接印出正序。",
+          "text": "若用 PRINT_LCS 先遞迴、返回後才印字元，便會直接印出正序。"
+        },
+        {
+          "title": "驗證BAZD",
+          "text": "驗證BAZD：在X可取第2、3、4、5位；在Y可取第1、2、4、5位，順序一致且長度4。"
+        },
+        {
+          "title": "網站ABZD雖然是X的子序列，卻不是Y的子序列",
+          "text": "網站ABZD雖然是X的子序列，卻不是Y的子序列：Y第2位A之後，下一個B在第6位，後面已沒有Z，無法依序取出ABZD。因此這不是另一個同長答案，而是需修正的答案。"
+        }
+      ],
+      "table": {
+        "kind": "rows",
+        "caption": "LCS 長度表 c[i,j]：逐列填入，同值回溯取上方",
+        "corner": "X ＼ Y",
+        "columns": [
+          "0",
+          "1：B",
+          "2：A",
+          "3：C",
+          "4：Z",
+          "5：D",
+          "6：B",
+          "7：A"
+        ],
+        "rows": [
+          {
+            "label": "0",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "label": "1：A",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "label": "2：B",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "label": "3：A",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3
+            ]
+          },
+          {
+            "label": "4：Z",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "label": "5：D",
+            "values": [
+              0,
+              1,
+              2,
+              2,
+              3,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "label": "6：C",
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              3,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "X": "ABAZDC",
+        "Y": "BACZDBA"
+      }
+    },
+    {
+      "id": 56,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-4",
+      "questionHash": "66416c9fddf6b479922e5e8227671c609c9bafba8b276e69ba4b7e5140bd7a6c",
+      "title": "DP通常應用於什麼問題",
+      "answerReference": "optimization",
+      "sourceTextHash": "d3aa8d7124b15a0c7005341a93679f8128bc562ac96fce1cd91e268d486d1d26",
+      "intro": "optimization意為最佳化，如最少時間或最高價值。本題要求填英文名詞optimization。這是常見應用，並非宣稱DP只能用於最佳化。",
+      "steps": []
+    },
+    {
+      "id": 57,
+      "sourceId": "community-64f54cd7-c065-4d37-82cb-4be34cfcf764-6",
+      "questionHash": "946ad913773f902a3206b79729c2d5eae91b53e3a02ceeb94011f7f960515943",
+      "title": "LCS_LENGTH兩個賦值空格",
+      "answerReference": "c[i-1,j-1]+1/c[i,j-1]",
+      "sourceTextHash": "f02fe3aac1a0e6c0a258b638c6853a09626d73b6879122f037f7fa06ced093e8",
+      "intro": "",
+      "steps": [
+        {
+          "title": "AAA = c[i-1,j-1]+1",
+          "text": "AAA = c[i-1,j-1]+1"
+        },
+        {
+          "title": "BBB = c[i,j-1]",
+          "text": "BBB = c[i,j-1]"
+        },
+        {
+          "title": "CCC = c[i,j-1]",
+          "text": "CCC = c[i,j-1]"
+        },
+        {
+          "title": "DDD = c and b（本題沿用回傳長度表與方向表的版本）",
+          "text": "DDD = c and b（本題沿用回傳長度表與方向表的版本）"
+        },
+        {
+          "title": "理由",
+          "text": "理由：字元相同，可將該字元接在兩個較短前綴的LCS後，因此左上值加1。"
+        },
+        {
+          "title": "字元不同，應比較上方c[i-1,j]與左方c[i,j-1]。上方較大或相",
+          "text": "字元不同，應比較上方c[i-1,j]與左方c[i,j-1]。上方較大或相等取上方，否則取左方。"
+        },
+        {
+          "title": "方向表b負責回溯，長度表c負責記錄數值；只回傳b不是這份完整虛擬碼預期的",
+          "text": "方向表b負責回溯，長度表c負責記錄數值；只回傳b不是這份完整虛擬碼預期的回傳內容。"
+        },
+        {
+          "title": "本題第一空是字元相同時的左上+1；第二空是左方較大時取左方。本題格式要求",
+          "text": "本題第一空是字元相同時的左上+1；第二空是左方較大時取左方。本題格式要求不留空白，兩空分別為c[i-1,j-1]+1與c[i,j-1]。"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "sourceId": "community-1ca3ea75-24e6-406c-baab-2a7223fe1656-1",
+      "questionHash": "7dd977d1e9dcc757a18831c1b9475c4e822256e68b165c8fdcdcadb77e4468cf",
+      "title": "ABAZDC與BACZDBA：格[3,4]、[4,6]、[6,3]",
+      "answerReference": "2/L/3/L/3/LU",
+      "sourceTextHash": "f03e14ccd51f63365762b2c36b673ae99776c7a6e16fb28ea9fa0c12817158ae",
+      "intro": "X=ABAZDC，Y=BACZDBA；不同字元時同值取U。",
+      "steps": [
+        {
+          "title": "計算格子 [3,4]",
+          "text": "[3,4]：A≠Z；上方c[2,4]=1、左方c[3,3]=2，取最大值2；方向L。"
+        },
+        {
+          "title": "計算格子 [4,6]",
+          "text": "[4,6]：Z≠B；上方c[3,6]=2、左方c[4,5]=3，取最大值3；方向L。"
+        },
+        {
+          "title": "計算格子 [6,3]",
+          "text": "[6,3]：字元同為C，左上c[5,2]=2，故2+1=3，取LU。"
+        },
+        {
+          "title": "答案依「數字/方向」逐格排列；LU是左上、U是上、L是左。",
+          "text": "答案依「數字/方向」逐格排列；LU是左上、U是上、L是左。"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "sourceId": "community-17ae29c9-8137-4dfa-a3df-b9f177bc0554-2",
+      "questionHash": "f3fc54cbacd8d31f733923a11c7bd51dc4486c325ba331be218e8712be22481f",
+      "title": "DP不適用於沒有什麼的問題",
+      "answerReference": "optimal substructure",
+      "sourceTextHash": "c1c31a660ae48c3f969fd632e37a748b4d9caee699c01165aa557e3afd68402d",
+      "intro": "最佳子結構的英文是optimal substructure，兩字小寫、中間一個空白。就本單元的最佳化DP而言，若遞迴沒有正確的最佳子結構，單憑子問題最佳值不能保證整體最優。這是目前模型的要求，仍可能透過增加狀態資訊重新建立合適的DP；不是對所有DP問題的絕對分類。",
+      "steps": []
+    },
+    {
+      "id": 60,
+      "sourceId": "community-21c6ff20-a210-4f58-b3e9-ec6229f8575a-1",
+      "questionHash": "caa8c2bb9e5f160be1eba49aefdd6c66b5a59e4ae85341f96aa039724cb1dda3",
+      "title": "四站裝配線D：最少出廠時間與最佳路徑",
+      "answerReference": "17/1,S11,S12,S23,S24",
+      "sourceTextHash": "0af19e7ad80ea0dbe9c3a01a68f7e04703e445033c663c6828ab351290b1d217",
+      "notice": "題庫原答案：17/2,S21,S12,S23,S24。\n解析檔判讀：17/1,S11,S12,S23,S24。\n原標準答案尚未更動；請依題目條件核對，勿將原答案與下方推導混為同一結果。",
+      "intro": "題組 D：a1=[4, 2, 6, 3]，a2=[2, 7, 1, 5]；e1=2、e2=3；x1=3、x2=2。\n換線時間 t1=[3, 1, 4]（1→2），t2=[2, 5, 2]（2→1），依序對應進入第2站至末站。\n定義 f1[j]、f2[j]：已完成第 j 站、停在線路1或2時的最少累計時間。\nf1[j] = min(f1[j-1]+a1[j], f2[j-1]+t2[j]+a1[j])。\nf2[j] = min(f2[j-1]+a2[j], f1[j-1]+t1[j]+a2[j])。\n每次比較「同線前進」與「另一線換過來」；兩條新值都必須使用上一站的舊值。",
+      "steps": [
+        {
+          "title": "第1站",
+          "text": "第1站：f1[1]=2+4=6；f2[1]=3+2=5。"
+        },
+        {
+          "title": "第2站",
+          "text": "第2站：\n  f1=min(6+2, 5+2+2)=min(8, 9)=8。\n  f2=min(5+7, 6+3+7)=min(12, 16)=12。"
+        },
+        {
+          "title": "第3站",
+          "text": "第3站：\n  f1=min(8+6, 12+5+6)=min(14, 23)=14。\n  f2=min(12+1, 8+1+1)=min(13, 10)=10。"
+        },
+        {
+          "title": "第4站",
+          "text": "第4站：\n  f1=min(14+3, 10+2+3)=min(17, 15)=15。\n  f2=min(10+5, 14+4+5)=min(15, 23)=15。"
+        },
+        {
+          "title": "完成第4站的最小值=min(15, 15)=15，尚未加離開時間。",
+          "text": "完成第4站的最小值=min(15, 15)=15，尚未加離開時間。\n出廠：線1=15+3=18；線2=15+2=17。\n最少出廠時間=min(18, 17)=17。\n最佳路徑：1,S11,S12,S23,S24"
+        },
+        {
+          "title": "從最後最佳出口線2回推",
+          "text": "從最後最佳出口線2回推："
+        },
+        {
+          "title": "第4站線2值15來自線2第3站10+處理5，因此站3在線2。",
+          "text": "第4站線2值15來自線2第3站10+處理5，因此站3在線2。"
+        },
+        {
+          "title": "第3站線2值10來自線1第2站8+換線1+處理1，因此站2在線1。",
+          "text": "第3站線2值10來自線1第2站8+換線1+處理1，因此站2在線1。"
+        },
+        {
+          "title": "第2站線1值8來自線1第1站6+處理2，因此站1在線1。",
+          "text": "第2站線1值8來自線1第1站6+處理2，因此站1在線1。"
+        },
+        {
+          "title": "路徑為1,S11,S12,S23,S24。",
+          "text": "路徑為1,S11,S12,S23,S24。"
+        },
+        {
+          "title": "直接驗算",
+          "text": "直接驗算：進線1的2 + S11處理4 + S12處理2 + 1→2換線1 + S23處理1 + S24處理5 + 離開線2的2 =17。"
+        },
+        {
+          "title": "網站路徑2,S21,S12,S23,S24",
+          "text": "網站路徑2,S21,S12,S23,S24：3+2+換線2+2+換線1+1+5+2=18，因此總值與路徑不一致。第一個起始線編號、站點序列必須與前驅回溯相符。"
+        }
+      ]
+    }
+  ]
+}
