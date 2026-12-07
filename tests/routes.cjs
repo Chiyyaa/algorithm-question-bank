@@ -30,7 +30,7 @@ for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,3
  await page.locator('[data-panel="units"]').click();assert.equal(await page.locator('[data-unit="treasure"]').count(),0);assert.equal(await page.locator('#batchScope option[value="treasure"]').count(),0);
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')!=='true')await page.locator('#mobileMenuBtn').click();await page.locator('#sidebarHomeLink').click();await page.waitForURL('**/BeMYaeweareaespa/');
  assert.equal(await page.locator('#englishSubjectLink').getAttribute('href'),null);assert.equal(await page.locator('#englishSubjectLink').isDisabled(),true);
- await page.locator('#algorithmSubjectBtn').click();await page.locator('.question-card').first().waitFor();assert.ok(page.url().includes(prefix+'algorithm-Karina/?unit=u8'));
+ await page.locator('#algorithmSubjectBtn').click();await page.locator('.question-card').first().waitFor();assert.ok(page.url().includes(prefix+'algorithm-Karina/?unit=u10'));
  await page.reload();await page.locator('.question-card').first().waitFor();
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')==='true')await page.locator('#mobileMenuBtn').click();
  assert.equal(await page.locator('#bankHeading').innerText(),'題庫搜尋');
@@ -52,7 +52,7 @@ for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,3
  }
  // Direct switch leads to the other subject's default bank, then browser Back restores OS U9.
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')!=='true')await page.locator('#mobileMenuBtn').click();
- assert.equal(await page.locator('#switchSubjectBtn').innerText(),'切換科目（演算法）');await page.locator('#switchSubjectBtn').click();await page.waitForURL('**/algorithm-Karina/?unit=u8');await page.locator('.question-card').first().waitFor();if(width<850)assert.equal(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded'),'false');
+ assert.equal(await page.locator('#switchSubjectBtn').innerText(),'切換科目（演算法）');await page.locator('#switchSubjectBtn').click();await page.waitForURL('**/algorithm-Karina/?unit=u10');await page.locator('.question-card').first().waitFor();if(width<850)assert.equal(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded'),'false');
  await page.goBack();await page.waitForURL('**/os-Ningning/?unit=u9');await page.locator('.question-card').first().waitFor();
  await page.goto(origin+prefix+'?subject=os&unit=u9&question=30');await page.locator('.batch-target').waitFor();assert.ok(page.url().includes('/os-Ningning/?unit=u9&question=30'));assert.equal(await page.locator('.batch-target').getAttribute('data-id'),'30');
  await page.goto(origin+prefix+'english-Giselle/');await page.locator('#loadStatus').waitFor({state:'hidden'});assert.ok(page.url().endsWith('/english-Giselle/'));assert.equal(await page.locator('.return-home').evaluate(e=>new URL(e.href).pathname),prefix+'BeMYaeweareaespa/');
