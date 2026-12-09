@@ -225,7 +225,7 @@ Cloudflare 更名必須同步本檔、wrangler.jsonc、Workers Builds 連線及 
 U10 的 60 題與解析不變，7 題解析警告仍保留。其他單元及科目的爭議標記不在本次範圍，演算法測驗單元仍維持 U7／U8。題型更新會產生新的投稿比對版本，透過既有受保護部署自動同步，不重跑資料庫遷移。驗證：node --experimental-vm-modules tests/algorithm-u7-bank.cjs、node tests/algorithm-u11.cjs、npm run test:catalog-sync、npm run check:deploy。
 
 
-## 2026-12-09 投稿入口、帳號與整站存取管理（待啟用）
+## 2026-12-09 投稿入口、帳號與整站存取管理（已啟用）
 
 首頁只保留「題庫投稿」，使用 collaborate.html；contribute.html 僅導向同一入口。舊協作草稿、手動編輯、送審與題目審核介面撤下，歷史程式與資料不批量刪除。公開題庫的題號、排序、選項、答案、解析與既有友列資料不變。
 
@@ -246,3 +246,6 @@ U10 的 60 題與解析不變，7 題解析警告仍保留。其他單元及科�
 回復：保留新表與帳號，先暫停新發布。如需回復先前依賴Supabase直讀的舊前端，須另外審閱恢復該舊版需要的SELECT／計數RPC授權；單純回復Worker並不會恢復已撤銷的資料庫權限。不得刪表或重跑初始化。一般解封使用新版後台；不能以刪紀錄解封。
 
 本次驗證：npm run test:portal、npm run test:portal:ui、node tests/public-contributions-ui.cjs、node tests/public-contributions-worker.cjs、npm run test:site、npm run test:routes、npm run test:catalog-sync、npm run check:deploy、node tests/explanations.cjs --data-only。舊協作UI測試仍保留作歷史參考，不能當新版介面規格。
+
+
+2026-12-09 正式啟用紀錄：20261209-account-portal.sql 已在既有 Supabase 成功安裝一次，禁止重跑。site_portal_status 回傳 schema=1、legacyReadsEnabled=false；原有1位管理員及4位協作者保留。正式程式來源 aa2c4dacaa6ef01901cdf83d36e2168cf9c92bd3，Cloudflare版本57e55347-8744-4cd5-8840-1b654690856c，GitHub檢查48337303117成功。已以原管理員登入狀態核對新投稿介面、管理後台、活動紀錄及保護完成提示；U7 60題、OS U9 147題正常讀取且題序維持。舊anon題庫讀取、欄位層級content讀取與計數RPC權限均為false，service_role讀取保留。沒有建立正式測試帳號、投稿假題或封鎖真實訪客；新增帳號／重設密碼／封鎖期限與解封的行為驗證為本機隔離測試，不冒稱已對正式使用者執行。自訂username尚由管理員自行指定，原Email／原密碼可作過渡登入。
