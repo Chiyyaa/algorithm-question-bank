@@ -1008,7 +1008,7 @@
       "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
       "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
     ],
-    "type": "disputed",
+    "type": "fill_blank",
     "question": "貪婪演算法通常能達到 [__1__] 時間複雜度 (請用小寫英文回答)",
     "options": [],
     "options_status": "not_applicable",
@@ -1252,7 +1252,7 @@
       "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
       "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
     ],
-    "type": "disputed",
+    "type": "fill_blank",
     "question": "完成 以下的 HUFFMAN 演算法虛擬碼 依照課本合併時頻率小的在左、大的在右 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             [__1__]  <- x <- EXTRACT-MIN(Q)\n6             [__2__]  <- y <- EXTRACT-MIN(Q)\n7             [__3__]  <- f[x] +  [__4__] \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)",
     "options": [],
     "options_status": "not_applicable",
@@ -1276,7 +1276,7 @@
       "演算法_U11_貪婪演算法_題庫_20261205_整理版.txt",
       "https://course-library-submissions.orange06.workers.dev/course-library/algorithms.html?v=theme-toggle-20261027"
     ],
-    "type": "disputed",
+    "type": "fill_blank",
     "question": "完成 以下的 HUFFMAN 演算法虛擬碼 合併時頻率小的在右、大的在左 \n\nHUFFMAN(C)\n1  n <- |C|\n2  Q <- C\n3  for i <- 1 to n - 1\n4       do allocate a new node z\n5             [__1__]  <- x <- EXTRACT-MIN(Q)\n6             [__2__]  <- y <- EXTRACT-MIN(Q)\n7             [__3__]  <- f[x] +  [__4__] \n8            INSERT(Q, z)\n9  return EXTRACT-MIN(Q)",
     "options": [],
     "options_status": "not_applicable",

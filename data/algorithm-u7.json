@@ -139,7 +139,7 @@
   {
     "id": 6,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "中位數選擇法（Median Order / Quickselect） 假設我們有以下 18 個未排序的整數： 42, 17, 89, 8, 55, 23, 71, 94, 12, 59, 31, 76, 5, 50, 82, 29, 66, 37 當他進行第一輪分割後 選中的基準值 (Pivot) 為何 [__1__] 我們要找的目標 是在比基準值 (Pivot) 大的組裡的 第幾小的數 [__2__]",
     "options": [],
@@ -324,7 +324,7 @@
   {
     "id": 13,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "同時尋找最大與最小值時，配對比較法總共需要 [__1__] 次比較 (請用小寫英文與分數型態回答)",
     "options": [],
@@ -401,7 +401,7 @@
   {
     "id": 16,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "為了保證線性時間， median order 裡面的Select 演算法將元素分成 [__1__] 組 (請用小寫英文回答)",
     "options": [],
@@ -455,7 +455,7 @@
   {
     "id": 18,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "中位數是第 [__1__] 個順序統計量 (請用小寫英文回答)",
     "options": [],
@@ -627,7 +627,7 @@
   {
     "id": 24,
     "title": "",
-    "type": "disputed",
+    "type": "choice",
     "source_type": "多選",
     "question": "Randomized-Select 中，Randomized-Partition 的意義？",
     "options": [
@@ -654,7 +654,7 @@
   {
     "id": 25,
     "title": "",
-    "type": "disputed",
+    "type": "choice",
     "source_type": "單選",
     "question": "下列何者是中位數（Median）的定義？",
     "options": [
@@ -932,7 +932,7 @@
   {
     "id": 35,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "中位數選擇法（Median Order / Quickselect） 假設我們有以下 18 個未排序的整數： 42, 17, 89, 8, 55, 23, 71, 94, 12, 63, 31, 76, 5, 50, 82, 29, 66, 37 當他進行第一輪分割後 選中的基準值 (Pivot) 為何 [__1__] 比基準值 (Pivot) 大的有幾個 [__2__]",
     "options": [],
@@ -1310,7 +1310,7 @@
   {
     "id": 49,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "尋找第二小元素在最壞情況下需要 [__1__] 次比較 (請用小寫英文回答)",
     "options": [],
@@ -1528,7 +1528,7 @@
   {
     "id": 57,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "Randomized-Select 演算法在 [__1__] 情況下表現最快 (請用小寫英文回答)",
     "options": [],
@@ -1555,7 +1555,7 @@
   {
     "id": 58,
     "title": "",
-    "type": "disputed",
+    "type": "choice",
     "source_type": "多選",
     "question": "Randomized-Select 最壞情況的發生條件？",
     "options": [
@@ -1582,7 +1582,7 @@
   {
     "id": 59,
     "title": "",
-    "type": "disputed",
+    "type": "fill_blank",
     "source_type": "填空題",
     "question": "中位數選擇法（Median Order / Quickselect） 假設我們有以下 18 個未排序的整數： 42, 17, 89, 8, 55, 23, 71, 94, 12, 63, 31, 76, 5, 50, 82, 29, 66, 37 當他進行第一輪分割後 要找的目標在比選中的基準值 (Pivot) 大的組別裡面的第幾個 [__1__] 比基準值 (Pivot) 小的有幾個 [__2__]",
     "options": [],

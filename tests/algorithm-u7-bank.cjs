@@ -1,21 +1,40 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
 const root=process.env.U7_PROJECT_ROOT||path.resolve(__dirname,'..'),bank=JSON.parse(fs.readFileSync(path.join(root,'data/algorithm-u7.json'),'utf8')),classification=JSON.parse(fs.readFileSync(path.join(root,'data/algorithm-u7-classification.json'),'utf8'));
 (async()=>{
+ // Source-approved answers retain stable IDs and original option/blank order.
+ assert.equal(bank.filter(q=>q.type==='disputed').length,0);
+ const batch=await import('../js/batch-core.js');
+ const index=batch.createBatchIndex(bank.map(q=>({...q,subject:'algorithm',unit:'u7'})));
+ for(const id of [6,13,16,18,24,25,35,49,57,58,59]){
+  const q=bank.find(q=>q.id===id);
+  const input={number:id,stem:q.question,kind:q.source_type==='填空題'?'fill':q.source_type==='單選'?'single':'multiple',options:q.options.map((o,i)=>({label:String.fromCharCode(65+i),text:batch.stripBatchOption(o)})),blankCount:(q.question.match(/_{3,}|\[__(\d+)__\]/g)||[]).length,issues:[]};
+  const result=batch.compareBatchQuestions([input],index,{subject:'algorithm',unit:'u7'})[0];
+  assert.equal(result.status,'matched','Source-approved U7 #'+id+': '+result.reason);
+  assert.ok(result.answers.length>0);
+ }
+
+ // Verify eligibility and grading against the current U7-only scope of this test.
+ const practiceModule=new vm.SourceTextModule(fs.readFileSync(path.join(root,'js/practice-core.js'),'utf8'),{context:vm.createContext({crypto:require('node:crypto').webcrypto})});
+ await practiceModule.link(()=>{throw Error('Unexpected practice dependency');});await practiceModule.evaluate();
+ const practice=practiceModule.namespace,pool=practice.buildPracticePool(bank,'algorithm','u7');assert.equal(pool.length,60);
+ for(const id of [6,13,16,18,24,25,35,49,57,58,59])assert.ok(pool.some(q=>q.id===id),'Restored practice #'+id);
+ for(const q of pool){assert.equal(practice.gradePracticeQuestion(q,q.kind==='fill'?q.answers:q.expected),true,'Source grading #'+q.id);if(q.kind==='fill')assert.equal(practice.gradePracticeQuestion(q,q.answers.map(()=>'')),false);else if(q.kind==='multiple'&&q.expected.length>1)assert.equal(practice.gradePracticeQuestion(q,q.expected.slice(1)),false);}
+ for(const count of [15,30,'all']){const session=practice.createPractice(pool,'algorithm','u7',count);assert.equal(session.items.length,count==='all'?60:count);assert.equal(new Set(session.items.map(q=>q.id)).size,session.items.length);}
  assert.equal(bank.length,60);assert.equal(new Set(bank.map(q=>q.id)).size,60);assert.deepEqual(bank.map(q=>q.id),Array.from({length:60},(_,i)=>i+1));
  assert.equal(bank.filter(q=>q.options.length===4).length,40);for(const kind of ['單選','多選','填空題'])assert.equal(bank.filter(q=>q.source_type===kind).length,20);
  assert.equal(classification.records.length,51);assert.equal(classification.records.filter(q=>q.classification==='misclassified_os').length,30);assert.equal(classification.records.filter(q=>q.classification==='integrated_algorithm').length,21);
  for(const r of classification.records.filter(q=>q.classification==='integrated_algorithm')){assert.equal(r.canonical_ids.length,1);assert.ok(bank.find(q=>q.id===r.canonical_ids[0]).previous_shared_ids.includes(r.id));}
  for(const [id,target] of [[6,'59'],[35,'63'],[59,'63']])assert.ok(bank.find(q=>q.id===id).correct_answer.includes(target)||bank.find(q=>q.id===id).question.includes(target));
  assert.match(bank.find(q=>q.id===6).question,/59/);assert.match(bank.find(q=>q.id===35).question,/63/);assert.notEqual(bank.find(q=>q.id===35).question,bank.find(q=>q.id===59).question);
- for(const id of [30,42,53])assert.equal(bank.find(q=>q.id===id).sources.length,2);
+ for(const id of [30,42,53])assert.equal(bank.find(q=>q.id===id).sources.length,4);
  if(process.env.U7_SOURCE_FILE){
   const text=fs.readFileSync(process.env.U7_SOURCE_FILE,'utf8').replace(/\r/g,''),heads=[...text.matchAll(/^(ALG7-EXPORT-(\d{3})|U[A-F0-9]{32})\s*$/gm)];
   const blocks=[{id:1,raw:text.slice(0,heads[0].index),inferred:true},...heads.map((h,i)=>({id:h[2]?Number(h[2]):null,raw:text.slice(h.index+h[0].length,heads[i+1]?.index??text.length)}))];
   assert.equal(blocks.length,63);
   for(const b of blocks.filter(b=>b.id)){const lines=b.raw.trim().split('\n');if(!b.inferred){lines.shift();lines.shift();}const pos=lines.findIndex(l=>l.trim()==='正確答案');assert.ok(pos>=0);const body=lines.slice(0,pos),tail=lines.slice(pos+1);const end=tail.findIndex(l=>/^由提供|^由網站|^答案說明$|^觀念提示/.test(l.trim()));const answers=(end<0?tail:tail.slice(0,end)).map(l=>l.trim()).filter(Boolean);const indices=body.map((l,i)=>/^[1-9]\.$/.test(l.trim())?i:-1).filter(i=>i>=0);const question=(indices.length?body.slice(0,indices[0]):body).join('\n').trim().replace(/^\*{2,}/,'');const opts=indices.map((idx,i)=>body.slice(idx+1,indices[i+1]??body.length).filter(l=>l.trim()!=='✓ 正確').join('\n').trim());const q=bank.find(q=>q.id===b.id);assert.equal(q.question,question);assert.deepEqual(q.options.map(x=>x.replace(/^[A-D]\.\s*/,'')),opts);assert.equal(q.correct_answer,answers.map((s,i)=>opts.length||answers.length===1?s:'（'+(i+1)+'）'+s).join('\n'));}
  }
- let fail=false;async function load(){const m=new vm.SourceTextModule(fs.readFileSync(path.join(root,'js/question-curation.js'),'utf8'),{context:vm.createContext({URL,fetch:async()=>{if(fail)throw Error('offline');return{ok:true,json:async()=>classification};}}),initializeImportMeta:x=>{x.url='https://example.com/js/question-curation.js';}});await m.link(()=>{throw Error('Unexpected import');});await m.evaluate();return m.namespace;}
- const core=await load(),shared=classification.records.map(q=>({...q,shared_question:true}));assert.equal((await core.curatePublishedQuestions(shared,'algorithm','u7')).length,0);assert.equal(await core.curatePublishedQuestions(shared,'os','u7'),shared);
+ let fail=false;async function load(){const m=new vm.SourceTextModule(fs.readFileSync(path.join(root,'js/question-curation.js'),'utf8'),{context:vm.createContext({URL,AbortSignal,fetch:async(url)=>{if(fail)throw Error('offline');return{ok:true,json:async()=>String(url).includes('shared-bank-integration.json')?JSON.parse(fs.readFileSync(path.join(root,'data/shared-bank-integration.json'),'utf8')):classification};}}),initializeImportMeta:x=>{x.url='https://example.com/js/question-curation.js';}});await m.link(()=>{throw Error('Unexpected import');});await m.evaluate();return m.namespace;}
+ const core=await load(),shared=classification.records.map(q=>({...q,shared_question:true}));assert.equal((await core.curatePublishedQuestions(shared,'algorithm','u7')).length,0);assert.equal(JSON.stringify(await core.curatePublishedQuestions(shared,'os','u7')),JSON.stringify(shared));
  for(const field of ['question','correct_answer','type','options']){const changed={...shared[0],[field]:field==='options'?['新選項']:'修改'};assert.equal(core.omitProcessedAlgorithmU7([changed],classification)[0],changed);}
  const fresh={...shared[0],id:1000000999};assert.equal(core.omitProcessedAlgorithmU7([fresh],classification)[0],fresh);
  fail=true;const retry=await load();await assert.rejects(()=>retry.curatePublishedQuestions(shared,'algorithm','u7'),/分類資料/);fail=false;assert.equal((await retry.curatePublishedQuestions(shared,'algorithm','u7')).length,0);
