@@ -1,11 +1,14 @@
+import {publicBank} from './public-bank.js';
+import {handleAccounts,requireMember,json as accountJSON} from './account-portal.js';
+import {createSiteGuard} from './site-guard.js';
 import {cleanContribution} from '../js/submission-core.js';
 const MAX_BYTES=600000;
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-export default {
+const submissions = {
     async fetch(request,env) {
         const url=new URL(request.url),path=url.pathname;
         if(!path.startsWith('/api/contributions/'))return new Response('Not found',{status:404});
-        const enabled=env.SUBMISSION_ENABLED==='true'&&!!env.SUPABASE_SECRET_KEY&&!!env.TURNSTILE_SECRET_KEY&&!!env.TURNSTILE_SITE_KEY;
+        const enabled=env.ACCOUNT_SYSTEM_ENABLED==='true'&&env.SUBMISSION_ENABLED==='true'&&!!env.SUPABASE_SECRET_KEY&&!!env.TURNSTILE_SECRET_KEY&&!!env.TURNSTILE_SITE_KEY;
         if(path==='/api/contributions/config'&&request.method==='GET')return reply({enabled,siteKey:enabled?env.TURNSTILE_SITE_KEY:null});
         if(path!=='/api/contributions/submit'||request.method!=='POST')return reply({error:'不支援的請求'},405);
         if(!enabled)return reply({error:'投稿服務設定中，請稍後再試。'},503);
@@ -20,6 +23,7 @@ export default {
             const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
             if(!body||Object.keys(body).some(k=>!['requestId','subject','unit','questions','token'].includes(k))||!/^([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.test(body.requestId)||!['algorithm','os'].includes(body.subject)||!/^u([2-9]|[1-9][0-9]{1,2})$/.test(body.unit)||!Array.isArray(body.questions)||!body.questions.length||body.questions.length>100||typeof body.token!=='string'||body.token.length>2048) return reply({error:'格式不符'},400);
             requestId=body.requestId;const questions=body.questions.map(cleanContribution);acceptedFormat=true;
+            {const member=await requireMember(request,env);if(!['admin','contributor'].includes(member.role))return reply({error:'此帳號沒有題庫投稿權限。'},403);if(await siteGuard.blockedAccount(member.user_id,env))return reply({error:'帳號已被封鎖。'},403);}
             const metadata=await env.ASSETS.fetch(new Request(new URL('/deployment.json',url)));
             const catalogRevision=(await metadata.json()).contributionCatalogRevision;
             if(!metadata.ok||!/^([0-9a-f]{64})$/.test(catalogRevision||''))return reply({error:'題庫資料更新中，請稍後再投稿。'},503);
@@ -37,8 +41,20 @@ export default {
             console.log({event:'question_contribution',requestId,subject:body.subject,unit:body.unit,result:'complete',received:questions.length,added:data.added,duplicates:data.duplicates,review:data.review,questionIds:data.question_ids,historyPruned:data.history_pruned});
             return reply(data);
         } catch(error) {
+            if(error?.status===401||error?.status===403)return reply({error:error.message},error.status);
             if(error?.message==='格式不符'||!acceptedFormat&&(error instanceof SyntaxError||error instanceof TypeError))return reply({error:'格式不符'},400);
             console.log({event:'question_contribution',requestId,result:'failed',code:'unavailable'});return reply({error:'投稿未完成，請稍後重試。'},503);
         }
     }
 };
+
+const siteGuard=createSiteGuard();
+export default {async fetch(request,env,ctx){
+ const denied=await siteGuard.check(request,env,ctx);if(denied)return denied;
+ const path=new URL(request.url).pathname;
+ if(path.startsWith('/api/public-bank/'))return publicBank(request,env);
+ if(path.startsWith('/api/accounts/'))return handleAccounts(request,env);
+ if(path.startsWith('/api/contributions/'))return submissions.fetch(request,env);
+ if(env.SITE_GUARD_ENABLED==='true')return env.ASSETS.fetch(request);
+ return new Response('Not found',{status:404});
+}};

@@ -34,7 +34,7 @@ function safeError(data) {
         PASSWORD_RESET_FAILED:'密碼重設未確認成功，請稍後重新產生一次；帳號與題目仍保留。'
     };
     for(const [code,message] of Object.entries(messages)) if(text.includes(code)) return message;
-    if(/invalid login credentials/i.test(text)) return 'Email 或密碼不正確。';
+    if(/invalid login credentials/i.test(text)) return '帳號或密碼不正確。';
     if(/rate limit|too many/i.test(text)) return '操作過於頻繁，請稍後再試。';
     if(/password/i.test(text)) return '密碼不符合要求，請使用至少 12 個字元。';
     return '操作未完成，請重新登入或稍後再試。';
@@ -66,36 +66,32 @@ export async function api(path,{method='GET',body,authenticated=true,headers={}}
     if(!response.ok){const error=new Error(safeError(data));error.definitive=response.status>=400&&response.status<500&&response.status!==408;error.httpStatus=response.status;throw error;}
     return data;
 }
-export async function login(email,password) {
-    const data=await api('/auth/v1/token?grant_type=password',{method:'POST',authenticated:false,body:{email,password}});
-    storeSession(data);
-    try {return await currentMember();} catch(error){forgetSession();throw error;}
+export async function accountAPI(path,{method='GET',body,authenticated=true}={},retry=true){
+ if(authenticated&&!session?.access_token)throw new Error('請先登入。');
+ const response=await fetch(new URL('../api/accounts/'+path,import.meta.url),{method,headers:{'Content-Type':'application/json',...(authenticated?{Authorization:'Bearer '+session.access_token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(30000)});
+ if(response.status===401&&authenticated&&retry){await refresh();return accountAPI(path,{method,body,authenticated},false);}
+ const data=await response.json().catch(()=>null);if(!response.ok){const e=new Error(data?.error||'操作未完成，請稍後再試。');e.httpStatus=response.status;throw e;}return data;
 }
-export async function logout() { try{if(session)await api('/auth/v1/logout',{method:'POST'});}finally{forgetSession();} }
-export async function currentMember() {
-    if(!session)return null;
-    // Verify identity with Auth; do not trust a browser-stored role or user id.
-    const user=await api('/auth/v1/user');
-    const rows=await api('/rest/v1/collaboration_members?select=*&user_id=eq.'+encodeURIComponent(user.id));
-    const member=rows[0];if(!member?.active)throw new Error('帳號沒有協作權限，或已被停用。');
-    return member;
+export async function login(account,password){
+ const data=await accountAPI('login',{method:'POST',authenticated:false,body:{account,password}});storeSession(data);return data.member;
+}
+export async function logout(){try{await accountAPI('logout',{method:'POST',body:{},authenticated:false});if(session)await api('/auth/v1/logout',{method:'POST'});}finally{forgetSession();}}
+export async function currentMember(){if(!session)return null;return (await accountAPI('me')).member;}
+export function sessionHeaders(){return session?.access_token?{Authorization:'Bearer '+session.access_token}:{};}
+async function publicBank(path){
+ if(!collaborationEnabled())return [];
+ const response=await fetch(new URL('../api/public-bank/'+path,import.meta.url),{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+ if(!response.ok)throw new Error(response.status===429?'讀取過於頻繁，請稍後再試。':'共用題庫暫時無法載入，請稍後重試。');return response.json();
 }
 export const rpc = async (name,body) => {
     const data=await api('/rest/v1/rpc/'+name,{method:'POST',body});
     return Array.isArray(data)?data[0]:data;
 };
-let publicFeedAvailable=true;
-export async function publishedCounts(){
- if(!collaborationEnabled())return [];
- let rows;try{rows=await api('/rest/v1/rpc/'+(publicFeedAvailable?'public_question_feed_counts':'published_question_counts'),{method:'POST',body:{},authenticated:false});}
- catch(error){if(!publicFeedAvailable||error.httpStatus!==404)throw error;publicFeedAvailable=false;rows=await api('/rest/v1/rpc/published_question_counts',{method:'POST',body:{},authenticated:false});}
- return rows.filter(row=>row.unit_id!=='treasure');
-}
-export async function publishedQuestionRows(params,{headers={},request=api}={}){
- const query=new URLSearchParams(params);
- if(publicFeedAvailable){try{return await request('/rest/v1/published_question_feed?'+query,{authenticated:false,headers});}catch(error){if(error.httpStatus!==404)throw error;publicFeedAvailable=false;}}
- query.set('select',(query.get('select')||'*').replace(/,?public_source/g,''));
- return request('/rest/v1/published_questions?'+query,{authenticated:false,headers});
+export async function publishedCounts(){return (await publicBank('counts')).filter(row=>row.unit_id!=='treasure');}
+export async function publishedQuestionRows(params,{headers={}}={}){
+ const query=new URLSearchParams(params),subject=(query.get('subject_id')||'').replace(/^eq\./,''),unit=(query.get('unit_id')||'').replace(/^eq\./,'');
+ const offset=Number(query.get('offset')||headers.Range?.split('-')[0]||0);
+ return publicBank('questions?'+new URLSearchParams({subject,unit,offset:String(offset)}));
 }
 export async function listSubmissions({status,author,offset=0}={}){
     const params=new URLSearchParams({select:'*,published_questions(visible),question_replacements(visible,target_id,revision),question_replacement_publications(is_current,target_id,unit_id)',order:'updated_at.desc,id.desc',limit:'100',offset:String(offset),unit_id:'neq.treasure'});
@@ -109,8 +105,8 @@ export async function changePassword(password){return api('/auth/v1/user',{metho
 export async function manageAccount(body){return api('/functions/v1/manage-collaborators',{method:'POST',body});}
 export async function loadQuestionReplacements(subject,unit) {
     if(unit==='treasure'||!collaborationEnabled())return [];
-    const params=new URLSearchParams({select:'target_id,target_kind,content,base_content,revision',subject_id:'eq.'+subject,unit_id:'eq.'+unit,visible:'eq.true',order:'target_id.asc',limit:'500'}),all=[];
-    for(let offset=0;offset<50000;offset+=500){params.set('offset',String(offset));const rows=await api('/rest/v1/question_replacements?'+params,{authenticated:false});if(!Array.isArray(rows))throw new Error('取代版本載入失敗。');all.push(...rows.map(r=>({...r.content,id:Number(r.target_id),replacement_question:true,replacement_base:r.base_content,replacement_revision:r.revision,shared_question:r.target_kind==='shared'})));if(rows.length<500)return all;}
+    const all=[];
+    for(let offset=0;offset<50000;offset+=500){const rows=await publicBank('replacements?'+new URLSearchParams({subject,unit,offset:String(offset)}));if(!Array.isArray(rows))throw new Error('取代版本載入失敗。');all.push(...rows.map(r=>({...r.content,id:Number(r.target_id),replacement_question:true,replacement_base:r.base_content,replacement_revision:r.revision,shared_question:r.target_kind==='shared'})));if(rows.length<500)return all;}
     throw new Error('取代版本超過載入上限。');
 }
 export async function loadPublishedQuestions(subject,unit) {

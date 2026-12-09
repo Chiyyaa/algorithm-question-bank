@@ -1,11 +1,13 @@
 import {SUBJECTS,mergeCollaborationUnits} from './units.js';
 import {parseBatchHTML,decodeBatchFile} from './batch-import.js';
 import {parseAnswerHTML,pairHTML} from './collaboration-import.js';
-import {loadPublishedQuestions,publishedCounts} from './collaboration-api.js';
+import {loadPublishedQuestions,publishedCounts,sessionHeaders} from './collaboration-api.js';
 import {mergeQuestionVersions} from './question-versions.js';
 import {curatePublishedQuestions} from './question-curation.js';
 import {assessContributions,inferDestination} from './submission-core.js';
 import {escapeHtml as esc} from './utils.js';
+const auth=await import('./account-portal.js');
+await auth.ready;
 const $=id=>document.getElementById(id),names={algorithm:'演算法',os:'作業系統'};
 let version=0,busy=false,publishing=false,entries=[],bank=[],classified=[],requestId=null,challenge=null,token='',config=null;
 const builtInCache=new Map();
@@ -14,7 +16,7 @@ const retryChallenge=document.createElement('button');retryChallenge.type='butto
 const publicationStatus=(text,error=false)=>{publishStatus.textContent=text;publishStatus.classList.toggle('is-error',error);};
 retryChallenge.addEventListener('click',()=>{if(busy||challenge===null||!window.turnstile)return;token='';publicationStatus('正在重新驗證……');window.turnstile.reset(challenge);sync();});
 const status=(text,error=false)=>{$('contributionStatus').textContent=text;$('contributionStatus').classList.toggle('is-error',error);};
-function sync(){ $('publishContribution').textContent=publishing?'正在送出……':'送出並公開新題';retryChallenge.hidden=busy||!config?.enabled||!!token||challenge===null||$('submissionActions').hidden; for(const id of ['questionFile','answerFile','clearFiles','contributionSubject','contributionUnit'])$(id).disabled=publishing; $('analyzeFiles').disabled=busy||!$('questionFile').files.length||!$('answerFile').files.length;$('publishContribution').disabled=busy||!config?.enabled||!token||!$('confirmPublication').checked||!classified.some(e=>e.kind==='new');$('compareDestination').disabled=busy; }
+function sync(){ $('publishContribution').textContent=publishing?'正在送出……':'送出並公開新題';retryChallenge.hidden=busy||!config?.enabled||!!token||challenge===null||$('submissionActions').hidden; for(const id of ['questionFile','answerFile','clearFiles','contributionSubject','contributionUnit'])$(id).disabled=publishing; $('analyzeFiles').disabled=!auth.canContribute()||busy||!$('questionFile').files.length||!$('answerFile').files.length;$('publishContribution').disabled=!auth.canContribute()||busy||!config?.enabled||!token||!$('confirmPublication').checked||!classified.some(e=>e.kind==='new');$('compareDestination').disabled=!auth.canContribute()||busy; }
 function clearAnalysis(){publicationStatus('');version++;entries=[];classified=[];requestId=null;token='';$('confirmPublication').checked=false;for(const id of ['destinationPanel','submissionPreview','submissionReceipt'])$(id).hidden=true;$('submissionList').replaceChildren();$('unresolvedList').replaceChildren();$('submissionActions').hidden=true;if(challenge!==null&&window.turnstile){window.turnstile.remove(challenge);challenge=null;}}
 for(const id of ['questionFile','answerFile'])$(id).addEventListener('change',()=>{clearAnalysis();busy=false;status('請確認兩份檔案為同一批題目，再開始辨識。');sync();});
 $('clearFiles').addEventListener('click',()=>{clearAnalysis();busy=false;$('questionFile').value='';$('answerFile').value='';status('請選擇題目頁與對應答案頁。');sync();});
@@ -61,8 +63,10 @@ $('analyzeFiles').addEventListener('click',async()=>{clearAnalysis();const activ
 $('compareDestination').addEventListener('click',async()=>{if(!entries.length||busy)return;const active=++version;busy=true;sync();status('正在重新核對最新題庫……');try{bank=await loadBank();if(active===version)showAssessment();}catch(error){if(active===version)status(error.message||'核對未完成。',true);}finally{if(active===version){busy=false;sync();}}});
 $('confirmPublication').addEventListener('change',sync);
 $('publishContribution').addEventListener('click',async()=>{if($('publishContribution').disabled)return;const active=version,subject=$('contributionSubject').value,unit=$('contributionUnit').value;busy=true;publishing=true;sync();publicationStatus('正在送出新題並再次去重，請稍候……');status('正在送出新題並再次去重……');
- try{const r=await fetch('./api/contributions/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId,subject,unit,questions:classified.filter(e=>e.kind==='new').map(e=>e.content),token}),signal:AbortSignal.timeout(30000)});const receipt=await r.json();if(active!==version)return;if(!r.ok)throw Error(receipt.error||'投稿未完成。');
+ try{const r=await fetch('./api/contributions/submit',{method:'POST',headers:{'Content-Type':'application/json',...sessionHeaders()},body:JSON.stringify({requestId,subject,unit,questions:classified.filter(e=>e.kind==='new').map(e=>e.content),token}),signal:AbortSignal.timeout(30000)});const receipt=await r.json();if(active!==version)return;if(!r.ok)throw Error(receipt.error||'投稿未完成。');
  $('submissionReceipt').hidden=false;$('submissionActions').hidden=true;$('receiptSummary').textContent='新增 '+receipt.added+' 題 · 重複已排除 '+receipt.duplicates+' 題 · 需核對 '+receipt.review+' 題。';$('receiptId').textContent='投稿編號：'+receipt.request_id;
  $('publishedQuestionLinks').innerHTML=receipt.question_ids.map(id=>'<li><a href="./?subject='+subject+'&unit='+unit+'&question='+id+'" target="_blank" rel="noopener noreferrer">查看 '+names[subject]+' '+unit.toUpperCase()+' 第 '+id+' 題 ↗</a></li>').join('');publicationStatus('投稿已完成。');if(challenge!==null&&window.turnstile){window.turnstile.remove(challenge);challenge=null;}status('投稿已完成，新題已公開於友列協助題。');$('submissionReceiptHeading').focus({preventScroll:true});$('submissionReceipt').scrollIntoView({block:'start'});
  }catch(error){if(active===version){const message=error.name==='TimeoutError'?'送出逾時，請保留檔案並重新驗證後重試。':error.message||'投稿未完成，請保留檔案後重試。';status(message,true);publicationStatus(message,true);}}finally{if(active===version){busy=false;publishing=false;token='';sync();}}});
 sync();
+
+window.addEventListener('portal-auth-change',()=>{clearAnalysis();bank=[];busy=false;publishing=false;sync();});

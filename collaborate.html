@@ -1,82 +1,46 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<link rel="icon" type="image/jpeg" href="./images/site-icon.jpg?v=20261201">
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="referrer" content="strict-origin-when-cross-origin">
- <title>題庫協作</title>
- <link rel="stylesheet" href="./css/style.css?v=20261009-os">
- <link rel="stylesheet" href="./css/collaboration.css?v=20261030-preview2">
-</head>
-<body class="collaboration-page" data-subject="algorithm">
-<main class="collab-container">
- <div class="collab-topbar"><a class="back-link" href="./index.html">← 回到題庫</a><button id="collabTheme" type="button">夜間模式</button></div>
- <header class="collab-header"><div><p class="eyebrow">一起整理，安心練習</p><h1>題庫協作</h1><p class="subtitle">匯入題目與答案，比對缺漏，由管理員審核後發布。</p></div>
- <div id="accountBar" hidden><span id="accountName"></span><button id="passwordOpen" type="button">變更密碼</button><button id="logoutBtn" type="button">登出</button></div></header>
- <p id="collabMessage" role="status" aria-live="polite" hidden></p>
- <section id="notConfigured" class="form-card" hidden><h2>協作服務準備中</h2><p>目前仍可正常使用公開題庫，協作登入將在服務啟用後開放。</p></section>
- <section id="loginCard" class="form-card login-card" hidden>
-  <h2>協作者登入</h2><p class="subtitle">請使用管理員提供的帳號。</p>
-  <form id="loginForm"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" required maxlength="254">
-  <label for="loginPassword">密碼</label><input id="loginPassword" type="password" autocomplete="current-password" required>
-  <button class="primary-btn" type="submit">登入</button></form>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>題庫投稿｜學習題庫</title><link rel="icon" href="./images/site-icon.jpg?v=20261201"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/contribute.css"><link rel="stylesheet" href="./css/account-portal.css"></head><body>
+<main class="contribution-page"><div class="portal-top"><a class="back-link" href="./BeMYaeweareaespa/">← 返回首頁</a><button id="portalTheme" type="button">切換日夜</button></div>
+<header><p class="eyebrow">共同補齊題庫</p><h1>題庫投稿</h1><p class="subtitle">登入後匯入題目與標準答案，核對去重後加入友列協助題。</p></header>
+<p id="portalMessage" role="status" aria-live="polite"></p>
+<section id="portalLogin" class="contribution-form"><h2>帳號登入</h2><form id="portalLoginForm"><div class="field-grid"><label>帳號<input id="portalAccount" autocomplete="username" required maxlength="254"></label><label>密碼<input id="portalPassword" type="password" autocomplete="current-password" required maxlength="512"></label></div><p class="muted">既有帳號尚未設定自訂帳號時，可先用原Email登入；密碼不變。</p><button class="primary-btn" type="submit">登入</button></form></section>
+<section id="portalAccountBar" class="contribution-form" hidden><div class="portal-top"><strong id="portalIdentity"></strong><div class="actions"><button id="portalChangePassword" type="button">變更密碼</button><button id="portalLogout" type="button">登出</button></div></div><p id="portalRoleHint" class="muted"></p></section>
+<details id="portalApply" class="contribution-form"><summary>申請帳號／重設密碼／停用本人帳號</summary><form id="accountRequestForm">
+<div class="field-grid"><label>申請項目<select id="requestKind"><option value="create">新增帳號</option><option value="reset">重設密碼</option><option value="disable">停用本人帳號（須登入）</option></select></label><label>申請身分<select id="requestRole"><option value="user">使用者</option><option value="contributor">協作者</option></select></label><label>帳號<input id="requestUsername" required pattern="[a-z0-9][a-z0-9_.-]{2,31}" minlength="3" maxlength="32" autocomplete="off"></label><label>顯示名稱<input id="requestName" required maxlength="80" autocomplete="off"></label><label>方便管理員核對的聯絡方式<input id="requestContact" required maxlength="200" autocomplete="off"></label><label>申請說明<input id="requestReason" maxlength="500"></label></div>
+<p class="muted">帳號使用3～32字元的小寫英文、數字、點、底線或連字號。請勿填密碼或證件。管理員會先核對本人身分，核准後私下交付初始／重設密碼。</p>
+<div id="accountChallenge"></div><div class="actions"><button id="prepareRequest" type="button">開始驗證</button><button id="sendAccountRequest" class="primary-btn" type="submit" disabled>送出申請</button></div></form></details>
+<section id="portalWorkspace" hidden> <section class="contribution-form" aria-label="投稿檔案">
+  <div class="field-grid"><label>題目頁 HTML<input id="questionFile" type="file" accept=".html,.htm"></label><label>答案頁 HTML<input id="answerFile" type="file" accept=".html,.htm"></label></div>
+  <p class="muted">範本：題目頁須含完整題幹、選項或填空欄位；答案頁須逐題列出題目與「正確答案」。每份上限 2 MB、每批 100 題。</p>
+  <details><summary>查看範本說明</summary><p class="muted">支援「獵妖與修練」題目頁與對應結果頁。若同一份 HTML 同時包含兩種結構，可在兩欄選擇同一檔案。只有你的作答、缺少標準答案，或結構不完整時會顯示「格式不符」。</p><p class="muted">原始 HTML 只在裝置內讀取；送出時只傳送你預覽確認的新題目、選項、正確答案與科目／單元。請勿投稿個人資料。</p></details>
+  <div class="actions"><button id="analyzeFiles" class="primary-btn" type="button" disabled>辨識並核對題庫</button><button id="clearFiles" type="button">清除檔案</button></div>
+  <p id="contributionStatus" role="status" aria-live="polite">請選擇題目頁與對應答案頁。</p>
  </section>
- <section id="collabWorkspace" hidden>
-  <nav class="collab-tabs" aria-label="協作功能">
-   <button type="button" data-tab="mine" aria-pressed="true">我的題目</button>
-   <button type="button" data-tab="pending" data-admin hidden>待審核</button>
-   <button type="button" data-tab="published" data-admin hidden>已發布</button>
-   <button type="button" data-tab="members" data-admin hidden>協作者</button>
-   <button type="button" data-tab="audit">操作紀錄</button>
-   <button id="refreshCollab" type="button">重新整理</button>
-  </nav>
-  <div id="questionsView" class="collab-grid">
-   <section class="form-card" id="submissionEditor">
-    <div class="section-heading"><h2 id="editorHeading">新增題目</h2><button id="newSubmission" type="button">開新草稿</button></div>
-    <form id="submissionForm">
-     <div class="destination-fields"><div><label for="submissionSubject">科目</label><select id="submissionSubject"></select></div><div><label for="submissionUnit">單元</label><select id="submissionUnit"></select></div></div>
-     <button id="openUnitDialog" type="button">＋ 新增單元</button>
-     <section class="html-import" aria-labelledby="htmlImportHeading"><h3 id="htmlImportHeading">匯入題目與答案 HTML</h3><p class="help-text">選擇同一次測驗的兩份檔案。系統會核對題幹與選項，排除已收錄的相同題目。</p><div class="html-file-grid"><div><label for="contributionQuestionFile">題目頁 .html</label><input id="contributionQuestionFile" type="file" accept=".html,.htm"></div><div><label for="contributionAnswerFile">答案頁 .html</label><input id="contributionAnswerFile" type="file" accept=".html,.htm"></div></div><p class="help-text">每份上限 2 MB，每批最多 100 題。只擷取題目與正確答案，不上傳整份網頁。</p><button id="importContribution" class="primary-btn" type="button">解析並比對題庫</button><p id="importStatus" role="status" aria-live="polite"></p></section>
-     <details id="manualContribution"><summary>手動補充或修改題目</summary>
-     <label for="submissionDraft">題目與答案（可貼上多題）</label>
-     <textarea id="submissionDraft" rows="12" placeholder="題目：請輸入題目&#10;&#10;你的答案：&#10;請貼上作答內容&#10;&#10;正確答案：&#10;請貼上正確答案&#10;&#10;得分：1 / 1"></textarea>
-     <p class="help-text">每題以「題目：」開頭，並包含「正確答案：」。多題貼上後請先預覽；得分會忽略，不同的作答答案會保留為錯答備註。每批最多 100 題，每帳號每小時最多新增 300 題。</p>
-     <button id="previewSubmissions" class="batch-preview-button" type="button">解析並逐題預覽</button>
-     </details>
-     <section id="batchPreview" class="batch-preview" aria-label="批次題目預覽" hidden>
-      <div class="section-heading"><h2 id="batchPreviewHeading" tabindex="-1">批次題目預覽</h2><div id="batchPreviewTools"><button id="closeBatchPreview" type="button">返回編輯</button></div></div>
-      <p id="batchFileIssue" class="batch-error" role="alert" hidden></p>
-      <p id="batchDestination" class="help-text"></p><p id="batchSummary" role="status" aria-live="polite"></p>
-      <p class="help-text">只處理勾選的題目；格式錯誤需先修正或取消勾選。已成功的題目不會重送。</p>
-      <p id="batchProgress" role="status" aria-live="polite"></p>
-      <div id="batchItems"></div>
-     </section>
-     <div id="submissionActions"><p id="batchActionSummary" role="status" aria-live="polite" hidden></p><button id="batchReconcile" type="button" hidden>查核送出狀態</button><div class="form-actions"><button id="saveSubmission" type="button">儲存草稿</button><button id="submitForReview" class="primary-btn" type="submit">送出審核</button></div></div>
-     <p class="help-text">草稿只有你與管理員可見；送審不會直接公開。管理員會對照原題與新題，決定取代指定舊題或新增一題。</p>
-    </form>
-   </section>
-   <section><div class="section-heading"><h2 id="listHeading">我的題目</h2><span id="submissionCount"></span></div><div id="bulkReviewToolbar" class="bulk-review-toolbar" hidden><p id="bulkReviewCount" role="status" aria-live="polite"></p><div class="form-actions"><button id="selectPendingAll" type="button">全選已載入題目（最多 100 題）</button><button id="clearPendingSelection" type="button">取消全選</button><button id="previewBulkReview" class="primary-btn" type="button">預覽並批次審核</button></div></div><div id="submissionList"></div><button id="moreSubmissions" type="button" hidden>載入更多</button></section>
+ <section id="destinationPanel" class="contribution-form" hidden aria-label="科目與單元">
+  <h2>確認投稿位置</h2><p id="inferenceSummary" class="muted"></p>
+  <div class="field-grid"><label>科目<select id="contributionSubject"><option value="">請選擇</option><option value="algorithm">演算法</option><option value="os">作業系統</option></select></label><label>單元<select id="contributionUnit"><option value="">請選擇</option></select></label></div>
+  <button id="compareDestination" type="button">確認位置並重新核對</button>
+ </section>
+ <section id="submissionPreview" hidden aria-labelledby="submissionPreviewHeading">
+  <h2 id="submissionPreviewHeading" tabindex="-1">可投稿的新題</h2><p id="submissionSummary" class="muted"></p><ol id="submissionList"></ol>
+  <section id="unresolvedContributions" hidden><h2>無法直接投稿</h2><p class="muted">下列內容未列入送出，請核對檔案或原題庫。</p><ol id="unresolvedList"></ol></section>
+  <div id="submissionActions" class="contribution-form" hidden>
+   <p>僅管理員與協作者可投稿；送出後即公開到友列協助題。系統會再次排除重複題；每份投稿以一次送出為準。</p>
+   <label class="confirm-line"><input id="confirmPublication" type="checkbox">我已核對新題的科目、單元、選項與正確答案，同意立即公開。</label>
+   <div id="submissionChallenge"></div><p id="submissionAvailability" class="muted"></p>
+   <button id="publishContribution" class="primary-btn" type="button" disabled>送出並公開新題</button>
   </div>
-  <section id="membersView" hidden>
-   <div class="form-card"><h2>新增協作者</h2><form id="memberForm" class="member-form">
-    <div><label for="memberName">顯示名稱</label><input id="memberName" required maxlength="80" autocomplete="off"></div>
-    <div><label for="memberEmail">Email</label><input id="memberEmail" type="email" required maxlength="254" autocomplete="off"></div>
-    <button class="primary-btn" type="submit">建立帳號</button></form>
-    <p class="help-text">建立後顯示一次初始密碼，由你交給本人；不會自動寄信。</p>
-    <div id="createdCredentials" hidden><p id="credentialsHint">請先複製，再私下交給本人；登入後請變更密碼。</p><p id="credentialEmail"></p><label for="initialPassword">新密碼（離開本頁即不再顯示）</label><input id="initialPassword" readonly autocomplete="off"><div class="form-actions"><button id="copyCredentials" class="primary-btn" type="button">複製帳號與密碼</button><button id="dismissCredentials" type="button">已保存，隱藏密碼</button></div></div>
-   </div><h2>協作者帳號</h2><div id="memberList"></div>
-  </section>
-  <section id="auditView" hidden><h2>操作紀錄</h2><p class="help-text">最近 100 筆紀錄；資料庫保留完整歷程。</p><div id="auditList"></div></section>
  </section>
-</main>
-<dialog id="bulkReviewDialog" aria-labelledby="bulkReviewHeading"><div class="section-heading"><h2 id="bulkReviewHeading">批次審核</h2><button id="closeBulkReview" type="button" aria-label="關閉批次審核">✕</button></div><p class="help-text">請對照每題原題與新題，選擇取代或新增。需要修改新題內容時，請關閉後使用該題的「審核」。</p><p id="bulkReviewProgress" role="status" aria-live="polite"></p><div id="bulkReviewItems"></div><label for="bulkReviewNote">共同審核備註／退回原因（退回必填）</label><textarea id="bulkReviewNote" rows="3" maxlength="2000"></textarea><div class="form-actions"><button id="reconcileBulkReview" type="button" hidden>查核審核結果</button><button id="confirmBulkReturn" type="button">批次退回修改</button><button id="confirmBulkApprove" class="primary-btn" type="button">批次核准發布</button></div></dialog>
-<dialog id="reviewDialog"><div class="section-heading"><h2 id="reviewHeading">審核題目</h2><button id="closeReview" type="button" aria-label="關閉審核視窗">✕</button></div>
- <p id="reviewContext" class="subtitle"></p><label for="reviewDraft">題目與答案</label><textarea id="reviewDraft" rows="12" maxlength="60000"></textarea>
- <p class="help-text">「你的答案」若與正確答案不同，會公開為錯答備註；可修改或移除此段。</p>
- <label for="reviewNote">審核備註／退回原因</label><textarea id="reviewNote" rows="3" maxlength="2000"></textarea>
- <div class="form-actions"><button id="returnSubmission" type="button">退回修改</button><button id="approveSubmission" class="primary-btn" type="button">依選擇核准發布</button></div>
-</dialog>
-<dialog id="unitDialog"><h2>新增單元</h2><form id="unitForm"><p id="unitSubjectLabel"></p><label for="newUnitNumber">單元編號</label><input id="newUnitNumber" type="number" min="2" max="999" step="1" required placeholder="例如：7"><p class="help-text">第一題經管理員核准後，這個單元才會公開；相同編號會共用。</p><div class="form-actions"><button id="cancelUnit" type="button">取消</button><button class="primary-btn" type="submit">建立並選用</button></div></form></dialog>
-<dialog id="passwordDialog"><h2>變更密碼</h2><form id="passwordForm"><label for="newPassword">新密碼（至少 12 個字元）</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required><label for="confirmPassword">再次輸入新密碼</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" required><div class="form-actions"><button id="cancelPassword" type="button">取消</button><button type="submit" class="primary-btn">更新密碼</button></div></form></dialog>
-<script type="module" src="./js/collaboration.js?v=20261031-bank2"></script>
-</body></html>
+ <section id="submissionReceipt" class="contribution-form" hidden aria-labelledby="submissionReceiptHeading"><h2 id="submissionReceiptHeading" tabindex="-1">投稿結果</h2><p id="receiptSummary" role="status"></p><p id="receiptId" class="muted"></p><ul id="publishedQuestionLinks"></ul></section>
+</section>
+<section id="portalAdmin" hidden><h2>管理員後台</h2><button id="refreshPortalAdmin" type="button">更新管理資料</button><p class="muted">手動更新，不持續輪詢。IP與裝置僅供安全查核，不代表真實身分。封鎖／解封最多約30秒生效。</p>
+<div id="bankProtectionSetup" class="contribution-form" hidden><h3>完成動態題庫保護</h3><p>確認新版投稿與查題正常後，關閉資料庫舊的公開直讀入口，所有公開題目改由網站受保護入口提供。</p><button id="protectBank" type="button">完成存取保護</button></div>
+<div id="credentialResult" class="contribution-form" hidden><h3>當次帳密</h3><p>只在此次畫面顯示，請私下交付本人；離開或登出即清除。</p><pre id="credentialText"></pre><button id="hideCredentials" type="button">已保存，隱藏</button></div>
+<details open class="contribution-form"><summary>帳號申請</summary><div id="adminRequests"></div></details>
+<details class="contribution-form"><summary>帳號身分</summary><div id="adminMembers"></div></details>
+<details class="contribution-form" open><summary>近期使用狀況</summary><p class="muted">近5分鐘有頁面活動顯示「近期使用中」，不是精確在線人數。請求為約30秒節流彙整的觀測值；程序回收、跨節點、共用IP會影響統計。每個IP＋瀏覽器群組觀測分鐘值達120次會提示，僅提醒，不自動封鎖。</p><p id="visitorCapacityHint" class="muted"></p><div id="adminVisitors"></div></details>
+<details class="contribution-form" open><summary>封鎖紀錄</summary><div id="adminBlocks"></div></details>
+<details class="contribution-form"><summary>管理操作紀錄</summary><div id="adminSecurityAudit"></div></details></section>
+<p id="sitePrivacy" class="muted">本站為防止濫用，會記錄來源IP、瀏覽器／系統資訊、訪問時間與頁面路徑，僅管理員可查看。裝置為概略辨識，不收集裝置指紋、精確位置、密碼或上傳原始檔。紀錄達容量後停止新增訪客群組，不自動刪除既有資料。</p>
+</main><script type="module" src="./js/contribute.js"></script></body></html>

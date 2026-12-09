@@ -65,6 +65,8 @@
   "js/collaboration-theme.js",
   "js/collaboration.js",
   "js/contribute.js",
+  "js/account-portal.js",
+  "css/account-portal.css",
   "js/custom-questions.js",
   "js/duel-api.js",
   "js/duel.js",
