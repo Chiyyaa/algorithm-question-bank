@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../dist');
  browser=await chromium.launch({channel:'msedge',headless:true});
  const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-0000-4000-8000-000000000002',user:'10000000-0000-4000-8000-000000000003'};
  for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,390,320]){
- const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage(),errors=[],posts=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));let active=null,legacyReads=true;
+ const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage(),errors=[],posts=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));let active=null,legacyReads=true,visitorAgent='Mozilla/5.0 (Windows NT 10.0) Chrome/130.0';
  const members=Object.entries(ids).map(([role,id])=>({user_id:id,username:role,display_name:'測試'+({admin:'管理員',contributor:'協作者',user:'使用者'}[role]),role,active:true}));
  await page.route('**/*',async route=>{
   const u=new URL(route.request().url());if(u.pathname.includes('/api/accounts/')){
@@ -14,7 +14,7 @@ const root=path.resolve(__dirname,'../dist');
    if(name==='me')return route.fulfill({json:{member:active}});
    if(name==='logout'){active=null;return route.fulfill({json:{ok:true}});}
    if(name==='protect-bank'){legacyReads=false;return route.fulfill({json:{ok:true}});}
-   if(name==='admin')return route.fulfill({json:{legacyReadsEnabled:legacyReads,requests:[{id:'20000000-0000-4000-8000-000000000001',kind:'create',username:'new-user',display_name:'申請者',contact:'私下核對',reason:'測試申請',requested_role:'user',status:'pending',created_at:new Date().toISOString()}],members,visitors:[{ip:'192.0.2.99',user_agent:'Mozilla/5.0 (Windows NT 10.0) Chrome/130.0',user_id:ids.user,request_count:520,minute_count:140,peak_minute_count:140,last_seen:new Date().toISOString(),last_page_seen:new Date().toISOString(),first_seen:new Date().toISOString(),minute_bucket:new Date().toISOString(),last_path:'/algorithm-Karina/'}],blocks:[{id:'30000000-0000-4000-8000-000000000001',kind:'ip',ip:'192.0.2.88',reason:'測試封鎖',created_at:new Date().toISOString(),expires_at:null,revoked_at:null}],history:[],requestThreshold:120}});
+   if(name==='admin')return route.fulfill({json:{legacyReadsEnabled:legacyReads,requests:[{id:'20000000-0000-4000-8000-000000000001',kind:'create',username:'new-user',display_name:'申請者',contact:'私下核對',reason:'測試申請',requested_role:'user',status:'pending',created_at:new Date().toISOString()}],members,visitors:[{ip:'192.0.2.99',user_agent:visitorAgent,user_id:ids.user,request_count:520,minute_count:140,peak_minute_count:140,last_seen:new Date().toISOString(),last_page_seen:new Date().toISOString(),first_seen:new Date().toISOString(),minute_bucket:new Date().toISOString(),last_path:'/algorithm-Karina/'}],blocks:[{id:'30000000-0000-4000-8000-000000000001',kind:'ip',ip:'192.0.2.88',reason:'測試封鎖',created_at:new Date().toISOString(),expires_at:null,revoked_at:null}],history:[],requestThreshold:120}});
    if(['block','unblock','deactivate','activate','member-password','member-role','password','review','member','request'].includes(name)){posts.push({name,body});return route.fulfill({json:{ok:true}});}
    return route.fulfill({json:{enabled:true,siteKey:'fixture'}});
   }
@@ -33,7 +33,18 @@ const root=path.resolve(__dirname,'../dist');
  await page.locator('[data-member-password]').click();await page.locator('#newPortalPassword').fill('12345678');await page.locator('#repeatPortalPassword').fill('12345678');await page.locator('#portalActionForm button[type=submit]').click();await page.locator('#portalActionDialog').waitFor({state:'hidden'});assert.equal(posts.at(-1).name,'member-password');assert.equal(posts.at(-1).body.password,'12345678');assert.equal(await page.locator('#newPortalPassword').inputValue(),'');
  await page.locator('#portalChangePassword').click();await page.locator('#newPortalPassword').fill('abcdefgh');await page.locator('#repeatPortalPassword').fill('abcdefgh');await page.locator('#portalActionForm button[type=submit]').click();await page.locator('#portalActionDialog').waitFor({state:'hidden'});assert.equal(posts.at(-1).name,'password');
  await tab('requests');await page.locator('[data-review] select[name=role]').selectOption('contributor');await page.locator('[data-review] input[name=password]').fill('Abcd1234');page.once('dialog',d=>d.accept());await page.locator('[data-review] button[value=approve]').click();await page.waitForFunction(()=>!document.querySelector('#refreshPortalAdmin').disabled);assert.equal(posts.at(-1).name,'review');assert.equal(posts.at(-1).body.role,'contributor');assert.equal(posts.at(-1).body.password,'Abcd1234');await page.waitForFunction(()=>document.querySelector('[data-review] input[name=password]').value==='');
- await tab('visitors');await page.locator('#adminVisitors .frequency-warning').waitFor();assert.match(await page.locator('#adminVisitors').innerText(),/⚠ 請求頻繁，請檢查/);assert.match(await page.locator('#adminVisitors').innerText(),/Windows · Chrome/);
+ await tab('visitors');await page.locator('#adminVisitors .frequency-warning').waitFor();assert.match(await page.locator('#adminVisitors').innerText(),/⚠ 請求頻繁，請檢查/);assert.match(await page.locator('.visitor-device-summary').innerText(),/電腦 · Windows/);assert.match(await page.locator('.visitor-device-summary').innerText(),/瀏覽器\s+Chrome/);
+ const deviceCases=[
+  ['Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) Version/18.0 Mobile/15E148 Safari/604.1','平板 · iPadOS','Safari'],
+  ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) CriOS/130.0 Mobile/15E148 Safari/604.1','手機 · iOS','Chrome'],
+  ['Mozilla/5.0 (Linux; Android 14) Chrome/130.0 Mobile Safari/537.36 SamsungBrowser/26.0','手機 · Android','Samsung Internet'],
+  ['Mozilla/5.0 (Windows NT 10.0) Chrome/130.0 Safari/537.36 Edg/130.0','電腦 · Windows','Microsoft Edge'],
+  ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15) Version/18.0 Safari/605.1.15','Apple 裝置（無法區分電腦／平板）','Safari'],
+  ['unknown','無法判定 · 無法判定','無法判定']
+ ];
+ for(const [agent,kind,browserName]of deviceCases){visitorAgent=agent;await page.locator('#refreshPortalAdmin').click();await page.waitForFunction(({kind,browserName})=>{const summary=document.querySelector('.visitor-device-summary');return summary?.textContent.includes(kind)&&summary.textContent.includes(browserName);},{kind,browserName});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
+ visitorAgent='Mozilla/5.0 (Windows NT 10.0) Chrome/130.0';await page.locator('#refreshPortalAdmin').click();await page.waitForFunction(()=>document.querySelector('.visitor-device-summary').textContent.includes('Windows'));
+
  for(const duration of ['3600','permanent']){await page.locator('[data-ban-kind="ip"]').click();await page.locator('#banDuration').selectOption(duration);await page.locator('#banReason').fill('isolated test');await page.locator('#portalActionForm button[type=submit]').click();await page.locator('#portalActionDialog').waitFor({state:'hidden'});assert.equal(posts.at(-1).body.seconds,duration==='3600'?3600:null);}
  await tab('blocks');page.once('dialog',d=>d.accept());await page.locator('[data-unblock]').click();await page.waitForFunction(()=>!document.querySelector('#refreshPortalAdmin').disabled);assert.equal(posts.at(-1).name,'unblock');
  await tab('history');await page.locator('#portalTheme').click();

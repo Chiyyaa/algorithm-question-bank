@@ -16,7 +16,25 @@ function render(){
 }
 async function action(fn){try{await fn();}catch(e){message(e.message||'操作未完成，請稍後重試。',true);}}
 function time(s){return s?new Date(s).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'—';}
-function device(agent=''){const os=/Windows/i.test(agent)?'Windows':/Android/i.test(agent)?'Android':/iPhone|iPad/i.test(agent)?'iOS／iPadOS':/Macintosh/i.test(agent)?'macOS':/Linux/i.test(agent)?'Linux':'未知系統';return os+' · '+(/Edg\//.test(agent)?'Edge':/Firefox\//.test(agent)?'Firefox':/Chrome\//.test(agent)?'Chrome':/Safari\//.test(agent)?'Safari':'其他瀏覽器／程式');}
+function device(agent=''){
+ const ua=String(agent||'');let kind='無法判定',os='無法判定',icon='◇',browser='無法判定';
+ if(/bot\b|crawler|spider|curl\/|python|wget\//i.test(ua))return {kind,os,icon,browser:'自動程式／爬蟲'};
+ if(/iPad/i.test(ua)||/Macintosh/i.test(ua)&&/Mobile\//i.test(ua)){kind='平板';os='iPadOS';icon='▯';}
+ else if(/iPhone|iPod/i.test(ua)){kind='手機';os='iOS';icon='▯';}
+ else if(/Android/i.test(ua)){kind=/Mobile/i.test(ua)?'手機':/TV|AFT/i.test(ua)?'其他裝置':'平板（推測）';os='Android';icon='▯';}
+ else if(/Windows NT/i.test(ua)){kind='電腦';os='Windows';icon='▱';}
+ else if(/CrOS/i.test(ua)){kind='電腦';os='ChromeOS';icon='▱';}
+ else if(/Macintosh/i.test(ua)){kind='Apple 裝置（無法區分電腦／平板）';os='macOS／iPadOS';}
+ else if(/Linux.*X11|X11.*Linux/i.test(ua)){kind='電腦';os='Linux';icon='▱';}
+ if(/Edg(?:A|iOS)?\//i.test(ua))browser='Microsoft Edge';
+ else if(/SamsungBrowser\//i.test(ua))browser='Samsung Internet';
+ else if(/OPR\/|OPiOS\//i.test(ua))browser='Opera';
+ else if(/Firefox\/|FxiOS\//i.test(ua))browser='Firefox';
+ else if(/Chrome\/|CriOS\//i.test(ua))browser='Chrome';
+ else if(/Chromium\//i.test(ua))browser='Chromium';
+ else if(/Version\/.*Safari\//i.test(ua))browser='Safari';
+ return {kind,os,icon,browser};
+}
 const row=html=>'<article class="portal-row">'+html+'</article>';
 function memberDetails(){
  const m=adminData?.members.find(m=>m.user_id===selectedMember);if(!m){$('memberDetail').innerHTML='<p class="muted">請選擇帳號。</p>';return;}
@@ -31,8 +49,9 @@ async function loadAdmin(){
  $('adminMembers').innerHTML=d.members.map(m=>'<button type="button" class="portal-member" data-member="'+esc(m.user_id)+'" aria-pressed="false"><strong>'+esc(m.display_name)+'</strong><span>'+esc(m.username||'尚未設定帳號')+'</span><span class="muted">'+esc(roles[m.role])+' · '+(m.active?'啟用中':'已停用')+'</span></button>').join('')||'<p class="portal-empty">目前沒有帳號。</p>';
  if(!d.members.some(m=>m.user_id===selectedMember))selectedMember=d.members[0]?.user_id;memberDetails();
  $('adminVisitors').innerHTML=d.visitors.map(v=>{
+ const info=device(v.user_agent),identity=d.members.find(m=>m.user_id===v.user_id);
  const recent=v.last_page_seen&&Date.now()-Date.parse(v.last_page_seen)<300000,high=Number(v.peak_minute_count)>=d.requestThreshold;
- return row('<h3>'+esc(v.ip)+' · '+esc(device(v.user_agent))+'</h3><p>'+(recent?'近期使用中':'近期無頁面活動')+' · 帳號：'+esc(d.members.find(m=>m.user_id===v.user_id)?.username||'未登入／未識別')+'</p><p>已彙整 '+esc(v.request_count)+' 次 · 最高觀測分鐘值 '+esc(v.peak_minute_count)+(high?' <strong class="frequency-warning">⚠ 請求頻繁，請檢查</strong>':'')+'</p><p class="muted">最近連線 '+esc(time(v.last_seen))+' · 最近頁面 '+esc(time(v.last_page_seen))+' · '+esc(v.last_path)+'</p><details><summary>瀏覽器資訊</summary><p class="portal-agent">'+esc(v.user_agent)+'</p><p class="muted">首次觀測 '+esc(time(v.first_seen))+'</p></details><button type="button" data-ban-kind="ip" data-target="'+esc(v.ip)+'">封鎖此IP</button>');
+ return row('<div class="portal-top"><h3>'+esc(identity?.username||identity?.display_name||'未登入訪客')+'</h3><span class="portal-badge">'+(recent?'近期使用中':'近期無頁面活動')+'</span></div><dl class="visitor-device-summary"><div><dt>裝置</dt><dd><span aria-hidden="true">'+info.icon+'</span> '+esc(info.kind)+' · '+esc(info.os)+'</dd></div><div><dt>瀏覽器</dt><dd>'+esc(info.browser)+'</dd></div></dl><p class="muted visitor-ip">IP：'+esc(v.ip)+'</p><p>已彙整 '+esc(v.request_count)+' 次 · 最高觀測分鐘值 '+esc(v.peak_minute_count)+(high?' <strong class="frequency-warning">⚠ 請求頻繁，請檢查</strong>':'')+'</p><p class="muted">最近連線 '+esc(time(v.last_seen))+' · 最近頁面 '+esc(time(v.last_page_seen))+' · '+esc(v.last_path)+'</p><details><summary>詳細資料</summary><p class="muted">裝置與瀏覽器依對方提供的資訊概略辨識，可能被隱藏或偽裝，無法確認實際機型。Apple桌面模式可能無法區分電腦與平板。</p><p class="portal-agent">'+esc(v.user_agent)+'</p><p class="muted">首次觀測 '+esc(time(v.first_seen))+'</p></details><button type="button" data-ban-kind="ip" data-target="'+esc(v.ip)+'">封鎖此IP</button>');
  }).join('')||'<p class="portal-empty">尚無使用紀錄。</p>';
  $('visitorCapacityHint').textContent='最多保存5000個IP＋瀏覽器群組；達上限後停止新增群組，既有群組仍彙整。';
  $('adminBlocks').innerHTML=d.blocks.filter(b=>b.kind==='ip').map(b=>{const active=!b.revoked_at&&(!b.expires_at||Date.parse(b.expires_at)>Date.now());return row('<h3>'+esc(b.ip)+' · '+(active?'封鎖中':b.revoked_at?'已解封':'已到期')+'</h3><p>'+esc(b.reason)+'</p><p class="muted">'+(b.expires_at?'期限 '+esc(time(b.expires_at)):'永久')+' · 建立 '+esc(time(b.created_at))+'</p>'+(active?'<button type="button" data-unblock="'+esc(b.id)+'">解除封鎖</button>':''));}).join('')||'<p class="portal-empty">目前沒有IP封鎖紀錄。</p>';
