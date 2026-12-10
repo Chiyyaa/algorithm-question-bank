@@ -34,13 +34,15 @@ export async function handleAccounts(request,env){
   if(request.method==='GET'&&path==='/me'){const member=await requireMember(request,env);return json({member},200,{'Set-Cookie':'qb_guard='+await guardCookie(env,member.user_id)+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600'});}
   if(request.method==='GET'&&path==='/admin'){
    await requireMember(request,env,true);
+   const retention=await backend(env,'/rest/v1/rpc/site_prune_visitors',{method:'POST',body:{}});
+   if(typeof retention?.cutoff!=='string'||!Number.isFinite(Date.parse(retention.cutoff)))throw new PortalError(503,'使用狀況清理暫時無法完成，請稍後再試。');
    const [requests,members,visitors,blocks,history,portalStatus]=await Promise.all([
     backend(env,'/rest/v1/site_account_requests?select=*&order=created_at.desc&limit=100'),
     backend(env,'/rest/v1/collaboration_members?select=user_id,username,display_name,role,active&order=created_at.asc&limit=1000'),
-    backend(env,'/rest/v1/site_visitors?select=*&order=last_seen.desc&limit=100'),
+    backend(env,'/rest/v1/site_visitors?select=*&last_seen=gte.'+encodeURIComponent(retention.cutoff)+'&order=last_seen.desc&limit=100'),
     backend(env,'/rest/v1/site_blocks?select=*&order=created_at.desc&limit=100'),
     backend(env,'/rest/v1/site_security_audit?select=*&order=id.desc&limit=50'),backend(env,'/rest/v1/rpc/site_portal_status',{method:'POST',body:{}})]);
-   return json({requests,members,visitors,blocks,history,legacyReadsEnabled:portalStatus.legacyReadsEnabled,requestThreshold:120,blockCacheSeconds:30,statistics:'以伺服器批次觀測為準，非精確人數；峰值為觀測到的分鐘批次值。',visitorCapacity:5000});
+   return json({requests,members,visitors,blocks,history,legacyReadsEnabled:portalStatus.legacyReadsEnabled,requestThreshold:120,blockCacheSeconds:30,statistics:'以伺服器批次觀測為準，非精確人數；峰值為觀測到的分鐘批次值。',visitorCapacity:5000,visitorRetentionSeconds:3600});
   }
   if(request.method!=='POST')return json({error:'不支援的請求'},405);
   if(request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'不支援的請求'},403);

@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../dist');
  browser=await chromium.launch({channel:'msedge',headless:true});
  const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-0000-4000-8000-000000000002',user:'10000000-0000-4000-8000-000000000003'};
  for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,390,320]){
- const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage(),errors=[],posts=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));let active=null,legacyReads=true,visitorAgent='Mozilla/5.0 (Windows NT 10.0) Chrome/130.0';
+ const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage(),errors=[],posts=[];page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(e.message));let active=null,legacyReads=true,visitorAge=0,visitorAgent='Mozilla/5.0 (Windows NT 10.0) Chrome/130.0';
  const members=Object.entries(ids).map(([role,id])=>({user_id:id,username:role,display_name:'測試'+({admin:'管理員',contributor:'協作者',user:'使用者'}[role]),role,active:true}));
  await page.route('**/*',async route=>{
   const u=new URL(route.request().url());if(u.pathname.includes('/api/accounts/')){
@@ -14,7 +14,7 @@ const root=path.resolve(__dirname,'../dist');
    if(name==='me')return route.fulfill({json:{member:active}});
    if(name==='logout'){active=null;return route.fulfill({json:{ok:true}});}
    if(name==='protect-bank'){legacyReads=false;return route.fulfill({json:{ok:true}});}
-   if(name==='admin')return route.fulfill({json:{legacyReadsEnabled:legacyReads,requests:[{id:'20000000-0000-4000-8000-000000000001',kind:'create',username:'new-user',display_name:'申請者',contact:'私下核對',reason:'測試申請',requested_role:'user',status:'pending',created_at:new Date().toISOString()}],members,visitors:[{ip:'192.0.2.99',user_agent:visitorAgent,user_id:ids.user,request_count:520,minute_count:140,peak_minute_count:140,last_seen:new Date().toISOString(),last_page_seen:new Date().toISOString(),first_seen:new Date().toISOString(),minute_bucket:new Date().toISOString(),last_path:'/algorithm-Karina/'}],blocks:[{id:'30000000-0000-4000-8000-000000000001',kind:'ip',ip:'192.0.2.88',reason:'測試封鎖',created_at:new Date().toISOString(),expires_at:null,revoked_at:null}],history:[],requestThreshold:120}});
+   if(name==='admin')return route.fulfill({json:{legacyReadsEnabled:legacyReads,requests:[{id:'20000000-0000-4000-8000-000000000001',kind:'create',username:'new-user',display_name:'申請者',contact:'私下核對',reason:'測試申請',requested_role:'user',status:'pending',created_at:new Date().toISOString()}],members,visitors:[{ip:'192.0.2.99',user_agent:visitorAgent,user_id:ids.user,request_count:520,minute_count:140,peak_minute_count:140,last_seen:new Date(Date.now()-visitorAge).toISOString(),last_page_seen:new Date().toISOString(),first_seen:new Date().toISOString(),minute_bucket:new Date().toISOString(),last_path:'/algorithm-Karina/'}],blocks:[{id:'30000000-0000-4000-8000-000000000001',kind:'ip',ip:'192.0.2.88',reason:'測試封鎖',created_at:new Date().toISOString(),expires_at:null,revoked_at:null}],history:[],requestThreshold:120}});
    if(['block','unblock','deactivate','activate','member-password','member-role','password','review','member','request'].includes(name)){posts.push({name,body});return route.fulfill({json:{ok:true}});}
    return route.fulfill({json:{enabled:true,siteKey:'fixture'}});
   }
@@ -43,6 +43,7 @@ const root=path.resolve(__dirname,'../dist');
   ['unknown','無法判定 · 無法判定','無法判定']
  ];
  for(const [agent,kind,browserName]of deviceCases){visitorAgent=agent;await page.locator('#refreshPortalAdmin').click();await page.waitForFunction(({kind,browserName})=>{const summary=document.querySelector('.visitor-device-summary');return summary?.textContent.includes(kind)&&summary.textContent.includes(browserName);},{kind,browserName});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);}
+ visitorAge=3600001;await page.locator('#refreshPortalAdmin').click();await page.locator('#adminVisitors .portal-empty').waitFor();assert.match(await page.locator('#adminVisitors').innerText(),/最近1小時沒有使用紀錄/);visitorAge=0;
  visitorAgent='Mozilla/5.0 (Windows NT 10.0) Chrome/130.0';await page.locator('#refreshPortalAdmin').click();await page.waitForFunction(()=>document.querySelector('.visitor-device-summary').textContent.includes('Windows'));
 
  for(const duration of ['3600','permanent']){await page.locator('[data-ban-kind="ip"]').click();await page.locator('#banDuration').selectOption(duration);await page.locator('#banReason').fill('isolated test');await page.locator('#portalActionForm button[type=submit]').click();await page.locator('#portalActionDialog').waitFor({state:'hidden'});assert.equal(posts.at(-1).body.seconds,duration==='3600'?3600:null);}

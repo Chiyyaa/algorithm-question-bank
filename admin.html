@@ -19,9 +19,9 @@
 </nav>
 <section role="tabpanel" id="panel-requests" aria-labelledby="tab-requests"><h2>帳號申請</h2><div id="adminRequests"></div></section>
 <section role="tabpanel" id="panel-members" aria-labelledby="tab-members" hidden><h2>帳號身分</h2><div class="portal-master-detail"><div id="adminMembers"></div><section id="memberDetail" class="portal-detail" aria-label="帳號詳細資料"><p class="muted">請選擇帳號。</p></section></div></section>
-<section role="tabpanel" id="panel-visitors" aria-labelledby="tab-visitors" hidden><h2>使用狀況</h2><p class="muted">近5分鐘有頁面活動顯示「近期使用中」，不是精確在線人數。請求數為節流彙整的觀測值，可能受節點、程序回收及共用IP影響。觀測分鐘值達120次僅提醒，不自動封鎖。</p><p id="visitorCapacityHint" class="muted"></p><div id="adminVisitors"></div></section>
+<section role="tabpanel" id="panel-visitors" aria-labelledby="tab-visitors" hidden><h2>使用狀況</h2><p class="muted">只列最後連線在1小時內的紀錄。近5分鐘有頁面活動顯示「近期使用中」，不是精確在線人數。請求數為節流彙整的觀測值，可能受節點、程序回收及共用IP影響。觀測分鐘值達120次僅提醒，不自動封鎖。</p><p id="visitorCapacityHint" class="muted"></p><div id="adminVisitors"></div></section>
 <section role="tabpanel" id="panel-blocks" aria-labelledby="tab-blocks" hidden><h2>IP封鎖</h2><div id="adminBlocks"></div></section>
 <section role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden><h2>操作紀錄</h2><div id="adminSecurityAudit"></div></section>
 </section>
-<p id="sitePrivacy" class="muted">本站為防止濫用，會記錄來源IP、瀏覽器／系統資訊、訪問時間與頁面路徑，僅管理員可查看。裝置為概略辨識，不收集裝置指紋、精確位置、密碼或上傳原始檔。紀錄達容量後停止新增訪客群組，不自動刪除既有資料。</p>
+<p id="sitePrivacy" class="muted">本站為防止濫用，會記錄來源IP、瀏覽器／系統資訊、訪問時間與頁面路徑，僅管理員可查看。裝置為概略辨識，不收集裝置指紋、精確位置、密碼或上傳原始檔。訪客使用紀錄只保留最後活動在1小時內的群組，於記錄新活動或更新後臺時刪除逾時紀錄。</p>
 </main><script type="module" src="./js/account-portal.js"></script></body></html>

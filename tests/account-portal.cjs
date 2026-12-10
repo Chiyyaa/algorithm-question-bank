@@ -11,6 +11,26 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  for(const [role,id]of Object.entries(ids)){await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);await db.exec('set role authenticated');const result=await db.query('select public.collaboration_is_member() ok');assert.equal(result.rows[0].ok,['admin','contributor'].includes(role));assert.equal((await db.query('select * from public.site_visitors')).rows.length,0);await db.exec('reset role');}
  await db.exec('set role service_role');assert.equal((await db.query('select public.site_portal_status() s')).rows[0].s.schema,1);
  await db.query('select public.site_record_visit($1,$2,$3,$4,$5,$6,$7)',['a'.repeat(64),'192.0.2.9','Windows Chrome',ids.user,80,'/algorithm-Karina/',true]);await db.query('select public.site_record_visit($1,$2,$3,$4,$5,$6,$7)',['a'.repeat(64),'192.0.2.9','Windows Chrome',ids.user,50,'/algorithm-Karina/',false]);const visitor=(await db.query('select * from public.site_visitors')).rows[0];assert.equal(Number(visitor.request_count),130);assert.equal(Number(visitor.peak_minute_count),130);
+
+ // Initial migration must physically delete expired visitors and preserve recent groups and IP bans.
+ await db.query("insert into public.site_visitors(visitor_key,ip,user_agent,first_seen,last_seen) values($1,'192.0.2.21','recent',now()-interval '2 days',now()-interval '10 minutes'),($2,'192.0.2.22','expired',now()-interval '2 days',now()-interval '61 minutes')",['b'.repeat(64),'c'.repeat(64)]);
+ await db.query("insert into public.site_blocks(kind,ip,reason,created_by) values('ip','192.0.2.22','preserve permanent ban',$1)",[ids.admin]);
+ await db.exec('reset role');await db.exec(fs.readFileSync(path.join(root,'backend/migrations/20261210-visitor-retention.sql'),'utf8'));await db.exec('set role service_role');
+ assert.equal((await db.query('select count(*) n from public.site_visitors')).rows[0].n,2);
+ assert.equal((await db.query('select count(*) n from public.site_blocks')).rows[0].n,1);
+ assert.equal((await db.query('select count(*) n from public.collaboration_members')).rows[0].n,4);
+ // A fresh visit prunes stale groups before capacity checks; a returning expired group restarts its count.
+ await db.query("update public.site_visitors set last_seen=now()-interval '2 hours' where visitor_key=$1",['b'.repeat(64)]);
+ await db.query('select public.site_record_visit($1,$2,$3,$4,$5,$6,$7)',['b'.repeat(64),'192.0.2.21','recent',ids.user,3,'/algorithm-Karina/',true]);
+ assert.equal(Number((await db.query('select request_count from public.site_visitors where visitor_key=$1',['b'.repeat(64)])).rows[0].request_count),3);
+ // Exact cutoff is retained, older by one second is deleted. All statements share the same DB clock.
+ await db.exec('begin');
+ await db.query("insert into public.site_visitors(visitor_key,ip,user_agent,last_seen) values($1,'192.0.2.23','boundary',now()-interval '1 hour'),($2,'192.0.2.24','old',now()-interval '1 hour 1 second')",['d'.repeat(64),'e'.repeat(64)]);
+ const pruned=(await db.query('select public.site_prune_visitors() result')).rows[0].result;assert.equal(pruned.deleted,1);assert.ok(Number.isFinite(Date.parse(pruned.cutoff)));
+ assert.equal((await db.query('select count(*) n from public.site_visitors where visitor_key=$1',['d'.repeat(64)])).rows[0].n,1);
+ await db.exec('rollback');
+ await db.exec('reset role');for(const role of ['anon','authenticated']){await db.exec('set role '+role);await assert.rejects(()=>db.query('select public.site_prune_visitors()'),/permission denied/);await db.exec('reset role');}await db.exec('set role service_role');
+ console.log('PASS one-hour retention: initial and on-visit physical pruning, last_seen cutoff boundary, returning group reset, members/IP bans preserved, service-only cleanup');
  const requestId='20000000-0000-4000-8000-000000000001';await db.query("insert into public.site_account_requests(id,kind,username,display_name,contact,requested_role) values($1,'reset','user','User','manual contact','user')",[requestId]);await assert.rejects(()=>db.query('select public.site_claim_request($1,$2,true,$3)',[requestId,ids.user,'test']),/ADMIN_REQUIRED/);await db.query('select public.site_claim_request($1,$2,false,$3)',[requestId,ids.admin,'verified']);await assert.rejects(()=>db.query('select public.site_claim_request($1,$2,true,$3)',[requestId,ids.admin,'test']),/REQUEST_NOT_PENDING/);await db.exec('reset role');console.log('PASS portal database: roles, RLS, no public direct bank access, private IP data, bounded visit aggregation and atomic admin review');
  }finally{await db.close();}
  const {handleAccounts,guardCookie}=await import(pathToFileURL(path.join(root,'worker/account-portal.js'))),{createSiteGuard}=await import(pathToFileURL(path.join(root,'worker/site-guard.js'))),{publicBank}=await import(pathToFileURL(path.join(root,'worker/public-bank.js')));
@@ -21,6 +41,7 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  if(u.hostname==='challenges.cloudflare.com')return Response.json({success:true,hostname:'bank.test',action:'account-request'});
  if(u.pathname==='/auth/v1/token'){const b=JSON.parse(options.body);const m=members.find(m=>m.email===b.email);return m&&b.password==='valid-password'?Response.json({access_token:m.username,refresh_token:'refresh',user:{id:m.user_id}}):Response.json({message:'Invalid login credentials'},{status:400});}
  if(u.pathname==='/auth/v1/user'){const key=options.headers.Authorization?.replace('Bearer ','');return ids[key]?Response.json({id:ids[key]}):Response.json({error:'invalid'},{status:401});}
+ if(u.pathname.endsWith('site_prune_visitors'))return Response.json({cutoff:new Date(Date.now()-3600000).toISOString(),deleted:2});
  if(u.pathname.includes('site_portal_status'))return Response.json({schema:1,legacyReadsEnabled:false});
  if(u.pathname.endsWith('site_record_visit')){writes.push(JSON.parse(options.body));return Response.json(true);}
  if(u.pathname.endsWith('collaboration_members')){let result=members;for(const k of ['user_id','username','email'])if(u.searchParams.has(k))result=result.filter(m=>m[k]===u.searchParams.get(k).slice(3));if(u.searchParams.get('active')==='eq.false')result=result.filter(m=>!m.active);return Response.json(result);}
@@ -32,6 +53,8 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  }};
  const req=(path,body,token,extra={})=>new Request('https://bank.test/api/accounts/'+path,{method:body===undefined?'GET':'POST',headers:{Origin:'https://bank.test','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.10',...(token?{Authorization:'Bearer '+token}:{}),...extra},...(body===undefined?{}:{body:JSON.stringify(body)})});
  assert.equal((await handleAccounts(req('admin'),env)).status,401);assert.equal((await handleAccounts(req('admin',undefined,'user'),env)).status,403);assert.equal((await handleAccounts(req('admin',undefined,'contributor'),env)).status,403);assert.equal((await handleAccounts(req('admin',undefined,'admin'),env)).status,200);assert.equal((await handleAccounts(req('me',undefined,'disabled'),env)).status,403);
+ const cleanupCalls=calls.filter(c=>c.path.endsWith('/site_prune_visitors'));assert.equal(cleanupCalls.length,1,'only the authenticated admin read can trigger cleanup');
+ assert.ok(calls.some(c=>c.path.endsWith('/site_visitors')));
  assert.equal((await handleAccounts(req('login',{account:'contributor',password:'bad'}),env)).status,401);const logged=await handleAccounts(req('login',{account:'contributor',password:'valid-password'}),env);assert.equal(logged.status,200);assert.match(logged.headers.get('Set-Cookie'),/HttpOnly; Secure; SameSite=Strict/);assert.equal((await logged.json()).member.role,'contributor');
  assert.equal((await handleAccounts(req('block',{kind:'ip',target:'192.0.2.10',seconds:3600,reason:'test'},'admin'),env)).status,400);assert.equal((await handleAccounts(req('block',{kind:'ip',target:'192.0.2.9',seconds:3600,reason:'test'},'admin'),env)).status,200);assert.equal((await handleAccounts(req('block',{kind:'ip',target:'192.0.2.9',seconds:null,reason:'test'},'admin'),env)).status,200);assert.equal((await handleAccounts(req('block',{kind:'account',target:ids.admin,seconds:null,reason:'test'},'admin'),env)).status,400);
  assert.equal((await handleAccounts(req('request',{id:'20000000-0000-4000-8000-000000000002',kind:'create',username:'new-user',name:'New',contact:'manual',reason:'',role:'admin',token:'proof'}),env)).status,400);
