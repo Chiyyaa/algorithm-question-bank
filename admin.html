@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>後臺監控｜學習題庫</title><link rel="icon" href="./images/site-icon.jpg?v=20261201"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/contribute.css"><link rel="stylesheet" href="./css/account-portal.css"></head><body data-portal-page="admin">
+<main class="contribution-page"><div class="portal-top"><a class="back-link" href="./BeMYaeweareaespa/">← 返回首頁</a><button id="portalTheme" type="button">切換日夜</button></div>
+<header><p class="eyebrow">網站管理</p><h1>後臺監控</h1><p class="subtitle">帳號審核、身分管理與網站使用狀況。</p></header>
+<nav id="portalNavigation" class="portal-navigation" aria-label="帳號功能" hidden><a href="./collaborate.html">題庫投稿</a><a id="adminPageLink" href="./admin.html" aria-current="page" hidden>後臺監控</a></nav>
+<p id="portalMessage" role="status" aria-live="polite"></p>
+<section id="portalLogin" class="contribution-form"><h2>帳號登入</h2><form id="portalLoginForm"><div class="field-grid"><label>帳號<input id="portalAccount" autocomplete="username" required maxlength="254"></label><label>密碼<input id="portalPassword" type="password" autocomplete="current-password" required maxlength="512"></label></div><button class="primary-btn" type="submit">登入</button></form></section>
+<section id="portalAccountBar" class="contribution-form" hidden><div class="portal-top"><strong id="portalIdentity"></strong><div class="actions"><button id="portalChangePassword" type="button">變更密碼</button><button id="portalLogout" type="button">登出</button></div></div><p id="portalRoleHint" class="muted"></p></section>
+<section id="portalAdmin" hidden>
+<div class="portal-top"><h2>後臺監控</h2><button id="refreshPortalAdmin" type="button">更新資料</button></div>
+<p class="muted">手動更新，不持續輪詢。封鎖／解封最多約30秒生效。</p>
+<nav class="portal-tabs" aria-label="後臺分類" role="tablist">
+<button type="button" role="tab" id="tab-requests" aria-controls="panel-requests" aria-selected="true" tabindex="0" data-tab="requests">帳號申請</button>
+<button type="button" role="tab" id="tab-members" aria-controls="panel-members" aria-selected="false" tabindex="-1" data-tab="members">帳號身分</button>
+<button type="button" role="tab" id="tab-visitors" aria-controls="panel-visitors" aria-selected="false" tabindex="-1" data-tab="visitors">使用狀況</button>
+<button type="button" role="tab" id="tab-blocks" aria-controls="panel-blocks" aria-selected="false" tabindex="-1" data-tab="blocks">IP封鎖</button>
+<button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-tab="history">操作紀錄</button>
+</nav>
+<section role="tabpanel" id="panel-requests" aria-labelledby="tab-requests"><h2>帳號申請</h2><div id="adminRequests"></div></section>
+<section role="tabpanel" id="panel-members" aria-labelledby="tab-members" hidden><h2>帳號身分</h2><div class="portal-master-detail"><div id="adminMembers"></div><section id="memberDetail" class="portal-detail" aria-label="帳號詳細資料"><p class="muted">請選擇帳號。</p></section></div></section>
+<section role="tabpanel" id="panel-visitors" aria-labelledby="tab-visitors" hidden><h2>使用狀況</h2><p class="muted">近5分鐘有頁面活動顯示「近期使用中」，不是精確在線人數。請求數為節流彙整的觀測值，可能受節點、程序回收及共用IP影響。觀測分鐘值達120次僅提醒，不自動封鎖。</p><p id="visitorCapacityHint" class="muted"></p><div id="adminVisitors"></div></section>
+<section role="tabpanel" id="panel-blocks" aria-labelledby="tab-blocks" hidden><h2>IP封鎖</h2><div id="adminBlocks"></div></section>
+<section role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden><h2>操作紀錄</h2><div id="adminSecurityAudit"></div></section>
+</section>
+<p id="sitePrivacy" class="muted">本站為防止濫用，會記錄來源IP、瀏覽器／系統資訊、訪問時間與頁面路徑，僅管理員可查看。裝置為概略辨識，不收集裝置指紋、精確位置、密碼或上傳原始檔。紀錄達容量後停止新增訪客群組，不自動刪除既有資料。</p>
+</main><script type="module" src="./js/account-portal.js"></script></body></html>

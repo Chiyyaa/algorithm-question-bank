@@ -3,12 +3,13 @@
 <title>題庫投稿｜學習題庫</title><link rel="icon" href="./images/site-icon.jpg?v=20261201"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/contribute.css"><link rel="stylesheet" href="./css/account-portal.css"></head><body>
 <main class="contribution-page"><div class="portal-top"><a class="back-link" href="./BeMYaeweareaespa/">← 返回首頁</a><button id="portalTheme" type="button">切換日夜</button></div>
 <header><p class="eyebrow">共同補齊題庫</p><h1>題庫投稿</h1><p class="subtitle">登入後匯入題目與標準答案，核對去重後加入友列協助題。</p></header>
+<nav id="portalNavigation" class="portal-navigation" aria-label="帳號功能" hidden><a href="./collaborate.html" aria-current="page">題庫投稿</a><a id="adminPageLink" href="./admin.html" hidden>後臺監控</a></nav>
 <p id="portalMessage" role="status" aria-live="polite"></p>
-<section id="portalLogin" class="contribution-form"><h2>帳號登入</h2><form id="portalLoginForm"><div class="field-grid"><label>帳號<input id="portalAccount" autocomplete="username" required maxlength="254"></label><label>密碼<input id="portalPassword" type="password" autocomplete="current-password" required maxlength="512"></label></div><p class="muted">既有帳號尚未設定自訂帳號時，可先用原Email登入；密碼不變。</p><button class="primary-btn" type="submit">登入</button></form></section>
+<section id="portalLogin" class="contribution-form"><h2>帳號登入</h2><form id="portalLoginForm"><div class="field-grid"><label>帳號<input id="portalAccount" autocomplete="username" required maxlength="254"></label><label>密碼<input id="portalPassword" type="password" autocomplete="current-password" required maxlength="512"></label></div><button class="primary-btn" type="submit">登入</button></form></section>
 <section id="portalAccountBar" class="contribution-form" hidden><div class="portal-top"><strong id="portalIdentity"></strong><div class="actions"><button id="portalChangePassword" type="button">變更密碼</button><button id="portalLogout" type="button">登出</button></div></div><p id="portalRoleHint" class="muted"></p></section>
-<details id="portalApply" class="contribution-form"><summary>申請帳號／重設密碼／停用本人帳號</summary><form id="accountRequestForm">
-<div class="field-grid"><label>申請項目<select id="requestKind"><option value="create">新增帳號</option><option value="reset">重設密碼</option><option value="disable">停用本人帳號（須登入）</option></select></label><label>申請身分<select id="requestRole"><option value="user">使用者</option><option value="contributor">協作者</option></select></label><label>帳號<input id="requestUsername" required pattern="[a-z0-9][a-z0-9_.-]{2,31}" minlength="3" maxlength="32" autocomplete="off"></label><label>顯示名稱<input id="requestName" required maxlength="80" autocomplete="off"></label><label>方便管理員核對的聯絡方式<input id="requestContact" required maxlength="200" autocomplete="off"></label><label>申請說明<input id="requestReason" maxlength="500"></label></div>
-<p class="muted">帳號使用3～32字元的小寫英文、數字、點、底線或連字號。請勿填密碼或證件。管理員會先核對本人身分，核准後私下交付初始／重設密碼。</p>
+<details id="portalApply" class="contribution-form"><summary>申請帳號</summary><form id="accountRequestForm">
+<div class="field-grid"><label>帳號<input id="requestUsername" required pattern="[a-z0-9][a-z0-9_.-]{2,31}" minlength="3" maxlength="32" autocomplete="off"></label><label>顯示名稱<input id="requestName" required maxlength="80" autocomplete="off"></label><label>申請說明（選填）<input id="requestReason" maxlength="500"></label></div>
+<p class="muted">帳號使用3～32字元的小寫英文、數字、點、底線或連字號。請勿填密碼或證件。身分與初始密碼由管理員核准時設定；登入後可自行變更密碼。</p>
 <div id="accountChallenge"></div><div class="actions"><button id="prepareRequest" type="button">開始驗證</button><button id="sendAccountRequest" class="primary-btn" type="submit" disabled>送出申請</button></div></form></details>
 <section id="portalWorkspace" hidden> <section class="contribution-form" aria-label="投稿檔案">
   <div class="field-grid"><label>題目頁 HTML<input id="questionFile" type="file" accept=".html,.htm"></label><label>答案頁 HTML<input id="answerFile" type="file" accept=".html,.htm"></label></div>
@@ -34,13 +35,5 @@
  </section>
  <section id="submissionReceipt" class="contribution-form" hidden aria-labelledby="submissionReceiptHeading"><h2 id="submissionReceiptHeading" tabindex="-1">投稿結果</h2><p id="receiptSummary" role="status"></p><p id="receiptId" class="muted"></p><ul id="publishedQuestionLinks"></ul></section>
 </section>
-<section id="portalAdmin" hidden><h2>管理員後台</h2><button id="refreshPortalAdmin" type="button">更新管理資料</button><p class="muted">手動更新，不持續輪詢。IP與裝置僅供安全查核，不代表真實身分。封鎖／解封最多約30秒生效。</p>
-<div id="bankProtectionSetup" class="contribution-form" hidden><h3>完成動態題庫保護</h3><p>確認新版投稿與查題正常後，關閉資料庫舊的公開直讀入口，所有公開題目改由網站受保護入口提供。</p><button id="protectBank" type="button">完成存取保護</button></div>
-<div id="credentialResult" class="contribution-form" hidden><h3>當次帳密</h3><p>只在此次畫面顯示，請私下交付本人；離開或登出即清除。</p><pre id="credentialText"></pre><button id="hideCredentials" type="button">已保存，隱藏</button></div>
-<details open class="contribution-form"><summary>帳號申請</summary><div id="adminRequests"></div></details>
-<details class="contribution-form"><summary>帳號身分</summary><div id="adminMembers"></div></details>
-<details class="contribution-form" open><summary>近期使用狀況</summary><p class="muted">近5分鐘有頁面活動顯示「近期使用中」，不是精確在線人數。請求為約30秒節流彙整的觀測值；程序回收、跨節點、共用IP會影響統計。每個IP＋瀏覽器群組觀測分鐘值達120次會提示，僅提醒，不自動封鎖。</p><p id="visitorCapacityHint" class="muted"></p><div id="adminVisitors"></div></details>
-<details class="contribution-form" open><summary>封鎖紀錄</summary><div id="adminBlocks"></div></details>
-<details class="contribution-form"><summary>管理操作紀錄</summary><div id="adminSecurityAudit"></div></details></section>
 <p id="sitePrivacy" class="muted">本站為防止濫用，會記錄來源IP、瀏覽器／系統資訊、訪問時間與頁面路徑，僅管理員可查看。裝置為概略辨識，不收集裝置指紋、精確位置、密碼或上傳原始檔。紀錄達容量後停止新增訪客群組，不自動刪除既有資料。</p>
 </main><script type="module" src="./js/contribute.js"></script></body></html>

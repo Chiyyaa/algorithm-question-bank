@@ -15,8 +15,6 @@ export async function requireMember(request,env,admin=false){
  if(!user?.id)throw new PortalError(401,'登入已過期，請重新登入。');
  const rows=await backend(env,'/rest/v1/collaboration_members?select=user_id,username,display_name,role,active&user_id=eq.'+encodeURIComponent(user.id));
  const m=rows?.[0];if(!m?.active||!['admin','contributor','user'].includes(m.role))throw new PortalError(403,'帳號尚未授權或已停用。');
- const blocks=await backend(env,'/rest/v1/site_blocks?select=expires_at&kind=eq.account&revoked_at=is.null&user_id=eq.'+m.user_id);
- if(blocks.some(b=>!b.expires_at||Date.parse(b.expires_at)>Date.now()))throw new PortalError(403,'帳號已被封鎖。');
  if(admin&&m.role!=='admin')throw new PortalError(403,'只有管理員可以使用。');
  return m;
 }
@@ -24,6 +22,7 @@ export async function fingerprint(env,value){const key=await crypto.subtle.impor
 export async function guardCookie(env,id){const payload=btoa(JSON.stringify({sub:id,exp:Math.floor(Date.now()/1000)+3600}));return payload+'.'+await fingerprint(env,'guard:'+payload);}
 export async function cookieIdentity(request,env){const value=request.headers.get('Cookie')?.match(/(?:^|;\s*)qb_guard=([^;]+)/)?.[1];if(!value||value.length>500)return null;const [payload,sig]=value.split('.');if(!sig||await fingerprint(env,'guard:'+payload)!==sig)return null;try{const data=JSON.parse(atob(payload));return data.exp>Date.now()/1000&&/^[0-9a-f-]{36}$/i.test(data.sub)?data.sub:null;}catch{return null;}}
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(x);
+const passwordValid=x=>typeof x==='string'&&/^[A-Za-z0-9]{8,128}$/.test(x);
 const username=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9_.-]{2,31}$/.test(x);
 async function bodyOf(request){const reader=request.body?.getReader();if(!reader)throw new PortalError(400,'請填寫完整資料。');let n=0,parts=[];for(;;){const r=await reader.read();if(r.done)break;n+=r.value.length;if(n>8192){await reader.cancel();throw new PortalError(413,'申請內容過長。');}parts.push(r.value);}const out=new Uint8Array(n);let i=0;for(const p of parts){out.set(p,i);i+=p.length;}try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(out));}catch{throw new PortalError(400,'資料格式不符。');}}
 async function audit(env,actor,action,detail){await backend(env,'/rest/v1/site_security_audit',{method:'POST',body:{actor_id:actor,action,detail}});}
@@ -60,14 +59,18 @@ export async function handleAccounts(request,env){
   }
   if(path==='/logout')return json({ok:true},200,{'Set-Cookie':'qb_guard=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
   if(path==='/request'){
-   if(!uuid(b.id)||!['create','disable','reset'].includes(b.kind)||!username(b.username)||typeof b.name!=='string'||!b.name.trim()||b.name.length>80||typeof b.contact!=='string'||!b.contact.trim()||b.contact.length>200||typeof b.reason!=='string'||b.reason.length>500||!['contributor','user'].includes(b.role)||typeof b.token!=='string'||b.token.length>2048)throw new PortalError(400,'請完整填寫申請資料。');
-   let applicant=null;
-   if(b.kind==='disable'){applicant=await requireMember(request,env);if(applicant.role==='admin'||applicant.username!==b.username)throw new PortalError(403,'只能申請停用自己的非管理員帳號。');}
+   if(!uuid(b.id)||b.kind!=='create'||!username(b.username)||typeof b.name!=='string'||!b.name.trim()||b.name.length>80||(b.reason!==undefined&&(typeof b.reason!=='string'||b.reason.length>500))||b.role!==undefined||b.contact!==undefined||typeof b.token!=='string'||b.token.length>2048)throw new PortalError(400,'請核對帳號、顯示名稱與申請內容。');
    const verify=await (env.__fetch||fetch)('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:b.token}),signal:AbortSignal.timeout(15000)});
    const proof=await verify.json();if(!verify.ok||!proof.success||proof.hostname!==url.hostname||proof.action!=='account-request')throw new PortalError(403,'驗證未完成或已過期，請重新驗證。');
    const capacity=await backend(env,'/rest/v1/rpc/site_portal_status',{method:'POST',body:{}});if(capacity.requestCount>=3000)throw new PortalError(503,'申請紀錄已達容量，請聯絡管理員。');
-   await backend(env,'/rest/v1/site_account_requests',{method:'POST',body:{id:b.id,kind:b.kind,username:b.username,display_name:b.name.trim(),contact:b.contact.trim(),reason:b.reason,requested_role:b.role,applicant_id:applicant?.user_id||null}});
+   await backend(env,'/rest/v1/site_account_requests',{method:'POST',body:{id:b.id,kind:'create',username:b.username,display_name:b.name.trim(),contact:'',reason:b.reason||'',requested_role:'user',applicant_id:null}});
    return json({ok:true,id:b.id,message:'申請已送出，待管理員核對本人身分後審核。'});
+  }
+  if(path==='/password'){
+   const member=await requireMember(request,env);
+   if(!passwordValid(b.password))throw new PortalError(400,'密碼須為8～128字元的英文或數字，不強制混合大小寫。');
+   try{await backend(env,'/auth/v1/user',{method:'PUT',token:request.headers.get('Authorization').slice(7),body:{password:b.password}});}catch{throw new PortalError(503,'密碼變更結果需確認，請勿重複送出；請以新密碼重新登入核對。');}
+   await audit(env,member.user_id,'own_password_changed',{}).catch(()=>{});return json({ok:true});
   }
   const admin=await requireMember(request,env,true);
   if(path==='/protect-bank'){await backend(env,'/rest/v1/rpc/site_lockdown_bank',{method:'POST',body:{p_admin:admin.user_id}});return json({ok:true});}
@@ -77,46 +80,45 @@ export async function handleAccounts(request,env){
    await backend(env,'/rest/v1/collaboration_members?user_id=eq.'+b.userId,{method:'PATCH',body:{username:b.username}});
    await audit(env,admin.user_id,'username_assigned',{user_id:b.userId,username:b.username});return json({ok:true});
   }
-  if(path==='/activate'){
-   if(!uuid(b.userId)||b.userId===admin.user_id)throw new PortalError(400,'帳號不正確。');
-   const target=(await backend(env,'/rest/v1/collaboration_members?select=role&user_id=eq.'+b.userId))?.[0];if(!target||target.role==='admin')throw new PortalError(400,'帳號不正確。');
-   await backend(env,'/rest/v1/collaboration_members?user_id=eq.'+b.userId,{method:'PATCH',body:{active:true}});
-   await audit(env,admin.user_id,'account_activated',{user_id:b.userId});return json({ok:true});
+  if(['/activate','/deactivate','/member-password','/member-role'].includes(path)){
+   if(!uuid(b.userId)||b.userId===admin.user_id)throw new PortalError(400,'不能變更自己的管理員權限。');
+   const target=(await backend(env,'/rest/v1/collaboration_members?select=role&user_id=eq.'+b.userId))?.[0];
+   if(!target||target.role==='admin')throw new PortalError(400,'無法變更管理員帳號。');
+   if(path==='/member-password'){
+    if(!passwordValid(b.password))throw new PortalError(400,'密碼須為8～128字元的英文或數字，不強制混合大小寫。');
+    try{await backend(env,'/auth/v1/admin/users/'+b.userId,{method:'PUT',body:{password:b.password}});}catch{throw new PortalError(503,'密碼變更結果需人工核對，請勿重複送出。');}
+   }else{
+    if(path==='/member-role'&&!['user','contributor'].includes(b.role))throw new PortalError(400,'請選擇使用者或協作者。');
+    await backend(env,'/rest/v1/collaboration_members?user_id=eq.'+b.userId,{method:'PATCH',body:path==='/member-role'?{role:b.role}:{active:path==='/activate'}});
+   }
+   const action={'/activate':'account_activated','/deactivate':'account_deactivated','/member-password':'member_password_changed','/member-role':'member_role_changed'}[path];
+   try{await audit(env,admin.user_id,action,{user_id:b.userId,...(path==='/member-role'?{role:b.role}:{})});}catch{return json({ok:true,warning:'操作已完成，紀錄未完整寫入，請人工核對。'});}
+   return json({ok:true});
   }
   if(path==='/review'){
    if(!uuid(b.id)||typeof b.approve!=='boolean'||typeof b.note!=='string'||b.note.length>500||!['user','contributor'].includes(b.role))throw new PortalError(400,'請填寫審核資料。');
+   if(b.approve&&!passwordValid(b.password))throw new PortalError(400,'請設定8～128字元的英文或數字密碼。');
+   const pending=(await backend(env,'/rest/v1/site_account_requests?select=kind&id=eq.'+b.id))?.[0];
+   if(b.approve&&pending?.kind!=='create')throw new PortalError(400,'舊版申請請拒絕後，改由帳號身分頁管理。');
    const r=await backend(env,'/rest/v1/rpc/site_claim_request',{method:'POST',body:{p_id:b.id,p_admin:admin.user_id,p_approve:b.approve,p_note:b.note}});
    if(!b.approve)return json({ok:true});
    let password,targetId;
    try{
     if(r.kind==='create'){
      const existing=await backend(env,'/rest/v1/collaboration_members?select=user_id&username=eq.'+encodeURIComponent(r.username));if(existing.length)throw new PortalError(409,'帳號已存在，請人工核對。');
-     password='aA9!'+Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>x.toString(16).padStart(2,'0')).join('');
+     password=b.password;
      const email='qb-'+crypto.randomUUID()+'@accounts.invalid';
      const created=await backend(env,'/auth/v1/admin/users',{method:'POST',body:{email,password,email_confirm:true}});targetId=created.id;
      await backend(env,'/rest/v1/collaboration_members',{method:'POST',body:{user_id:targetId,username:r.username,email,display_name:r.display_name,role:b.role,active:true}});
-    }else{
-     const target=(await backend(env,'/rest/v1/collaboration_members?select=*&username=eq.'+encodeURIComponent(r.username)))?.[0];
-     if(!target||target.role==='admin'||target.user_id===admin.user_id||r.kind==='disable'&&target.user_id!==r.applicant_id)throw new PortalError(403,'申請目標不符，請人工核對。');targetId=target.user_id;
-     if(r.kind==='disable')await backend(env,'/rest/v1/collaboration_members?user_id=eq.'+targetId,{method:'PATCH',body:{active:false}});
-     else{
-      password='aA9!'+Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>x.toString(16).padStart(2,'0')).join('');
-      await backend(env,'/auth/v1/admin/users/'+targetId,{method:'PUT',body:{password}});
-     }
-    }
+    }else{throw new PortalError(400,'舊版申請不再接受核准。');}
    }catch(e){await backend(env,'/rest/v1/site_account_requests?id=eq.'+r.id,{method:'PATCH',body:{status:'needs_check',result_user_id:null}}).catch(()=>{});throw new PortalError(503,'操作結果需人工核對，請勿重複執行；帳號與資料均未自動刪除。');}
    let recorded=true;try{await backend(env,'/rest/v1/site_account_requests?id=eq.'+r.id,{method:'PATCH',body:{status:'completed',result_user_id:targetId}});await audit(env,admin.user_id,'request_completed',{request_id:r.id,user_id:targetId,kind:r.kind});}catch{recorded=false;}
-   return json({ok:true,...(password?{temporaryPassword:password,username:r.username}:{}),...(!recorded?{warning:'操作已完成，紀錄未完整寫入，請保存當次密碼並人工核對。'}:{})});
+   return json({ok:true,...(!recorded?{warning:'操作已完成，紀錄未完整寫入，請保存當次密碼並人工核對。'}:{})});
   }
   if(path==='/block'){
-   if(!['ip','account'].includes(b.kind)||![3600,null].includes(b.seconds)||typeof b.reason!=='string'||!b.reason.trim()||b.reason.length>300)throw new PortalError(400,'請填寫封鎖原因及期限。');
-   if(b.kind==='account'&&(!uuid(b.target)||b.target===admin.user_id))throw new PortalError(400,'無法封鎖自己。');
-   // The target IP must already have been observed, never a browser-supplied proxy header.
-   if(b.kind==='ip'){
-    if(typeof b.target!=='string'||b.target===ip)throw new PortalError(400,'無法封鎖目前自己的IP。');
-    const seen=await backend(env,'/rest/v1/site_visitors?select=ip&ip=eq.'+encodeURIComponent(b.target)+'&limit=1');if(!seen.length)throw new PortalError(400,'找不到已觀測的IP。');
-   }
-   if(b.kind==='account'){const target=(await backend(env,'/rest/v1/collaboration_members?select=role&user_id=eq.'+b.target))?.[0];if(!target||target.role==='admin')throw new PortalError(400,'不能封鎖管理員帳號。');}
+   if(b.kind!=='ip'||![3600,null].includes(b.seconds)||typeof b.reason!=='string'||!b.reason.trim()||b.reason.length>300)throw new PortalError(400,'請填寫封鎖原因及期限。');
+   if(typeof b.target!=='string'||b.target===ip)throw new PortalError(400,'無法封鎖目前自己的IP。');
+   const seen=await backend(env,'/rest/v1/site_visitors?select=ip&ip=eq.'+encodeURIComponent(b.target)+'&limit=1');if(!seen.length)throw new PortalError(400,'找不到已觀測的IP。');
    const activeBlocks=await backend(env,'/rest/v1/site_blocks?select=id&revoked_at=is.null&or='+encodeURIComponent('(expires_at.is.null,expires_at.gt.'+new Date().toISOString()+')')+'&limit=801');if(activeBlocks.length>=800)throw new PortalError(409,'有效封鎖已達容量，請先檢視並解封不再需要的規則。');
    const result=await backend(env,'/rest/v1/site_blocks',{method:'POST',body:{kind:b.kind,ip:b.kind==='ip'?b.target:null,user_id:b.kind==='account'?b.target:null,reason:b.reason.trim(),created_by:admin.user_id,expires_at:b.seconds?new Date(Date.now()+b.seconds*1000).toISOString():null}});
    await audit(env,admin.user_id,'block_created',{block_id:result[0].id});return json({ok:true,propagationSeconds:30});

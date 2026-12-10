@@ -4,7 +4,7 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
 (async()=>{
  const db=new PGlite();try{
  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth to anon,authenticated,service_role;grant execute on function auth.uid() to anon,authenticated;`);
- for(const f of ['schema.sql','migrations/20261017-collaboration-formats-units.sql','migrations/20261030-question-replacement.sql','migrations/20261201-public-contributions.sql','migrations/20261209-account-portal.sql'])await db.exec(fs.readFileSync(path.join(root,'backend',f),'utf8'));
+ for(const f of ['schema.sql','migrations/20261017-collaboration-formats-units.sql','migrations/20261030-question-replacement.sql','migrations/20261201-public-contributions.sql','migrations/20261209-account-portal.sql','migrations/20261210-admin-console.sql'])await db.exec(fs.readFileSync(path.join(root,'backend',f),'utf8'));
  for(const [role,id]of Object.entries(ids)){await db.query('insert into auth.users values($1,$2,now())',[id,role+'@example.com']);await db.query('insert into public.collaboration_members(user_id,email,display_name,role,active,username) values($1,$2,$3,$4,$5,$3)',[id,role+'@example.com',role,role==='disabled'?'user':role,role!=='disabled']);}
  await db.exec('set role service_role');await assert.rejects(()=>db.query('select public.site_lockdown_bank($1)',[ids.user]),/ADMIN_REQUIRED/);await db.query('select public.site_lockdown_bank($1)',[ids.admin]);await db.exec('reset role');
  for(const role of ['anon','authenticated']){await db.exec('set role '+role);await assert.rejects(()=>db.query('select * from public.published_question_feed'),/permission denied/);await assert.rejects(()=>db.query('select content from public.public_contributed_questions'),/permission denied/);await assert.rejects(()=>db.query('select public.public_question_feed_counts()'),/permission denied/);await assert.rejects(()=>db.query('select public.site_portal_status()'),/permission denied/);await assert.rejects(()=>db.query("insert into public.site_blocks(kind,reason,created_by) values('ip','x',$1)",[ids.admin]),/permission denied/);await db.exec('reset role');}
@@ -35,14 +35,35 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  assert.equal((await handleAccounts(req('login',{account:'contributor',password:'bad'}),env)).status,401);const logged=await handleAccounts(req('login',{account:'contributor',password:'valid-password'}),env);assert.equal(logged.status,200);assert.match(logged.headers.get('Set-Cookie'),/HttpOnly; Secure; SameSite=Strict/);assert.equal((await logged.json()).member.role,'contributor');
  assert.equal((await handleAccounts(req('block',{kind:'ip',target:'192.0.2.10',seconds:3600,reason:'test'},'admin'),env)).status,400);assert.equal((await handleAccounts(req('block',{kind:'ip',target:'192.0.2.9',seconds:3600,reason:'test'},'admin'),env)).status,200);assert.equal((await handleAccounts(req('block',{kind:'ip',target:'192.0.2.9',seconds:null,reason:'test'},'admin'),env)).status,200);assert.equal((await handleAccounts(req('block',{kind:'account',target:ids.admin,seconds:null,reason:'test'},'admin'),env)).status,400);
  assert.equal((await handleAccounts(req('request',{id:'20000000-0000-4000-8000-000000000002',kind:'create',username:'new-user',name:'New',contact:'manual',reason:'',role:'admin',token:'proof'}),env)).status,400);
- assert.equal((await handleAccounts(req('request',{id:'20000000-0000-4000-8000-000000000002',kind:'disable',username:'contributor',name:'Name',contact:'manual',reason:'',role:'user',token:'proof'},'user'),env)).status,403);
+ assert.equal((await handleAccounts(req('request',{id:'20000000-0000-4000-8000-000000000002',kind:'disable',username:'contributor',name:'Name',contact:'manual',reason:'',role:'user',token:'proof'},'user'),env)).status,400);
+
+ const apply={id:'20000000-0000-4000-8000-000000000007',kind:'create',username:'new-user',name:'New',token:'proof'};
+ assert.equal((await handleAccounts(req('request',apply),env)).status,200);
+ assert.equal(writes.at(-1).contact,'');assert.equal(writes.at(-1).reason,'');assert.equal(writes.at(-1).requested_role,'user');
+ for(const kind of ['reset','disable'])assert.equal((await handleAccounts(req('request',{...apply,kind}),env)).status,400);
+ assert.equal((await handleAccounts(req('request',{...apply,role:'contributor'}),env)).status,400);
+ assert.equal((await handleAccounts(req('password',{password:'12345678'}),env)).status,401);
+ for(const password of ['1234567','abcd!234','abcdefgh','12345678','AbCd1234']){
+  assert.equal((await handleAccounts(req('password',{password},'user'),env)).status,/^[A-Za-z0-9]{8,128}$/.test(password)?200:400);
+ }
+ for(const action of ['member-password','deactivate','activate','member-role']){
+  const payload={userId:ids.user,password:'abcdefgh',role:'contributor'};
+  assert.equal((await handleAccounts(req(action,payload,'user'),env)).status,403);
+  assert.equal((await handleAccounts(req(action,{...payload,userId:ids.admin},'admin'),env)).status,400);
+  assert.equal((await handleAccounts(req(action,payload,'admin'),env)).status,200);
+ }
+ assert.equal((await handleAccounts(req('member-role',{userId:ids.user,role:'admin'},'admin'),env)).status,400);
+ assert.equal((await handleAccounts(req('member-password',{userId:ids.user,password:'short'},'admin'),env)).status,400);
+ assert.equal((await handleAccounts(req('block',{kind:'account',target:ids.user,seconds:null,reason:'test'},'admin'),env)).status,400);
+ // Password values are sent only to Auth, never to audit/request/member storage.
+ for(const c of calls.filter(c=>c.body&&!c.path.startsWith('/auth/')))assert.doesNotMatch(String(c.body),/12345678|abcdefgh|AbCd1234/);
  limited=true;assert.equal((await handleAccounts(req('login',{account:'contributor',password:'valid-password'}),env)).status,429);limited=false;
  const staticReq=(cookie='',ip='192.0.2.9')=>new Request('https://bank.test/algorithm-Karina/',{headers:{'CF-Connecting-IP':ip,'User-Agent':'Windows Chrome','Accept':'text/html',Cookie:cookie}});
  blocks=[{kind:'ip',ip:'192.0.2.9',expires_at:new Date(Date.now()+3600000).toISOString()}];assert.equal((await createSiteGuard().check(staticReq(),env)).status,403);
  blocks=[{kind:'ip',ip:'192.0.2.9',expires_at:null}];assert.equal((await createSiteGuard().check(staticReq(),env)).status,403);
  blocks=[{kind:'ip',ip:'192.0.2.9',expires_at:new Date(Date.now()-1000).toISOString()}];assert.equal(await createSiteGuard().check(staticReq(),env),null);
- blocks=[];assert.equal(await createSiteGuard().check(staticReq(),env),null);assert.equal((await createSiteGuard().check(staticReq('qb_guard='+await guardCookie(env,ids.disabled)),env)).status,403);
- blocks=[{kind:'account',user_id:ids.user,expires_at:null}];assert.equal((await createSiteGuard().check(staticReq('qb_guard='+await guardCookie(env,ids.user)),env)).status,403);assert.equal((await handleAccounts(req('me',undefined,'user'),env)).status,403);
+ blocks=[];assert.equal(await createSiteGuard().check(staticReq(),env),null);assert.equal(await createSiteGuard().check(staticReq('qb_guard='+await guardCookie(env,ids.disabled)),env),null);
+ blocks=[{kind:'account',user_id:ids.user,expires_at:null}];assert.equal(await createSiteGuard().check(staticReq('qb_guard='+await guardCookie(env,ids.user)),env),null);assert.equal((await handleAccounts(req('me',undefined,'user'),env)).status,200);
  assert.equal(await createSiteGuard().check(staticReq('qb_guard=forged.value'),env),null);
  blocks=[];const cacheMap=new Map();env.__cache={match:async r=>cacheMap.get(r.url)?.clone(),put:async(r,s)=>cacheMap.set(r.url,s)};const read=new Request('https://bank.test/api/public-bank/questions?subject=algorithm&unit=u7',{headers:{'CF-Connecting-IP':'192.0.2.9'}});await publicBank(read,env);const n=bankReads;await publicBank(read,env);assert.equal(bankReads,n);assert.equal((await publicBank(new Request('https://bank.test/api/public-bank/questions?subject=algorithm&unit=u7&offset=-1',{headers:{'CF-Connecting-IP':'192.0.2.9'}}),env)).status,400);limited=true;assert.equal((await publicBank(read,env)).status,429);
  // Exercise the actual submission route: a hidden form is not authorization.

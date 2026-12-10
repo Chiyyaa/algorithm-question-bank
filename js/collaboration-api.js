@@ -36,7 +36,7 @@ function safeError(data) {
     for(const [code,message] of Object.entries(messages)) if(text.includes(code)) return message;
     if(/invalid login credentials/i.test(text)) return '帳號或密碼不正確。';
     if(/rate limit|too many/i.test(text)) return '操作過於頻繁，請稍後再試。';
-    if(/password/i.test(text)) return '密碼不符合要求，請使用至少 12 個字元。';
+    if(/password/i.test(text)) return '密碼不符合要求，請使用8～128字元的英文或數字。';
     return '操作未完成，請重新登入或稍後再試。';
 }
 async function refresh() {
@@ -101,7 +101,7 @@ export async function listSubmissions({status,author,offset=0}={}){
 export async function listMembers(){return api('/rest/v1/collaboration_members?select=*&order=created_at.asc');}
 export async function listCollaborationUnits(){return api('/rest/v1/collaboration_units?select=subject_id,unit_id&unit_id=neq.treasure&order=subject_id,unit_id');}
 export async function listAudit(){return api('/rest/v1/collaboration_audit?select=*&order=id.desc&limit=100');}
-export async function changePassword(password){return api('/auth/v1/user',{method:'PUT',body:{password}});}
+export async function changePassword(password){return accountAPI('password',{method:'POST',body:{password}});}
 export async function manageAccount(body){return api('/functions/v1/manage-collaborators',{method:'POST',body});}
 export async function loadQuestionReplacements(subject,unit) {
     if(unit==='treasure'||!collaborationEnabled())return [];
