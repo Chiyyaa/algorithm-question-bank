@@ -66,10 +66,10 @@ export async function api(path,{method='GET',body,authenticated=true,headers={}}
     if(!response.ok){const error=new Error(safeError(data));error.definitive=response.status>=400&&response.status<500&&response.status!==408;error.httpStatus=response.status;throw error;}
     return data;
 }
-export async function accountAPI(path,{method='GET',body,authenticated=true}={},retry=true){
+export async function accountAPI(path,{method='GET',body,authenticated=true}={},retry=true,root='../api/accounts/'){
  if(authenticated&&!session?.access_token)throw new Error('請先登入。');
- const response=await fetch(new URL('../api/accounts/'+path,import.meta.url),{method,headers:{'Content-Type':'application/json',...(authenticated?{Authorization:'Bearer '+session.access_token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(30000)});
- if(response.status===401&&authenticated&&retry){await refresh();return accountAPI(path,{method,body,authenticated},false);}
+ const response=await fetch(new URL(root+path,import.meta.url),{method,headers:{'Content-Type':'application/json',...(authenticated?{Authorization:'Bearer '+session.access_token}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(30000)});
+ if(response.status===401&&authenticated&&retry){await refresh();return accountAPI(path,{method,body,authenticated},false,root);}
  const data=await response.json().catch(()=>null);if(!response.ok){const e=new Error(data?.error||'操作未完成，請稍後再試。');e.httpStatus=response.status;throw e;}return data;
 }
 export async function login(account,password){
@@ -122,3 +122,5 @@ export async function loadPublishedQuestions(subject,unit) {
     }
     throw new Error('共用題庫超過目前載入上限，請聯絡管理員。');
 }
+
+export const examAPI=(action,body)=>accountAPI(action,{method:'POST',body},true,'../api/exam/');

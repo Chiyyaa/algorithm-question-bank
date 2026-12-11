@@ -22,7 +22,7 @@ const root=path.resolve(__dirname,'../dist');
  });
  await page.goto(origin+prefix+'contribute.html');await page.waitForURL('**/collaborate.html');assert.equal(await page.locator('#portalWorkspace').isHidden(),true);
  async function signIn(role){await page.locator('#portalAccount').fill(role);await page.locator('#portalPassword').fill('fixture-password');await page.locator('#portalLoginForm button').click();await page.locator('#portalAccountBar').waitFor();}
- await signIn('user');assert.equal(await page.locator('#portalWorkspace').isHidden(),true);assert.equal(await page.locator('#adminPageLink').isHidden(),true);assert.match(await page.locator('#portalRoleHint').innerText(),/尚未開放/);await page.locator('#portalLogout').click();await page.locator('#portalLogin').waitFor();
+ await signIn('user');assert.equal(await page.locator('#portalWorkspace').isHidden(),true);assert.equal(await page.locator('#adminPageLink').isHidden(),true);assert.match(await page.locator('#portalRoleHint').innerText(),/可從首頁進入考科對戰/);await page.locator('#portalLogout').click();await page.locator('#portalLogin').waitFor();
  await signIn('contributor');await page.locator('#portalWorkspace').waitFor();assert.equal(await page.locator('#adminPageLink').isHidden(),true);await page.locator('#portalLogout').click();await page.locator('#portalLogin').waitFor();
  await signIn('admin');assert.equal(await page.locator('#adminPageLink').isVisible(),true);
  assert.equal(await page.locator('#portalAdmin').count(),0);assert.equal(await page.locator('#requestContact').count(),0);assert.equal(await page.locator('#requestRole').count(),0);assert.equal(await page.locator('#requestKind').count(),0);

@@ -12,7 +12,7 @@ function render(){
  if($('portalWorkspace'))$('portalWorkspace').hidden=!canContribute();
  if($('portalAdmin'))$('portalAdmin').hidden=member?.role!=='admin';
  $('portalIdentity').textContent=member?member.display_name+' · '+roles[member.role]:'';
- $('portalRoleHint').textContent=adminPage?(member?.role==='admin'?'請從上方分類選擇要管理的內容。':'此頁僅供管理員使用。'):canContribute()?'可使用題庫投稿；原始檔只在本機讀取。':'使用者身分已啟用，目前尚未開放投稿或對決功能。';
+ $('portalRoleHint').textContent=adminPage?(member?.role==='admin'?'請從上方分類選擇要管理的內容。':'此頁僅供管理員使用。'):canContribute()?'可使用題庫投稿；原始檔只在本機讀取。':'使用者身分已啟用，可從首頁進入考科對戰；投稿需協作者權限。';
 }
 async function action(fn){try{await fn();}catch(e){message(e.message||'操作未完成，請稍後重試。',true);}}
 function time(s){return s?new Date(s).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'—';}
@@ -55,7 +55,7 @@ async function loadAdmin(){
  }).join('')||'<p class="portal-empty">最近1小時沒有使用紀錄。</p>';
  $('visitorCapacityHint').textContent='只保留最後活動在1小時內的紀錄；記錄新活動或更新後臺時清除逾時資料。最多5000個IP＋瀏覽器群組。';
  $('adminBlocks').innerHTML=d.blocks.filter(b=>b.kind==='ip').map(b=>{const active=!b.revoked_at&&(!b.expires_at||Date.parse(b.expires_at)>Date.now());return row('<h3>'+esc(b.ip)+' · '+(active?'封鎖中':b.revoked_at?'已解封':'已到期')+'</h3><p>'+esc(b.reason)+'</p><p class="muted">'+(b.expires_at?'期限 '+esc(time(b.expires_at)):'永久')+' · 建立 '+esc(time(b.created_at))+'</p>'+(active?'<button type="button" data-unblock="'+esc(b.id)+'">解除封鎖</button>':''));}).join('')||'<p class="portal-empty">目前沒有IP封鎖紀錄。</p>';
- const names={request_review:'審核帳號申請',request_completed:'完成帳號申請',username_assigned:'設定登入帳號',block_created:'新增IP封鎖',block_revoked:'解除封鎖',account_activated:'重新啟用帳號',account_deactivated:'停用帳號',member_role_changed:'變更帳號身分',member_password_changed:'管理員設定密碼',own_password_changed:'變更自己的密碼',bank_access_protected:'啟用動態題庫存取保護'};
+ const names={request_review:'審核帳號申請',request_completed:'完成帳號申請',username_assigned:'設定登入帳號',block_created:'新增IP封鎖',block_revoked:'解除封鎖',account_activated:'重新啟用帳號',account_deactivated:'停用帳號',member_role_changed:'變更帳號身分',member_password_changed:'管理員設定密碼',own_password_changed:'變更自己的密碼',own_name_changed:'變更顯示名稱',exam_match_voided:'作廢考科對戰',bank_access_protected:'啟用動態題庫存取保護'};
  $('adminSecurityAudit').innerHTML=d.history.map(h=>row('<p>'+esc(names[h.action]||h.action)+' · '+esc(time(h.created_at))+'</p>')).join('')||'<p class="portal-empty">目前沒有操作紀錄。</p>';
  }finally{adminBusy=false;$('refreshPortalAdmin').disabled=false;}
 }

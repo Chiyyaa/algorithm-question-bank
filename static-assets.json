@@ -93,5 +93,8 @@
   "data/algorithm-u10-explanations.json",
   "migration.html",
   "css/christmas-home.css",
-  "js/christmas-home.js"
+  "js/christmas-home.js",
+  "exam-battle.html",
+  "css/exam-battle.css",
+  "js/exam-battle.js"
 ]

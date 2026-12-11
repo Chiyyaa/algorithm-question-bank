@@ -74,6 +74,13 @@ export async function handleAccounts(request,env){
    try{await backend(env,'/auth/v1/user',{method:'PUT',token:request.headers.get('Authorization').slice(7),body:{password:b.password}});}catch{throw new PortalError(503,'密碼變更結果需確認，請勿重複送出；請以新密碼重新登入核對。');}
    await audit(env,member.user_id,'own_password_changed',{}).catch(()=>{});return json({ok:true});
   }
+  if(path==='/profile'){
+   const member=await requireMember(request,env);
+   if(typeof b.name!=='string'||!b.name.trim()||b.name.trim().length>80)throw new PortalError(400,'請輸入1～80字的顯示名稱。');
+   const rows=await backend(env,'/rest/v1/collaboration_members?user_id=eq.'+member.user_id,{method:'PATCH',body:{display_name:b.name.trim()}});
+   await audit(env,member.user_id,'own_name_changed',{}).catch(()=>{});
+   return json({member:{...member,display_name:rows?.[0]?.display_name||b.name.trim()}});
+  }
   const admin=await requireMember(request,env,true);
   if(path==='/protect-bank'){await backend(env,'/rest/v1/rpc/site_lockdown_bank',{method:'POST',body:{p_admin:admin.user_id}});return json({ok:true});}
   if(path==='/member'){

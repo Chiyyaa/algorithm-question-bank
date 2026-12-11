@@ -23,6 +23,7 @@ jobs:
       - run: npm run build
       - run: npm run check:deploy
       - run: node tests/public-contributions-worker.cjs
+      - run: npm run test:exam
       - run: npm run test:portal
       - run: node tests/bank-integration.cjs
       - run: node tests/algorithm-u9-u10.cjs

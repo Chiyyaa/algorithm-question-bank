@@ -21,6 +21,8 @@
     "deploy:check": "wrangler deploy --dry-run",
     "deploy:cloudflare": "node scripts/deploy-cloudflare.cjs",
     "sync:contribution-catalog": "node scripts/sync-contribution-catalog.cjs",
+    "test:exam": "node tests/exam-battle.cjs",
+    "test:exam:ui": "node tests/exam-battle-browser.cjs",
     "test:portal": "node tests/account-portal.cjs",
     "test:portal:ui": "node tests/account-portal-browser.cjs",
     "test:catalog-sync": "node scripts/build-contribution-catalog.cjs && npm run build && node tests/contribution-catalog-sync.cjs",

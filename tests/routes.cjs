@@ -29,6 +29,9 @@ for(const prefix of ['/','/algorithm-question-bank/'])for(const width of [1440,3
  assert.equal(await page.locator('#sidebarHomeLink').isVisible(),true);await page.locator('#mobileMenuBtn').click();assert.equal(await page.locator('#sidebarHomeLink').isVisible(),false);await page.locator('#mobileMenuBtn').click();assert.equal(await page.locator('#sidebarHomeLink').isVisible(),true);
  await page.locator('[data-panel="units"]').click();assert.equal(await page.locator('[data-unit="treasure"]').count(),0);assert.equal(await page.locator('#batchScope option[value="treasure"]').count(),0);
  if(await page.locator('#mobileMenuBtn').getAttribute('aria-expanded')!=='true')await page.locator('#mobileMenuBtn').click();await page.locator('#sidebarHomeLink').click();await page.waitForURL('**/BeMYaeweareaespa/');
+ assert.equal(await page.locator('#examBattleLink').getAttribute('href'),'./exam-battle.html');
+ if(width>=951){const positions=await page.locator('#examBattleLink,#englishSubjectLink').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y};}));assert.ok(positions[0].x<positions[1].x);assert.ok(Math.abs(positions[0].y-positions[1].y)<1);}
+ if(process.env.EXAM_SCREENSHOT_DIR&&prefix==='/'){fs.mkdirSync(process.env.EXAM_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.EXAM_SCREENSHOT_DIR,'考科對戰_首頁_'+width+'.png'),fullPage:true});}
  assert.equal(await page.locator('#englishSubjectLink').getAttribute('href'),null);assert.equal(await page.locator('#englishSubjectLink').isDisabled(),true);
  await page.locator('#algorithmSubjectBtn').click();await page.locator('.question-card').first().waitFor();assert.ok(page.url().includes(prefix+'algorithm-Karina/?unit=u10'));
  await page.reload();await page.locator('.question-card').first().waitFor();

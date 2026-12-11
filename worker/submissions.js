@@ -1,3 +1,4 @@
+import {handleExam} from './exam-battle.js';
 import {publicBank} from './public-bank.js';
 import {handleAccounts,requireMember,json as accountJSON} from './account-portal.js';
 import {createSiteGuard} from './site-guard.js';
@@ -52,6 +53,7 @@ const siteGuard=createSiteGuard();
 export default {async fetch(request,env,ctx){
  const denied=await siteGuard.check(request,env,ctx);if(denied)return denied;
  const path=new URL(request.url).pathname;
+ if(path.startsWith('/api/exam/'))return handleExam(request,env);
  if(path.startsWith('/api/public-bank/'))return publicBank(request,env);
  if(path.startsWith('/api/accounts/'))return handleAccounts(request,env);
  if(path.startsWith('/api/contributions/'))return submissions.fetch(request,env);

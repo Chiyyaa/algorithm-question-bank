@@ -40,7 +40,7 @@ function expectedFill(question, subject) {
     const answers=lines.map(s=>s.replace(/^[（(]\d+[）)]\s*/,'').trim());
     return answers.every(Boolean)?answers:null;
 }
-function prepareQuestion(question, subject, unit) {
+export function prepareQuestion(question, subject, unit) {
     if (!question || !Number.isFinite(question.id) || typeof question.question!=='string' ||
         !question.question.trim() || typeof question.correct_answer!=='string' || !question.correct_answer.trim()) return null;
     if (question.type==='fill_blank') {
