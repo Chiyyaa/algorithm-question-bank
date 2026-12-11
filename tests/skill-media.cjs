@@ -1,6 +1,9 @@
 const assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
 (async()=>{
- const {skillMedia}=await import(pathToFileURL(path.resolve(__dirname,'../worker/skill-media.js')));
+ const {skillMedia,SKILL_MEDIA_BYTES}=await import(pathToFileURL(path.resolve(__dirname,'../worker/skill-media.js')));
+ const fs=require('node:fs'),{Readable}=require('node:stream'),movie=path.resolve(__dirname,'../media/lemon-attack.mp4');assert.equal(fs.statSync(movie).size,SKILL_MEDIA_BYTES);
+ const withoutLength=await skillMedia(new Request('https://bank.test/media/lemon-attack.mp4',{headers:{Range:'bytes=0-31'}}),{ASSETS:{fetch:async()=>new Response(Readable.toWeb(fs.createReadStream(movie)),{headers:{'Content-Type':'video/mp4'}})}});
+ assert.equal(withoutLength.status,206);assert.equal(withoutLength.headers.get('Content-Range'),'bytes 0-31/'+SKILL_MEDIA_BYTES);assert.equal((await withoutLength.arrayBuffer()).byteLength,32);
  const bytes=Uint8Array.from({length:100},(_,i)=>i);let cancelled=false,requested;
  const env={ASSETS:{fetch:async r=>{requested=r;let offset=0;return new Response(r.method==='HEAD'?null:new ReadableStream({pull(c){if(offset>=bytes.length)return c.close();c.enqueue(bytes.slice(offset,offset+7));offset+=7;},cancel(){cancelled=true;}}),{headers:{'Content-Length':'100','Content-Type':'video/mp4',ETag:'"movie"'}});}}};
  async function check(range,start,end,extra={}){cancelled=false;const result=await skillMedia(new Request('https://bank.test/media/lemon-attack.mp4',{headers:{Range:range,...extra}}),env);assert.equal(result.status,206);assert.equal(result.headers.get('Content-Range'),'bytes '+start+'-'+end+'/100');assert.equal(result.headers.get('Content-Length'),String(end-start+1));assert.equal(result.headers.get('Content-Type'),'video/mp4');assert.deepEqual(new Uint8Array(await result.arrayBuffer()),bytes.slice(start,end+1));assert.equal(requested.headers.has('Range'),false);if(end<99)assert.equal(cancelled,true);}
