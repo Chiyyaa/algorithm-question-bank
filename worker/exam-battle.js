@@ -81,19 +81,20 @@ function finish(s,force=false){
  if(a.forfeit&&b.forfeit){s.reason='system_void';s.winner=null;}
  else if(a.forfeit||b.forfeit){s.reason='forfeit';s.winner=a.forfeit?1:0;}
  else{s.reason='completed';s.winner=a.draftScore!==b.draftScore?(a.draftScore>b.draftScore?0:1):Math.abs(a.elapsedMs-b.elapsedMs)<3000?null:a.elapsedMs<b.elapsedMs?0:1;}
+ for(const p of s.players)if(p?.userId){const i=p.bountyIndex;p.bountyCorrect=Number.isInteger(i)&&i>=0&&i<8&&gradePracticeQuestion(s.questions[i],p.responses[i]||[]);}
  s.status='finished';
 }
 export function publicState(record,user){
  const s=record.state,seat=s.players.findIndex(p=>p?.userId===user),ended=s.status==='finished';
  return {id:s.id,code:s.code,subject:s.subject,unit:EXAM_UNITS[s.subject],kind:s.kind,mode:s.mode,status:s.status,season:s.season,
-  createdAt:s.createdAt,expiresAt:s.expiresAt,startedAt:s.startedAt,deadline:s.deadline,serverNow:record.serverNow,revision:record.revision,seat,skills:record.skills,effect:record.effect,skillPending:record.skillPending,
+  createdAt:s.createdAt,expiresAt:s.expiresAt,startedAt:s.startedAt,deadline:s.deadline,serverNow:record.serverNow,revision:record.revision,seat,skills:record.skills,daily:record.daily,effect:record.effect,skillPending:record.skillPending,
   ...(ended?{winner:s.winner,reason:s.reason}:s.status==='cancelled'?{reason:s.reason}:{}),
   players:s.players.map((p,i)=>p?{name:!p.userId&&s.status==='waiting'?'電腦對手（準備中）':p.name,computer:!p.userId,ready:p.ready,submitted:p.submitted,forfeit:p.forfeit,
-   ...(ended?{score:p.draftScore,elapsedMs:p.elapsedMs,award:p.award}:{}),...(i===seat?{responses:p.responses}:{}),
+   ...(ended?{score:p.draftScore,elapsedMs:p.elapsedMs,award:p.award}:{}),...(i===seat?{responses:p.responses,...(Number.isInteger(p.bountyIndex)?{bountyIndex:p.bountyIndex}:{})}:{}),
    ...(!p.userId&&s.status!=='waiting'?{level:s.cpu?.level}:{})}:null),
   questions:s.status==='waiting'?[]:s.questions.map((q,i)=>({id:q.id,unit:q.unit,kind:q.kind,stem:q.stem,options:q.options,blankCount:q.blankCount,...(ended?{answerText:q.answerText,correct:gradePracticeQuestion(q,s.players[seat].responses[i]||[])}:{})}))};
 }
-const messages={EXAM_SKILL_HUMAN:'技能只限雙方仍在作答的真人對戰。',EXAM_SKILL_LATE:'剩餘1分鐘內不能施放技能。',EXAM_SKILL_EMPTY:'檸檬水來襲的剩餘次數不足。',EXAM_SKILL_ACTIVE:'影片效果進行中，請稍後再操作。',EXAM_BUSY:'你還有未完成的對戰，請先恢復或離開。',EXAM_NOT_FOUND:'找不到房間或你沒有參戰權限。',EXAM_FULL:'房間已滿。',EXAM_CLOSED:'房間已開始或已關閉。',EXAM_MEMBER_REQUIRED:'請先登入啟用中的帳號。'};
+const messages={EXAM_BOUNTY_WAITING:'懸賞令只限排位開場前、尚未準備時使用。',EXAM_BOUNTY_EMPTY:'今天沒有可使用的懸賞令，請先在大廳領取。',EXAM_SKILL_HUMAN:'技能只限雙方仍在作答的真人對戰。',EXAM_SKILL_LATE:'剩餘1分鐘內不能施放技能。',EXAM_SKILL_EMPTY:'檸檬水來襲的剩餘次數不足。',EXAM_SKILL_ACTIVE:'影片效果進行中，請稍後再操作。',EXAM_BUSY:'你還有未完成的對戰，請先恢復或離開。',EXAM_NOT_FOUND:'找不到房間或你沒有參戰權限。',EXAM_FULL:'房間已滿。',EXAM_CLOSED:'房間已開始或已關閉。',EXAM_MEMBER_REQUIRED:'請先登入啟用中的帳號。'};
 async function rpc(env,name,body){
  // RPC codes are interpreted here without logging upstream response bodies or credentials.
  const key=env.SUPABASE_SECRET_KEY,response=await (env.__fetch||fetch)(env.SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,...(key?.split('.').length===3?{Authorization:'Bearer '+key}:{}),'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
@@ -115,6 +116,8 @@ export async function handleExam(request,env){
   let b;try{b=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw new PortalError(400,'資料格式不符。');}
   if(!b||Array.isArray(b)||typeof b!=='object')throw new PortalError(400,'資料格式不符。');
   if(action==='home')return json(await rpc(env,'exam_home',{p_user:member.user_id,p_subject:b.subject}));
+  if(action==='daily-claim')return json(await rpc(env,'exam_daily_claim',{p_user:member.user_id}));
+  if(action==='bounty'){if(!uuid(b.id))throw new PortalError(400,'房間資料格式不符。');return json(publicState(await rpc(env,'exam_bounty_use',{p_user:member.user_id,p_id:b.id}),member.user_id));}
   if(action==='void'){
    await requireMember(request,env,true);
    if(typeof b.code!=='string'||!/^[A-F0-9]{8}$/.test(b.code)||typeof b.reason!=='string'||!b.reason.trim()||b.reason.length>300)throw new PortalError(400,'請填寫房間代碼與系統故障原因。');

@@ -1,4 +1,4 @@
-# 考科對戰（試行季）
+# 考科對戰｜檸檬水狂歡節
 
 本次以原網站、原Supabase及原Worker建置，不重新啟用舊duel_api／duel_api_v2，不搬動或刪除舊對決資料。新入口exam-battle.html放在首頁英文卡片左邊，英文入口仍維持暫未開放。
 
@@ -61,3 +61,5 @@
 驗證：npm run test:exam（PGlite及實際Worker）、npm run test:exam:ui（隔離資料庫及雙瀏覽器真人房、CPU、個人資料、刷新恢復、管理員作廢）、npm run test:portal、npm run test:portal:ui、npm run test:site、npm run test:routes、npm run check:deploy、npm run deploy:check、解析與U11資料回歸。介面測試覆蓋根／子路徑及1440／390／320px；測試使用假帳密與本機資料庫。
 
 回復時保留本次新資料表，不刪表或重跑初始化；先回復先前Worker版本與首頁入口。新資料保留待後續審閱處理。
+
+每日排位獎勵與懸賞令規則見[檸檬水狂歡節](lemon-festival.md)。本次只改賽季顯示名稱，不清零既有積分。

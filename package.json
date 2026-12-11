@@ -23,6 +23,7 @@
     "sync:contribution-catalog": "node scripts/sync-contribution-catalog.cjs",
     "test:exam": "node tests/exam-battle.cjs",
     "test:skills": "node tests/exam-skills.cjs",
+    "test:festival": "node tests/lemon-festival.cjs",
     "test:exam:ui": "node tests/exam-battle-browser.cjs",
     "test:portal": "node tests/account-portal.cjs",
     "test:portal:ui": "node tests/account-portal-browser.cjs",

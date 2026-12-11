@@ -26,6 +26,7 @@ jobs:
       - run: npm run test:exam
       - run: node tests/skill-media.cjs
       - run: npm run test:skills
+      - run: npm run test:festival
       - run: npm run test:portal
       - run: node tests/bank-integration.cjs
       - run: node tests/algorithm-u9-u10.cjs
