@@ -1,3 +1,4 @@
+import {skillMedia} from './skill-media.js';
 import {handleExam} from './exam-battle.js';
 import {publicBank} from './public-bank.js';
 import {handleAccounts,requireMember,json as accountJSON} from './account-portal.js';
@@ -57,6 +58,6 @@ export default {async fetch(request,env,ctx){
  if(path.startsWith('/api/public-bank/'))return publicBank(request,env);
  if(path.startsWith('/api/accounts/'))return handleAccounts(request,env);
  if(path.startsWith('/api/contributions/'))return submissions.fetch(request,env);
- if(env.SITE_GUARD_ENABLED==='true')return env.ASSETS.fetch(request);
+ if(env.SITE_GUARD_ENABLED==='true')return path==='/media/lemon-attack.mp4'?skillMedia(request,env):env.ASSETS.fetch(request);
  return new Response('Not found',{status:404});
 }};

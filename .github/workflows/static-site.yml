@@ -24,6 +24,7 @@ jobs:
       - run: npm run check:deploy
       - run: node tests/public-contributions-worker.cjs
       - run: npm run test:exam
+      - run: node tests/skill-media.cjs
       - run: npm run test:skills
       - run: npm run test:portal
       - run: node tests/bank-integration.cjs
