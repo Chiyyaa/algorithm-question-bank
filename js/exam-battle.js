@@ -2,6 +2,7 @@ import {examAPI,accountAPI,login,logout,currentMember,changePassword} from './co
 import {escapeHtml as esc} from './utils.js';
 const $=id=>document.getElementById(id),tiers=['青銅','白銀','黃金','柏金','鑽石'],floor=[0,60,150,270,420],names={algorithm:'演算法 U11',os:'作業系統 U9'},levels={easy:'入門',standard:'標準',challenge:'挑戰'};
 let member=null,subject='algorithm',home=null,room=null,answers=[],index=0,busy=false,epoch=0,offset=0,pollTimer,saveTimer,lastSave=0,dirty=false,renderKey='';
+const mobileLayout=matchMedia('(max-width:650px)');let pocketTab='battle';
 const tier=p=>p>=420?4:p>=270?3:p>=150?2:p>=60?1:0;
 const now=()=>Date.now()+offset;
 function message(text,error=false){$('examMessage').textContent=text;$('examMessage').classList.toggle('is-error',error);}
@@ -11,8 +12,28 @@ function stored(){try{return JSON.parse(sessionStorage.getItem(storageKey())||'n
 function authView(){
  $('examLogin').hidden=!!member;$('examAccountBar').hidden=!member;$('examLobby').hidden=!member||!!room;$('examRoom').hidden=!member||!room;
  $('examIdentity').textContent=member?member.display_name:'';
- $('examAdminTools').hidden=member?.role!=='admin'||!!room;
+ $('examAdminTools').hidden=member?.role!=='admin'||!!room;syncPocket();
 }
+function syncPocket(){
+ const mobile=mobileLayout.matches,admin=member?.role==='admin',rules=$('examRuleDetails');
+ if(pocketTab==='admin'&&!admin)pocketTab='battle';
+ $('examPocketTabs').hidden=!mobile;$('examPocketTabAdmin').hidden=!admin;
+ if(mobile){$('examPocketBattle').append(rules,$('examBattleOptions'));}
+ else{$('examBattleAnchor').after($('examBattleOptions'));$('examPocket').insertBefore(rules,$('examPocketAdmin'));}
+ for(const panel of document.querySelectorAll('[data-exam-pocket-panel]')){
+  const key=panel.dataset.examPocketPanel,button=document.querySelector('[data-exam-pocket="'+key+'"]');
+  panel.hidden=mobile?(key!==pocketTab||key==='admin'&&!admin):key==='battle';
+  if(mobile){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',button.id);}else{panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');}
+  const selected=key===pocketTab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;
+ }
+}
+mobileLayout.addEventListener('change',syncPocket);
+$('examPocketTabs').addEventListener('click',e=>{const button=e.target.closest('[data-exam-pocket]');if(button){pocketTab=button.dataset.examPocket;syncPocket();}});
+$('examPocketTabs').addEventListener('keydown',e=>{
+ const tabs=[...$('examPocketTabs').querySelectorAll('[data-exam-pocket]')].filter(b=>!b.hidden),index=tabs.indexOf(e.target);if(index<0)return;
+ const next=e.key==='ArrowRight'?tabs[(index+1)%tabs.length]:e.key==='ArrowLeft'?tabs[(index+tabs.length-1)%tabs.length]:e.key==='Home'?tabs[0]:e.key==='End'?tabs.at(-1):null;
+ if(next){e.preventDefault();pocketTab=next.dataset.examPocket;syncPocket();next.focus();}
+});
 async function request(action,body={}){const generation=epoch,data=await examAPI(action,body);if(generation!==epoch)throw new Error('登入狀態已更新，請重試。');return data;}
 async function action(fn){if(busy)return;busy=true;const buttons=[...document.querySelectorAll('button,input,select')].map(b=>[b,b.disabled]);buttons.forEach(([b])=>b.disabled=true);try{await fn();}catch(e){message(e.message||'操作未完成，請稍後重試。',true);}finally{busy=false;buttons.forEach(([b,disabled])=>{if(b.isConnected)b.disabled=disabled;});}}
 function boardRow(e){return '<tr'+(e.id===member.user_id?' class="exam-self"':'')+'><td>'+esc(e.position)+'</td><td>'+esc(e.name)+(e.computer?'<span class="exam-board-computer">電腦</span>':'')+'</td><td>'+tiers[tier(e.points)]+'</td><td>'+esc(e.points)+'</td></tr>';}
