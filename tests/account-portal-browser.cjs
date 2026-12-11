@@ -12,15 +12,23 @@ const root=path.resolve(__dirname,'../dist');
    const name=u.pathname.split('/').at(-1),body=route.request().postDataJSON();
    if(name==='login'){active=members.find(m=>m.username===body.account);return route.fulfill({json:{access_token:active.username,refresh_token:'fixture-refresh',member:active,user:{id:active.user_id}}});}
    if(name==='me')return route.fulfill({json:{member:active}});
+   if(name==='request'){posts.push({name,body});return route.fulfill({json:{ok:true,id:body.id,message:'註冊成功，使用者帳號已啟用'}});}
    if(name==='logout'){active=null;return route.fulfill({json:{ok:true}});}
    if(name==='protect-bank'){legacyReads=false;return route.fulfill({json:{ok:true}});}
    if(name==='admin')return route.fulfill({json:{legacyReadsEnabled:legacyReads,requests:[{id:'20000000-0000-4000-8000-000000000001',kind:'create',username:'new-user',display_name:'申請者',contact:'私下核對',reason:'測試申請',requested_role:'user',status:'pending',created_at:new Date().toISOString()}],members,visitors:[{ip:'192.0.2.99',user_agent:visitorAgent,user_id:ids.user,request_count:520,minute_count:140,peak_minute_count:140,last_seen:new Date(Date.now()-visitorAge).toISOString(),last_page_seen:new Date().toISOString(),first_seen:new Date().toISOString(),minute_bucket:new Date().toISOString(),last_path:'/algorithm-Karina/'}],blocks:[{id:'30000000-0000-4000-8000-000000000001',kind:'ip',ip:'192.0.2.88',reason:'測試封鎖',created_at:new Date().toISOString(),expires_at:null,revoked_at:null}],history:[],requestThreshold:120}});
    if(['block','unblock','deactivate','activate','member-password','member-role','password','review','member','request'].includes(name)){posts.push({name,body});return route.fulfill({json:{ok:true}});}
    return route.fulfill({json:{enabled:true,siteKey:'fixture'}});
   }
+  if(u.hostname==='challenges.cloudflare.com')return route.fulfill({contentType:'text/javascript',body:`window.turnstile={render:(selector,options)=>{setTimeout(()=>options.callback('fixture-proof'),0);return 1;},remove:()=>{},reset:()=>{}};`});
   if(u.origin===origin)return route.continue();if(u.hostname==='fixture.supabase.co')return route.fulfill({json:{}});return route.abort();
  });
  await page.goto(origin+prefix+'contribute.html');await page.waitForURL('**/collaborate.html');assert.equal(await page.locator('#portalWorkspace').isHidden(),true);
+ await page.goto(origin+prefix+'collaborate.html#portalApply');await page.locator('#accountRequestForm').waitFor();
+ assert.equal(await page.locator('#requestReason').getAttribute('required'),'');assert.equal(await page.locator('#requestReason').getAttribute('placeholder'),'我是[學號]');
+ await page.locator('#requestUsername').fill('new-user');await page.locator('#requestName').fill('新使用者');await page.locator('#requestPassword').fill('Signup123');await page.locator('#requestRepeatPassword').fill('different123');await page.locator('#requestReason').fill('我是[12345678]');
+ await page.locator('#prepareRequest').click();await page.locator('#sendAccountRequest').waitFor({state:'visible'});await page.waitForFunction(()=>!document.querySelector('#sendAccountRequest').disabled);await page.locator('#sendAccountRequest').click();await page.waitForFunction(()=>document.querySelector('#portalMessage').textContent.includes('確認密碼'));assert.equal(posts.filter(p=>p.name==='request').length,0);
+ await page.locator('#requestRepeatPassword').fill('Signup123');await page.locator('#prepareRequest').click();await page.waitForFunction(()=>!document.querySelector('#sendAccountRequest').disabled);await page.locator('#sendAccountRequest').click();await page.waitForFunction(()=>document.querySelector('#portalMessage').textContent.includes('已啟用'));
+ assert.equal(posts.at(-1).body.reason,'我是[12345678]');assert.equal(posts.at(-1).body.password,'Signup123');assert.equal(posts.at(-1).body.role,undefined);assert.equal(await page.locator('#requestPassword').inputValue(),'');
  async function signIn(role){await page.locator('#portalAccount').fill(role);await page.locator('#portalPassword').fill('fixture-password');await page.locator('#portalLoginForm button').click();await page.locator('#portalAccountBar').waitFor();}
  await signIn('user');assert.equal(await page.locator('#portalWorkspace').isHidden(),true);assert.equal(await page.locator('#adminPageLink').isHidden(),true);assert.match(await page.locator('#portalRoleHint').innerText(),/可從首頁進入考科對戰/);await page.locator('#portalLogout').click();await page.locator('#portalLogin').waitFor();
  await signIn('contributor');await page.locator('#portalWorkspace').waitFor();assert.equal(await page.locator('#adminPageLink').isHidden(),true);await page.locator('#portalLogout').click();await page.locator('#portalLogin').waitFor();

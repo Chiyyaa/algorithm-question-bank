@@ -2,7 +2,7 @@ import {accountAPI,login,logout,currentMember,changePassword} from './collaborat
 import {escapeHtml as esc} from './utils.js';
 const $=id=>document.getElementById(id),adminPage=document.body.dataset.portalPage==='admin';
 const roles={admin:'管理員',contributor:'協作者',user:'使用者'},states={pending:'待審核',processing:'處理中',completed:'已完成',rejected:'已拒絕',needs_check:'需人工核對'};
-let member=null,proof='',widget=null,adminBusy=false,adminData=null,selectedMember=null;
+let member=null,proof='',widget=null,adminBusy=false,adminData=null,selectedMember=null,registrationId=null;
 export const canContribute=()=>!!member?.active&&['admin','contributor'].includes(member.role);
 const passwordValid=p=>/^[A-Za-z0-9]{8,128}$/.test(p);
 function message(text,error=false){$('portalMessage').textContent=text;$('portalMessage').classList.toggle('is-error',error);}
@@ -55,7 +55,7 @@ async function loadAdmin(){
  }).join('')||'<p class="portal-empty">最近1小時沒有使用紀錄。</p>';
  $('visitorCapacityHint').textContent='只保留最後活動在1小時內的紀錄；記錄新活動或更新後臺時清除逾時資料。最多5000個IP＋瀏覽器群組。';
  $('adminBlocks').innerHTML=d.blocks.filter(b=>b.kind==='ip').map(b=>{const active=!b.revoked_at&&(!b.expires_at||Date.parse(b.expires_at)>Date.now());return row('<h3>'+esc(b.ip)+' · '+(active?'封鎖中':b.revoked_at?'已解封':'已到期')+'</h3><p>'+esc(b.reason)+'</p><p class="muted">'+(b.expires_at?'期限 '+esc(time(b.expires_at)):'永久')+' · 建立 '+esc(time(b.created_at))+'</p>'+(active?'<button type="button" data-unblock="'+esc(b.id)+'">解除封鎖</button>':''));}).join('')||'<p class="portal-empty">目前沒有IP封鎖紀錄。</p>';
- const names={request_review:'審核帳號申請',request_completed:'完成帳號申請',username_assigned:'設定登入帳號',block_created:'新增IP封鎖',block_revoked:'解除封鎖',account_activated:'重新啟用帳號',account_deactivated:'停用帳號',member_role_changed:'變更帳號身分',member_password_changed:'管理員設定密碼',own_password_changed:'變更自己的密碼',own_name_changed:'變更顯示名稱',exam_match_voided:'作廢考科對戰',bank_access_protected:'啟用動態題庫存取保護'};
+ const names={request_review:'審核帳號申請',request_completed:'完成帳號申請',username_assigned:'設定登入帳號',block_created:'新增IP封鎖',block_revoked:'解除封鎖',account_activated:'重新啟用帳號',account_deactivated:'停用帳號',member_role_changed:'變更帳號身分',member_password_changed:'管理員設定密碼',own_password_changed:'變更自己的密碼',own_name_changed:'變更顯示名稱',self_registered:'自行註冊使用者帳號',exam_match_voided:'作廢考科對戰',bank_access_protected:'啟用動態題庫存取保護'};
  $('adminSecurityAudit').innerHTML=d.history.map(h=>row('<p>'+esc(names[h.action]||h.action)+' · '+esc(time(h.created_at))+'</p>')).join('')||'<p class="portal-empty">目前沒有操作紀錄。</p>';
  }finally{adminBusy=false;$('refreshPortalAdmin').disabled=false;}
 }
@@ -70,8 +70,8 @@ async function prepare(){
  widget=window.turnstile.render('#accountChallenge',{sitekey:config.siteKey,action:'account-request',theme:'auto','refresh-expired':'manual','refresh-timeout':'manual',retry:'never',callback:v=>{proof=v;$('sendAccountRequest').disabled=false;},'expired-callback':()=>{proof='';$('sendAccountRequest').disabled=true;message('驗證已過期，請按「開始驗證」。');},'error-callback':()=>{proof='';$('sendAccountRequest').disabled=true;message('驗證未完成，請按「開始驗證」。',true);}});
 }
 $('prepareRequest')?.addEventListener('click',()=>action(prepare));
-$('accountRequestForm')?.addEventListener('input',()=>{proof='';$('sendAccountRequest').disabled=true;if(widget!==null){window.turnstile.remove(widget);widget=null;}});
-$('accountRequestForm')?.addEventListener('submit',e=>{e.preventDefault();action(async()=>{if(!proof)return;const payload={id:crypto.randomUUID(),kind:'create',username:$('requestUsername').value.trim(),name:$('requestName').value.trim(),reason:$('requestReason').value.trim(),token:proof};$('sendAccountRequest').disabled=true;try{const result=await accountAPI('request',{method:'POST',authenticated:false,body:payload});message(result.message+' 申請編號：'+result.id);$('accountRequestForm').reset();}finally{proof='';if(widget!==null){window.turnstile.remove(widget);widget=null;}}});});
+$('accountRequestForm')?.addEventListener('input',()=>{registrationId=null;proof='';$('sendAccountRequest').disabled=true;if(widget!==null){window.turnstile.remove(widget);widget=null;}});
+$('accountRequestForm')?.addEventListener('submit',e=>{e.preventDefault();action(async()=>{if(!proof)return;if(!$('requestReason').value.trim())throw new Error('請填寫申請說明。');if(!passwordValid($('requestPassword').value)||$('requestPassword').value!==$('requestRepeatPassword').value)throw new Error('請核對密碼格式與確認密碼。');registrationId??=crypto.randomUUID();const payload={id:registrationId,kind:'create',username:$('requestUsername').value.trim(),name:$('requestName').value.trim(),reason:$('requestReason').value.trim(),password:$('requestPassword').value,token:proof};$('sendAccountRequest').disabled=true;try{const result=await accountAPI('request',{method:'POST',authenticated:false,body:payload});message(result.message+(result.warning?' '+result.warning:'')+' 申請編號：'+result.id);$('accountRequestForm').reset();registrationId=null;}finally{proof='';if(widget!==null){window.turnstile.remove(widget);widget=null;}}});});
 const dialog=document.createElement('dialog');dialog.id='portalActionDialog';dialog.innerHTML='<form id="portalActionForm"><h2 id="portalActionTitle"></h2><div id="banFields"><label>封鎖期限<select id="banDuration"><option value="3600">1小時</option><option value="permanent">永久</option></select></label><label>封鎖原因<input id="banReason" maxlength="300"></label><p class="muted">IP封鎖涵蓋整站，可能影響同網路其他人，已下載內容無法收回。</p></div><div id="passwordFields" hidden><p class="muted">8～128字元，可用大小寫英文與數字，不強制混合。</p><label>新密碼<input id="newPortalPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label><label>確認新密碼<input id="repeatPortalPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label></div><p id="portalDialogMessage" role="status"></p><div class="actions"><button id="portalDialogCancel" type="button">取消</button><button class="primary-btn" type="submit">確認</button></div></form>';document.body.append(dialog);let pendingAction;
 function clearPasswords(){for(const id of ['newPortalPassword','repeatPortalPassword'])$(id).value='';for(const input of document.querySelectorAll('[data-review] input[name=password]'))input.value='';}
 $('portalDialogCancel').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{clearPasswords();pendingAction=null;});window.addEventListener('pagehide',clearPasswords);
@@ -110,4 +110,6 @@ if(adminPage){
  const unblock=e.target.closest('[data-unblock]');if(unblock)action(async()=>{if(!confirm('解除此IP封鎖？最多約30秒生效。'))return;unblock.disabled=true;try{await accountAPI('unblock',{method:'POST',body:{id:unblock.dataset.unblock}});await loadAdmin();message('已解除封鎖。');}finally{unblock.disabled=false;}});
  });
 }
+function openRegistration(){if(location.hash==='#portalApply'&&$('portalApply'))$('portalApply').open=true;}
+window.addEventListener('hashchange',openRegistration);openRegistration();
 export const ready=(async()=>{try{member=await currentMember();render();await loadAdmin();}catch(e){member=null;render();message(e.message,true);}})();

@@ -61,12 +61,28 @@ export async function handleAccounts(request,env){
   }
   if(path==='/logout')return json({ok:true},200,{'Set-Cookie':'qb_guard=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
   if(path==='/request'){
-   if(!uuid(b.id)||b.kind!=='create'||!username(b.username)||typeof b.name!=='string'||!b.name.trim()||b.name.length>80||(b.reason!==undefined&&(typeof b.reason!=='string'||b.reason.length>500))||b.role!==undefined||b.contact!==undefined||typeof b.token!=='string'||b.token.length>2048)throw new PortalError(400,'請核對帳號、顯示名稱與申請內容。');
+   if(!uuid(b.id)||b.kind!=='create'||!username(b.username)||typeof b.name!=='string'||!b.name.trim()||b.name.length>80||(typeof b.reason!=='string'||!b.reason.trim()||b.reason.length>500)||!passwordValid(b.password)||b.role!==undefined||b.contact!==undefined||typeof b.token!=='string'||b.token.length>2048)throw new PortalError(400,'請核對帳號、顯示名稱與申請內容。');
    const verify=await (env.__fetch||fetch)('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:b.token}),signal:AbortSignal.timeout(15000)});
    const proof=await verify.json();if(!verify.ok||!proof.success||proof.hostname!==url.hostname||proof.action!=='account-request')throw new PortalError(403,'驗證未完成或已過期，請重新驗證。');
    const capacity=await backend(env,'/rest/v1/rpc/site_portal_status',{method:'POST',body:{}});if(capacity.requestCount>=3000)throw new PortalError(503,'申請紀錄已達容量，請聯絡管理員。');
-   await backend(env,'/rest/v1/site_account_requests',{method:'POST',body:{id:b.id,kind:'create',username:b.username,display_name:b.name.trim(),contact:'',reason:b.reason||'',requested_role:'user',applicant_id:null}});
-   return json({ok:true,id:b.id,message:'申請已送出，待管理員核對本人身分後審核。'});
+   const existing=await backend(env,'/rest/v1/collaboration_members?select=user_id&username=eq.'+encodeURIComponent(b.username));
+   if(existing.length)throw new PortalError(409,'此帳號已被使用，請更換帳號或直接登入。');
+   // The existing unique pending-request index reserves this username before Auth creation.
+   // Do not retry or delete Auth users after an ambiguous result; retain the request for admin review.
+   await backend(env,'/rest/v1/site_account_requests',{method:'POST',body:{id:b.id,kind:'create',username:b.username,display_name:b.name.trim(),contact:'',reason:b.reason.trim(),requested_role:'user',applicant_id:null,status:'processing'}});
+   let targetId;
+   try{
+    const email='qb-'+b.id+'@accounts.invalid';
+    const created=await backend(env,'/auth/v1/admin/users',{method:'POST',body:{email,password:b.password,email_confirm:true}});targetId=created?.id;
+    if(!uuid(targetId))throw new Error('Invalid Auth response');
+    await backend(env,'/rest/v1/collaboration_members',{method:'POST',body:{user_id:targetId,username:b.username,email,display_name:b.name.trim(),role:'user',active:true}});
+   }catch{
+    await backend(env,'/rest/v1/site_account_requests?id=eq.'+b.id,{method:'PATCH',body:{status:'needs_check',result_user_id:null}}).catch(()=>{});
+    throw new PortalError(503,'註冊結果需管理員核對，請勿重複註冊；請保留申請編號：'+b.id);
+   }
+   let recorded=true;
+   try{await backend(env,'/rest/v1/site_account_requests?id=eq.'+b.id,{method:'PATCH',body:{status:'completed',result_user_id:targetId,review_note:'自行註冊，自動啟用使用者身分',reviewed_at:new Date().toISOString()}});await audit(env,targetId,'self_registered',{request_id:b.id});}catch{recorded=false;}
+   return json({ok:true,id:b.id,message:'註冊成功，使用者帳號已啟用，請使用剛設定的帳號與密碼登入。',...(!recorded?{warning:'帳號已啟用，註冊紀錄需管理員核對。'}:{})});
   }
   if(path==='/password'){
    const member=await requireMember(request,env);

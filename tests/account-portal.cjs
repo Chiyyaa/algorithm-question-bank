@@ -34,21 +34,25 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  const requestId='20000000-0000-4000-8000-000000000001';await db.query("insert into public.site_account_requests(id,kind,username,display_name,contact,requested_role) values($1,'reset','user','User','manual contact','user')",[requestId]);await assert.rejects(()=>db.query('select public.site_claim_request($1,$2,true,$3)',[requestId,ids.user,'test']),/ADMIN_REQUIRED/);await db.query('select public.site_claim_request($1,$2,false,$3)',[requestId,ids.admin,'verified']);await assert.rejects(()=>db.query('select public.site_claim_request($1,$2,true,$3)',[requestId,ids.admin,'test']),/REQUEST_NOT_PENDING/);await db.exec('reset role');console.log('PASS portal database: roles, RLS, no public direct bank access, private IP data, bounded visit aggregation and atomic admin review');
  }finally{await db.close();}
  const {handleAccounts,guardCookie}=await import(pathToFileURL(path.join(root,'worker/account-portal.js'))),{createSiteGuard}=await import(pathToFileURL(path.join(root,'worker/site-guard.js'))),{publicBank}=await import(pathToFileURL(path.join(root,'worker/public-bank.js')));
- let blocks=[],limited=false,calls=[],writes=[],bankReads=0;
+ let blocks=[],limited=false,calls=[],writes=[],bankReads=0,registrationFailure=null;const registrations=[],authCreates=[],signupPasswords=new Map();
  const members=Object.entries(ids).map(([role,id])=>({user_id:id,username:role,email:role+'@example.com',display_name:role,role:role==='disabled'?'user':role,active:role!=='disabled'}));
  const env={ACCOUNT_SYSTEM_ENABLED:'true',SITE_GUARD_ENABLED:'true',SUPABASE_URL:'https://fixture.test',SUPABASE_SECRET_KEY:'PRIVATE-SERVICE-KEY',TURNSTILE_SECRET_KEY:'PRIVATE-TURNSTILE',TURNSTILE_SITE_KEY:'public',ACCOUNT_RATE:{limit:async()=>({success:!limited})},PUBLIC_READ_RATE:{limit:async()=>({success:!limited})},ASSETS:{fetch:async()=>new Response('static')},__fetch:async(input,options={})=>{
  const u=new URL(input);calls.push({path:u.pathname,body:options.body});
  if(u.hostname==='challenges.cloudflare.com')return Response.json({success:true,hostname:'bank.test',action:'account-request'});
- if(u.pathname==='/auth/v1/token'){const b=JSON.parse(options.body);const m=members.find(m=>m.email===b.email);return m&&b.password==='valid-password'?Response.json({access_token:m.username,refresh_token:'refresh',user:{id:m.user_id}}):Response.json({message:'Invalid login credentials'},{status:400});}
- if(u.pathname==='/auth/v1/user'){const key=options.headers.Authorization?.replace('Bearer ','');return ids[key]?Response.json({id:ids[key]}):Response.json({error:'invalid'},{status:401});}
+ if(u.pathname==='/auth/v1/token'){const b=JSON.parse(options.body);const m=members.find(m=>m.email===b.email);return m&&b.password===(signupPasswords.get(m.email)||'valid-password')?Response.json({access_token:m.username,refresh_token:'refresh',user:{id:m.user_id}}):Response.json({message:'Invalid login credentials'},{status:400});}
+ if(u.pathname==='/auth/v1/admin/users'&&options.method==='POST'){authCreates.push(JSON.parse(options.body));signupPasswords.set(authCreates.at(-1).email,authCreates.at(-1).password);return registrationFailure==='auth'?Response.json({error:'uncertain'},{status:500}):Response.json({id:crypto.randomUUID()});}
+ if(u.pathname==='/auth/v1/user'){const key=options.headers.Authorization?.replace('Bearer ','');const m=members.find(m=>m.username===key);return m?Response.json({id:m.user_id}):Response.json({error:'invalid'},{status:401});}
  if(u.pathname.endsWith('site_prune_visitors'))return Response.json({cutoff:new Date(Date.now()-3600000).toISOString(),deleted:2});
  if(u.pathname.includes('site_portal_status'))return Response.json({schema:1,legacyReadsEnabled:false});
  if(u.pathname.endsWith('site_record_visit')){writes.push(JSON.parse(options.body));return Response.json(true);}
- if(u.pathname.endsWith('collaboration_members')){let result=members;for(const k of ['user_id','username','email'])if(u.searchParams.has(k))result=result.filter(m=>m[k]===u.searchParams.get(k).slice(3));if(u.searchParams.get('active')==='eq.false')result=result.filter(m=>!m.active);return Response.json(result);}
+ if(u.pathname.endsWith('collaboration_members')){if(options.method==='POST'){if(registrationFailure==='member')return Response.json({error:'fixture'},{status:500});const m=JSON.parse(options.body);members.push(m);writes.push(m);return Response.json([m]);}let result=members;for(const k of ['user_id','username','email'])if(u.searchParams.has(k))result=result.filter(m=>m[k]===u.searchParams.get(k).slice(3));if(u.searchParams.get('active')==='eq.false')result=result.filter(m=>!m.active);return Response.json(result);}
  if(u.pathname.endsWith('site_blocks')){if(options.method==='POST'){const b=JSON.parse(options.body);return Response.json([{...b,id:'30000000-0000-4000-8000-000000000001'}]);}let result=blocks;if(u.searchParams.get('kind')==='eq.account')result=result.filter(b=>b.kind==='account'&&b.user_id===u.searchParams.get('user_id').slice(3));return Response.json(result);}
  if(u.pathname.endsWith('site_visitors'))return Response.json([{ip:'192.0.2.9'}]);
  if(u.pathname.endsWith('published_question_feed')||u.pathname.endsWith('question_replacements')||u.pathname.endsWith('public_question_feed_counts')){bankReads++;return Response.json([]);}
- if(u.pathname.endsWith('site_account_requests')&&options.method==='POST'){writes.push(JSON.parse(options.body));return Response.json([]);}
+ if(u.pathname.endsWith('site_account_requests')){
+  if(options.method==='POST'){const b=JSON.parse(options.body);if(registrations.some(r=>r.id===b.id||r.username===b.username&&['pending','processing','needs_check'].includes(r.status)))return Response.json({error:'duplicate'},{status:409});registrations.push(b);writes.push(b);return Response.json([b]);}
+  if(options.method==='PATCH'){const b=JSON.parse(options.body);if(registrationFailure==='completion'&&b.status==='completed')return Response.json({error:'fixture'},{status:500});Object.assign(registrations.find(r=>r.id===u.searchParams.get('id').slice(3)),b);writes.push(b);return Response.json([]);}
+ }
  return Response.json([]);
  }};
  const req=(path,body,token,extra={})=>new Request('https://bank.test/api/accounts/'+path,{method:body===undefined?'GET':'POST',headers:{Origin:'https://bank.test','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.10',...(token?{Authorization:'Bearer '+token}:{}),...extra},...(body===undefined?{}:{body:JSON.stringify(body)})});
@@ -60,9 +64,24 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  assert.equal((await handleAccounts(req('request',{id:'20000000-0000-4000-8000-000000000002',kind:'create',username:'new-user',name:'New',contact:'manual',reason:'',role:'admin',token:'proof'}),env)).status,400);
  assert.equal((await handleAccounts(req('request',{id:'20000000-0000-4000-8000-000000000002',kind:'disable',username:'contributor',name:'Name',contact:'manual',reason:'',role:'user',token:'proof'},'user'),env)).status,400);
 
- const apply={id:'20000000-0000-4000-8000-000000000007',kind:'create',username:'new-user',name:'New',token:'proof'};
- assert.equal((await handleAccounts(req('request',apply),env)).status,200);
- assert.equal(writes.at(-1).contact,'');assert.equal(writes.at(-1).reason,'');assert.equal(writes.at(-1).requested_role,'user');
+ const apply={id:'20000000-0000-4000-8000-000000000007',kind:'create',username:'new-user',name:'New',reason:' 我是[12345678] ',password:'Signup123',token:'proof'};
+ for(const reason of [undefined,'','   '])assert.equal((await handleAccounts(req('request',{...apply,reason}),env)).status,400);
+ for(const password of [undefined,'short','abcdefgh!'])assert.equal((await handleAccounts(req('request',{...apply,password}),env)).status,400);
+ const registered=await handleAccounts(req('request',apply),env);assert.equal(registered.status,200);assert.match((await registered.json()).message,/已啟用/);
+ const registration=registrations[0],newMember=members.find(m=>m.username===apply.username);
+ assert.equal(registration.contact,'');assert.equal(registration.reason,'我是[12345678]');assert.equal(registration.requested_role,'user');assert.equal(registration.status,'completed');
+ assert.equal(newMember.role,'user');assert.equal(newMember.active,true);assert.equal(registration.result_user_id,newMember.user_id);assert.equal(authCreates[0].password,'Signup123');
+ const signupLogin=await handleAccounts(req('login',{account:apply.username,password:apply.password}),env);assert.equal(signupLogin.status,200);assert.equal((await signupLogin.json()).member.role,'user');
+ assert.equal((await handleAccounts(req('admin',undefined,apply.username),env)).status,403);
+ assert.equal((await handleAccounts(req('request',apply),env)).status,409);assert.equal(authCreates.length,1);
+ for(const [i,phase]of ['auth','member','completion'].entries()){
+  registrationFailure=phase;const payload={...apply,id:'20000000-0000-4000-8000-00000000001'+i,username:'failure-'+phase};
+  const result=await handleAccounts(req('request',payload),env);assert.equal(result.status,phase==='completion'?200:503);
+  const record=registrations.find(r=>r.id===payload.id);assert.equal(record.status,phase==='completion'?'processing':'needs_check');
+  const count=authCreates.length;assert.equal((await handleAccounts(req('request',payload),env)).status,409);assert.equal(authCreates.length,count,'unknown results never create Auth twice');
+ }
+ registrationFailure=null;
+ console.log('PASS immediate registration: required reason/password, fixed active user, duplicate reservation, failure retention and no automatic Auth retries');
  for(const kind of ['reset','disable'])assert.equal((await handleAccounts(req('request',{...apply,kind}),env)).status,400);
  assert.equal((await handleAccounts(req('request',{...apply,role:'contributor'}),env)).status,400);
  assert.equal((await handleAccounts(req('password',{password:'12345678'}),env)).status,401);
@@ -79,7 +98,7 @@ const ids={admin:'10000000-0000-4000-8000-000000000001',contributor:'10000000-00
  assert.equal((await handleAccounts(req('member-password',{userId:ids.user,password:'short'},'admin'),env)).status,400);
  assert.equal((await handleAccounts(req('block',{kind:'account',target:ids.user,seconds:null,reason:'test'},'admin'),env)).status,400);
  // Password values are sent only to Auth, never to audit/request/member storage.
- for(const c of calls.filter(c=>c.body&&!c.path.startsWith('/auth/')))assert.doesNotMatch(String(c.body),/12345678|abcdefgh|AbCd1234/);
+ for(const c of calls.filter(c=>c.body&&!c.path.startsWith('/auth/')))assert.doesNotMatch(String(c.body),/Signup123|abcdefgh|AbCd1234/);
  limited=true;assert.equal((await handleAccounts(req('login',{account:'contributor',password:'valid-password'}),env)).status,429);limited=false;
  const staticReq=(cookie='',ip='192.0.2.9')=>new Request('https://bank.test/algorithm-Karina/',{headers:{'CF-Connecting-IP':ip,'User-Agent':'Windows Chrome','Accept':'text/html',Cookie:cookie}});
  blocks=[{kind:'ip',ip:'192.0.2.9',expires_at:new Date(Date.now()+3600000).toISOString()}];assert.equal((await createSiteGuard().check(staticReq(),env)).status,403);
