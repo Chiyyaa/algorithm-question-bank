@@ -17,7 +17,7 @@
 <button id="examPocketTabHistory" type="button" role="tab" data-exam-pocket="history" aria-controls="examPocketHistory" aria-selected="false" tabindex="-1">近期對戰</button>
 <button id="examPocketTabAdmin" type="button" role="tab" data-exam-pocket="admin" aria-controls="examPocketAdmin" aria-selected="false" tabindex="-1" hidden>管理</button>
 </nav>
-<section id="examPocketBattle" data-exam-pocket-panel="battle" hidden></section>
+<section id="examPocketBattle" data-exam-pocket-panel="battle" hidden></section><details id="examSkillLibrary" class="exam-card"><summary>技能庫 · 🍋 剩餘 <span id="examLemonCount">—</span> 次</summary><h3>🍋 檸檬水來襲</h3><p>只限真人排位及友誼賽。對手畫面播放約16秒影片，期間不能作答，對戰倒數繼續；剩餘1分鐘內禁止施放。</p><p class="muted">兩科共用庫存。每個帳號起始1次；每季兩科各自首次升到新段位再得1次，降階再升回不重複領取。庫存可累積，起始贈送不隨賽季重發。對手影片期間不能重複施放。</p></details>
 <section id="examPocketLeaderboard" class="exam-card" data-exam-pocket-panel="leaderboard"><h2>排行榜前10名</h2><p class="muted">兩科獨立排名；標示「電腦」者為模擬對手，依積分正常排序。</p><div id="examLeaderboard"></div><div id="examOwnRank"></div></section>
 <section id="examPocketHistory" class="exam-card" data-exam-pocket-panel="history"><h2>近期對戰</h2><div id="examHistory"></div></section>
 <details id="examRuleDetails" class="exam-card"><summary>排位與本季 Buff 規則</summary><div id="examRules"></div><p class="muted">每場8題、20分鐘，無額外驗證題。答對題數優先，同分比較完成時間，差不到3秒為和局。斷線60秒可重連，計時不暫停；超時未返回或投降判負。只有雙方結束才揭曉答案。試行季尚未設定結束或自動重置日期。</p></details>
@@ -25,4 +25,4 @@
 </div></section>
 <section id="examRoom" hidden></section>
 <dialog id="examProfileDialog"><form id="examProfileForm"><h2>個人資料</h2><label>顯示名稱<input id="examDisplayName" maxlength="80" required autocomplete="nickname"></label><button type="submit" class="primary-btn">儲存名稱</button></form><hr><form id="examPasswordForm"><h2>變更密碼</h2><p class="muted">8～128字元，大小寫英文或數字，不強制混合。</p><label>新密碼<input id="examNewPassword" type="password" minlength="8" maxlength="128" pattern="[A-Za-z0-9]{8,128}" autocomplete="new-password" required></label><label>確認新密碼<input id="examRepeatPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label><button type="submit">儲存新密碼</button></form><p id="examProfileMessage" role="status"></p><div class="actions"><button id="examCloseProfile" type="button">關閉</button></div></dialog>
-</main><script type="module" src="./js/exam-battle.js"></script></body></html>
+</main><dialog id="examSkillOverlay" aria-labelledby="examSkillHeading"><h2 id="examSkillHeading">🍋 檸檬水來襲！</h2><video id="examSkillVideo" preload="none" playsinline muted disablepictureinpicture></video><p id="examSkillStatus" role="status">影片播放後恢復作答，對戰倒數繼續。</p><button id="examSkillSound" type="button">開啟聲音</button></dialog><script type="module" src="./js/exam-battle.js"></script></body></html>

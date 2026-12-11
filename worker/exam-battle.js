@@ -86,14 +86,14 @@ function finish(s,force=false){
 export function publicState(record,user){
  const s=record.state,seat=s.players.findIndex(p=>p?.userId===user),ended=s.status==='finished';
  return {id:s.id,code:s.code,subject:s.subject,unit:EXAM_UNITS[s.subject],kind:s.kind,mode:s.mode,status:s.status,season:s.season,
-  createdAt:s.createdAt,expiresAt:s.expiresAt,startedAt:s.startedAt,deadline:s.deadline,serverNow:record.serverNow,revision:record.revision,seat,
+  createdAt:s.createdAt,expiresAt:s.expiresAt,startedAt:s.startedAt,deadline:s.deadline,serverNow:record.serverNow,revision:record.revision,seat,skills:record.skills,effect:record.effect,skillPending:record.skillPending,
   ...(ended?{winner:s.winner,reason:s.reason}:s.status==='cancelled'?{reason:s.reason}:{}),
   players:s.players.map((p,i)=>p?{name:!p.userId&&s.status==='waiting'?'電腦對手（準備中）':p.name,computer:!p.userId,ready:p.ready,submitted:p.submitted,forfeit:p.forfeit,
    ...(ended?{score:p.draftScore,elapsedMs:p.elapsedMs,award:p.award}:{}),...(i===seat?{responses:p.responses}:{}),
    ...(!p.userId&&s.status!=='waiting'?{level:s.cpu?.level}:{})}:null),
   questions:s.status==='waiting'?[]:s.questions.map((q,i)=>({id:q.id,unit:q.unit,kind:q.kind,stem:q.stem,options:q.options,blankCount:q.blankCount,...(ended?{answerText:q.answerText,correct:gradePracticeQuestion(q,s.players[seat].responses[i]||[])}:{})}))};
 }
-const messages={EXAM_BUSY:'你還有未完成的對戰，請先恢復或離開。',EXAM_NOT_FOUND:'找不到房間或你沒有參戰權限。',EXAM_FULL:'房間已滿。',EXAM_CLOSED:'房間已開始或已關閉。',EXAM_MEMBER_REQUIRED:'請先登入啟用中的帳號。'};
+const messages={EXAM_SKILL_HUMAN:'技能只限雙方仍在作答的真人對戰。',EXAM_SKILL_LATE:'剩餘1分鐘內不能施放技能。',EXAM_SKILL_EMPTY:'檸檬水來襲的剩餘次數不足。',EXAM_SKILL_ACTIVE:'影片效果進行中，請稍後再操作。',EXAM_BUSY:'你還有未完成的對戰，請先恢復或離開。',EXAM_NOT_FOUND:'找不到房間或你沒有參戰權限。',EXAM_FULL:'房間已滿。',EXAM_CLOSED:'房間已開始或已關閉。',EXAM_MEMBER_REQUIRED:'請先登入啟用中的帳號。'};
 async function rpc(env,name,body){
  // RPC codes are interpreted here without logging upstream response bodies or credentials.
  const key=env.SUPABASE_SECRET_KEY,response=await (env.__fetch||fetch)(env.SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,...(key?.split('.').length===3?{Authorization:'Bearer '+key}:{}),'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
@@ -132,10 +132,12 @@ export async function handleExam(request,env){
    if(typeof b.code!=='string'||!/^[A-F0-9]{8}$/.test(b.code))throw new PortalError(400,'請輸入8碼房間代碼。');
    return json(publicState(await rpc(env,'exam_join',{p_user:member.user_id,p_code:b.code}),member.user_id));
   }
+  if(action==='skill'){if(!uuid(b.id)||!uuid(b.castId)||b.type!=='lemon')throw new PortalError(400,'技能資料格式不符。');return json(publicState(await rpc(env,'exam_skill_cast',{p_user:member.user_id,p_id:b.id,p_cast:b.castId}),member.user_id));}
   if(!['state','ready','save','submit','leave'].includes(action)||!uuid(b.id))throw new PortalError(400,'找不到此對戰操作。');
   for(let attempt=0;attempt<3;attempt++){
    const record=await rpc(env,'exam_read',{p_user:member.user_id,p_id:b.id});
-   const next=transition(record.state,member.user_id,action,b,record.serverNow);
+   const blocked=record.effect?.endsAt>record.serverNow&&['save','submit'].includes(action);
+   const next=transition(record.state,member.user_id,blocked?'state':action,b,record.serverNow);
    try{return json(publicState(await rpc(env,'exam_commit',{p_user:member.user_id,p_id:b.id,p_revision:record.revision,p_state:next}),member.user_id));}
    catch(e){if(!e.conflict||attempt===2)throw e;}
   }

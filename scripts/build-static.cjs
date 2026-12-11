@@ -14,7 +14,7 @@ function walk(dir) { return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e =
 }); }
 if(new Set(publicFiles).size!==publicFiles.length) throw Error('Duplicate public paths');
 const buffers = publicFiles.map(file => {
-  if(!/^(?:[a-z0-9-]+\.html|(?:css|js|data|images)\/[a-zA-Z0-9_.-]+\.(?:css|js|json|png|jpg|jpeg|svg|webp|ico))$/.test(file)) throw Error('Unreviewed public path: '+file);
+  if(!/^(?:[a-z0-9-]+\.html|media\/lemon-attack\.mp4|(?:css|js|data|images)\/[a-zA-Z0-9_.-]+\.(?:css|js|json|png|jpg|jpeg|svg|webp|ico))$/.test(file)) throw Error('Unreviewed public path: '+file);
   const source = path.join(root,file);
   if(fs.lstatSync(source).isSymbolicLink() || !fs.realpathSync(source).startsWith(fs.realpathSync(root)+path.sep)) throw Error('Public file escapes source root');
   const bytes = fs.readFileSync(source);
